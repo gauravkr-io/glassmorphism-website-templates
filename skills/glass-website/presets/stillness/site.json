@@ -1,0 +1,272 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Lantern Lake",
+  "description": "Short guided sessions for breathing, stretching and sitting still.",
+  "logo": {
+    "icon": "moon"
+  },
+  "design": {
+    "style": "dusk"
+  },
+  "theme": "dark",
+  "currency": "EUR",
+  "nav": {
+    "shape": "islands",
+    "opacity": {
+      "top": 0.3,
+      "scrolled": 0.6
+    },
+    "items": [
+      {
+        "label": "Sessions",
+        "to": "/#sessions",
+        "icon": "headphones"
+      },
+      {
+        "label": "Teachers",
+        "to": "/#teachers",
+        "icon": "users"
+      },
+      {
+        "label": "Join",
+        "to": "/#join",
+        "icon": "heart"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Lantern Lake, short sessions for busy heads",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "panorama",
+          "title": "Ten quiet minutes by the *water*",
+          "text": "A plan of short sessions you can finish before the kettle boils. Start anywhere and stop when you like.",
+          "actions": [
+            {
+              "label": "Try the first session",
+              "to": "#join"
+            },
+            {
+              "label": "See the plan",
+              "to": "#sessions"
+            }
+          ],
+          "media": {
+            "art": "lake",
+            "alt": "A glass sphere resting on a still lake"
+          },
+          "tags": [
+            "Breathing",
+            "Rest"
+          ],
+          "stats": [
+            {
+              "value": "3 min",
+              "label": "Short"
+            },
+            {
+              "value": "5 min",
+              "label": "Usual"
+            },
+            {
+              "value": "10 min",
+              "label": "Long"
+            }
+          ],
+          "progress": {
+            "label": "Two of seven days done",
+            "value": 2,
+            "max": 7
+          },
+          "items": [
+            {
+              "title": "Counting the ripples",
+              "tags": [
+                "Breathing"
+              ],
+              "media": {
+                "art": "spheres",
+                "alt": ""
+              }
+            },
+            {
+              "title": "Loosen the shoulders",
+              "tags": [
+                "Stretching"
+              ],
+              "media": {
+                "art": "landscape",
+                "alt": "",
+                "seed": "warm"
+              }
+            },
+            {
+              "title": "The far shore",
+              "tags": [
+                "Rest"
+              ],
+              "media": {
+                "art": "arch",
+                "alt": ""
+              }
+            },
+            {
+              "title": "Evening lamp",
+              "tags": [
+                "Sleep"
+              ],
+              "media": {
+                "art": "lamp",
+                "alt": ""
+              }
+            },
+            {
+              "title": "A slow walk",
+              "tags": [
+                "Stretching"
+              ],
+              "media": {
+                "art": "dome",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "sessions",
+          "title": "Pick by how you feel",
+          "items": [
+            {
+              "icon": "wind",
+              "title": "Too much noise",
+              "text": "Breathing sessions with long gaps and few words."
+            },
+            {
+              "icon": "activity",
+              "title": "Stiff from sitting",
+              "text": "Stretches you can do beside a desk."
+            },
+            {
+              "icon": "moon",
+              "title": "Cannot switch off",
+              "text": "Stories that go nowhere, slowly."
+            }
+          ]
+        },
+        {
+          "type": "people",
+          "id": "teachers",
+          "title": "Three voices",
+          "items": [
+            {
+              "icon": "mic",
+              "name": "First teacher",
+              "role": "Breathing",
+              "text": "Speaks slowly on purpose."
+            },
+            {
+              "icon": "mic",
+              "name": "Second teacher",
+              "role": "Stretching",
+              "text": "Taught dancers for years."
+            },
+            {
+              "icon": "mic",
+              "name": "Third teacher",
+              "role": "Sleep",
+              "text": "Has never finished a story."
+            }
+          ]
+        },
+        {
+          "type": "pricing",
+          "id": "join",
+          "title": "Join when you are ready",
+          "items": [
+            {
+              "name": "Visitor",
+              "text": "The first week.",
+              "monthly": 0,
+              "yearly": 0,
+              "unit": "for good",
+              "points": [
+                "Seven sessions",
+                "No card needed"
+              ],
+              "action": {
+                "label": "Start the week",
+                "to": "mailto:hello@example.com"
+              }
+            },
+            {
+              "name": "Member",
+              "text": "Everything we record.",
+              "monthly": 7,
+              "yearly": 5,
+              "unit": "a month",
+              "pick": true,
+              "points": [
+                "All sessions",
+                "Downloads",
+                "Two live evenings a month"
+              ],
+              "action": {
+                "label": "Become a member",
+                "to": "mailto:hello@example.com"
+              }
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Before you start",
+          "items": [
+            {
+              "q": "Do I need any equipment?",
+              "a": "A chair helps. So does turning your phone over."
+            },
+            {
+              "q": "Is this medical advice?",
+              "a": "No. If something hurts or worries you, please talk to a doctor."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Sessions",
+            "to": "/#sessions"
+          },
+          {
+            "label": "Teachers",
+            "to": "/#teachers"
+          },
+          {
+            "label": "Join",
+            "to": "/#join"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

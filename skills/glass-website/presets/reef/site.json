@@ -1,0 +1,271 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Low Tide",
+  "description": "Small-boat snorkelling trips led by marine biologists.",
+  "logo": {
+    "icon": "waves"
+  },
+  "design": {
+    "style": "abyss"
+  },
+  "theme": "dark",
+  "currency": "EUR",
+  "nav": {
+    "shape": "pill",
+    "opacity": {
+      "top": 0.12,
+      "scrolled": 0.6
+    },
+    "items": [
+      {
+        "label": "Trips",
+        "to": "/#trips",
+        "icon": "sailboat"
+      },
+      {
+        "label": "The reef",
+        "to": "/#reef",
+        "icon": "fish"
+      },
+      {
+        "label": "Season",
+        "to": "/#season",
+        "icon": "calendar"
+      }
+    ],
+    "action": {
+      "label": "Book a trip",
+      "to": "/#book"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Low Tide, snorkelling with biologists",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "wave",
+          "note": {
+            "icon": "waves",
+            "text": "Season opens in May"
+          },
+          "title": "Look down. *Everything* is down there",
+          "text": "Eight people, one boat and a biologist who knows most of the fish by name.",
+          "actions": [
+            {
+              "label": "Book a trip",
+              "to": "#book"
+            },
+            {
+              "label": "Meet the reef",
+              "to": "#reef",
+              "icon": "arrow-right"
+            }
+          ],
+          "media": {
+            "art": "jelly",
+            "alt": "A glowing jellyfish"
+          },
+          "items": [
+            {
+              "icon": "users",
+              "title": "Eight on board"
+            },
+            {
+              "icon": "leaf",
+              "title": "No anchors on coral"
+            },
+            {
+              "icon": "shield-check",
+              "title": "Kit in every size"
+            }
+          ],
+          "stats": [
+            {
+              "icon": "clock",
+              "value": "4 hours",
+              "label": "On the water"
+            },
+            {
+              "icon": "users",
+              "value": "8 people",
+              "label": "At most"
+            },
+            {
+              "icon": "thermometer",
+              "value": "24 °C",
+              "label": "In August"
+            },
+            {
+              "icon": "camera",
+              "value": "Yours",
+              "label": "Every photo we take"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "trips",
+          "title": "Three ways in",
+          "items": [
+            {
+              "title": "First look",
+              "text": "Shallow bay, warm water, no experience needed. From €65.",
+              "tags": [
+                "4 hours",
+                "Ages 8 and up"
+              ],
+              "media": {
+                "art": "jelly",
+                "alt": "",
+                "seed": "shallow"
+              },
+              "to": "#book",
+              "more": "Book"
+            },
+            {
+              "title": "Night swim",
+              "text": "Torches, plankton and a very quiet boat. From €85.",
+              "tags": [
+                "3 hours",
+                "Adults"
+              ],
+              "media": {
+                "art": "orbit",
+                "alt": "",
+                "seed": "night"
+              },
+              "to": "#book",
+              "more": "Book"
+            },
+            {
+              "title": "Counting day",
+              "text": "Help us count what lives there. Lunch is included. From €40.",
+              "tags": [
+                "All day"
+              ],
+              "media": {
+                "art": "spheres",
+                "alt": "",
+                "seed": "count"
+              },
+              "to": "#book",
+              "more": "Book"
+            }
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "reef",
+          "title": "How we leave it",
+          "items": [
+            {
+              "title": "Fixed moorings only",
+              "text": "The boat ties to a buoy, so nothing drags across the bottom.",
+              "points": [
+                "Two boats a day at most",
+                "Mineral sun cream on board"
+              ],
+              "media": {
+                "art": "landscape",
+                "alt": "A calm bay",
+                "seed": "bay"
+              }
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "id": "season",
+          "title": "What you may see",
+          "items": [
+            {
+              "when": "May",
+              "title": "Seahorses",
+              "text": "Look in the grass, not the rocks."
+            },
+            {
+              "when": "July",
+              "title": "Jellyfish",
+              "text": "The gentle kind, mostly."
+            },
+            {
+              "when": "September",
+              "title": "Rays",
+              "text": "Early mornings are best."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "book",
+          "title": "Book a *place*",
+          "text": "We reply the same day with times and tide.",
+          "form": {
+            "mailto": "hello@example.com",
+            "fields": [
+              {
+                "label": "Name",
+                "name": "name",
+                "autocomplete": "name"
+              },
+              {
+                "label": "Email",
+                "name": "email",
+                "type": "email",
+                "autocomplete": "email"
+              },
+              {
+                "label": "Trip",
+                "name": "trip",
+                "type": "select",
+                "options": [
+                  "First look",
+                  "Night swim",
+                  "Counting day"
+                ]
+              },
+              {
+                "label": "Date",
+                "name": "date",
+                "type": "date"
+              }
+            ],
+            "submit": "Ask for a place"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Trips",
+            "to": "/#trips"
+          },
+          {
+            "label": "The reef",
+            "to": "/#reef"
+          },
+          {
+            "label": "Season",
+            "to": "/#season"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

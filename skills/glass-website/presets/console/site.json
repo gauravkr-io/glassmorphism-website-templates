@@ -1,0 +1,246 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Ledgerlight",
+  "description": "Bookkeeping for small firms, with a person who answers.",
+  "logo": {
+    "icon": "wallet"
+  },
+  "design": {
+    "style": "slate"
+  },
+  "theme": "light",
+  "currency": "USD",
+  "nav": {
+    "shape": "bar",
+    "opacity": {
+      "top": 0.25,
+      "scrolled": 0.72
+    },
+    "items": [
+      {
+        "label": "Overview",
+        "to": "/",
+        "icon": "layout-grid"
+      },
+      {
+        "label": "Features",
+        "to": "/#features",
+        "icon": "layers"
+      },
+      {
+        "label": "Month end",
+        "to": "/#month-end",
+        "icon": "calendar"
+      },
+      {
+        "label": "Pricing",
+        "to": "/#pricing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Contact",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ],
+    "action": {
+      "label": "Book a call",
+      "to": "/#contact"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Ledgerlight, bookkeeping you can see",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "dashboard",
+          "title": "Your month, already *sorted*",
+          "text": "Bank, bills and pay in one place, checked by a bookkeeper every Friday.",
+          "actions": [
+            {
+              "label": "Book a call",
+              "to": "#contact"
+            },
+            {
+              "label": "See pricing",
+              "to": "#pricing"
+            }
+          ],
+          "progress": {
+            "label": "Step 3 of 5 to month end",
+            "value": 3,
+            "max": 5
+          },
+          "stats": [
+            {
+              "value": "Friday",
+              "label": "Next review"
+            },
+            {
+              "value": "2",
+              "label": "Receipts to find"
+            }
+          ],
+          "items": [
+            {
+              "icon": "file-text",
+              "title": "Invoices",
+              "text": "Sent, seen and paid, in one list.",
+              "to": "#features"
+            },
+            {
+              "icon": "users",
+              "title": "Pay",
+              "text": "Payslips go out on time without you.",
+              "to": "#features"
+            },
+            {
+              "icon": "camera",
+              "title": "Receipts",
+              "text": "Take a photo. We file it.",
+              "to": "#features"
+            },
+            {
+              "icon": "chart-column",
+              "title": "Reports",
+              "text": "One page, plain words.",
+              "to": "#features"
+            },
+            {
+              "icon": "landmark",
+              "title": "Tax",
+              "text": "Set aside as you earn.",
+              "to": "#features"
+            },
+            {
+              "icon": "message-circle",
+              "title": "Ask us",
+              "text": "A person replies the same day.",
+              "to": "#contact"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "features",
+          "title": "Less paper, fewer surprises",
+          "items": [
+            {
+              "icon": "camera",
+              "title": "Receipts by photo",
+              "text": "Snap it at the till. The shop, date and tax are read for you."
+            },
+            {
+              "icon": "landmark",
+              "title": "Tax set aside",
+              "text": "A small amount moves each week, so the bill is already there."
+            },
+            {
+              "icon": "message-circle",
+              "title": "A named bookkeeper",
+              "text": "The same person each month, who knows your business."
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "id": "month-end",
+          "title": "What month end looks like",
+          "items": [
+            {
+              "when": "Day 1",
+              "title": "Bank lines matched",
+              "text": "Most are done before you wake up."
+            },
+            {
+              "when": "Day 2",
+              "title": "Questions sent",
+              "text": "Usually two or three, in one message."
+            },
+            {
+              "when": "Day 3",
+              "title": "Report ready",
+              "text": "Profit, tax and what to watch."
+            }
+          ]
+        },
+        {
+          "type": "pricing",
+          "id": "pricing",
+          "title": "Simple prices",
+          "items": [
+            {
+              "name": "Sole trader",
+              "text": "One person, one account.",
+              "monthly": 39,
+              "yearly": 34,
+              "unit": "a month",
+              "points": [
+                "Receipts",
+                "Yearly tax return"
+              ],
+              "action": {
+                "label": "Choose Sole trader",
+                "to": "mailto:hello@example.com"
+              }
+            },
+            {
+              "name": "Small firm",
+              "text": "Up to ten staff.",
+              "monthly": 129,
+              "yearly": 112,
+              "unit": "a month",
+              "pick": true,
+              "points": [
+                "Everything in Sole trader",
+                "Payroll",
+                "Monthly report"
+              ],
+              "action": {
+                "label": "Choose Small firm",
+                "to": "mailto:hello@example.com"
+              }
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Talk to a *bookkeeper*",
+          "text": "Fifteen minutes, no slides.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Features",
+            "to": "/#features"
+          },
+          {
+            "label": "Pricing",
+            "to": "/#pricing"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

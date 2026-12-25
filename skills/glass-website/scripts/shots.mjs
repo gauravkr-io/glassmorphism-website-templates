@@ -30,7 +30,7 @@ for (const [size, width, height] of [['desktop', 1440, 900], ['phone', 390, 844]
       await page.waitForTimeout(250);
       const wide = await page.evaluate(() => {
         const limit = document.documentElement.clientWidth;
-        return [...document.querySelectorAll('main *, .nav *, .foot *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.right > limit + 1 && !el.closest('.quotes, .scene, pre, .cta__art, .floats, svg'); }).slice(0, 3).map((el) => el.className || el.tagName);
+        return [...document.querySelectorAll('main *, .nav *, .foot *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width && r.right > limit + 1 && !el.closest('.quotes, .scene, pre, .cta__art, .floats, svg, .hpan__cards, .hlook, .hwave__art, .hidx__pic, .hstage__art, .hshelf__art'); }).slice(0, 3).map((el) => el.className || el.tagName);
       });
       if (wide.length) note(`runs past the right edge: ${wide.join(', ')}`);
       const name = `${file.replace('.html', '')}-${size}-${theme}`;

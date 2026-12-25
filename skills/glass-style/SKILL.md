@@ -41,7 +41,7 @@ Both themes need all twelve colours as six-digit hex.
 
 ## A new backdrop
 
-Add a block to `../glass-website/engine/css/backdrops.css` using the five `i` elements, then add its name to `BACKDROPS` in `engine/build.mjs`. Use only `--bg` and `--s1` to `--s4`, include at least one hard edge, and animate only `transform`.
+Add a block to `../glass-website/engine/css/backdrops.css` using the five `i` elements, or a drawing to `../glass-website/engine/scenes.mjs`. Then add its name to `BACKDROPS` in `engine/build.mjs`. Use only `--bg` and `--s1` to `--s4`, include at least one hard edge, and animate only `transform`.
 
 ## Matching someone else's site
 

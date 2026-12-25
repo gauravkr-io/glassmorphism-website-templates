@@ -4,14 +4,16 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, href, icon, inline, linkAttrs, plain } from './html.mjs';
+import { applyLayout, listLayouts } from './layouts.mjs';
 import { renderSection } from './sections.mjs';
+import { scene as drawnScene, sceneNames } from './scenes.mjs';
 import { fontFaces, FONTS, resolveStyle, themeCss } from './theme.mjs';
 
 const ENGINE = dirname(fileURLToPath(import.meta.url));
 export const SKILL = resolve(ENGINE, '..');
-export const MATERIALS = ['frosted', 'clear', 'liquid', 'iridescent', 'grain', 'smoked', 'reeded', 'stained'];
-export const BACKDROPS = ['sky', 'aurora', 'prism', 'ember', 'lagoon', 'noir', 'bloom', 'columns'];
-export const NAV_SHAPES = ['pill', 'bar', 'islands', 'dock', 'rail'];
+export const MATERIALS = ['frosted', 'clear', 'liquid', 'iridescent', 'grain', 'smoked', 'reeded', 'stained', 'crystal', 'acrylic'];
+export const BACKDROPS = ['sky', 'aurora', 'prism', 'ember', 'lagoon', 'noir', 'bloom', 'columns', 'ribbon', 'lake', 'reef', 'softbox', 'daylight', 'objects', 'plinth'];
+export const NAV_SHAPES = ['pill', 'bar', 'islands', 'dock', 'rail', 'window'];
 export const CONTROLS = ['theme', 'navOpacity', 'glassOpacity', 'motion'];
 
 const TEXT = {
@@ -30,10 +32,11 @@ function oneOf(value, allowed, what) {
 }
 
 /** Fills defaults and checks values, so the rest of the build can trust them. */
-export function loadSite(root) {
+export function loadSite(root, layout) {
   const file = join(root, 'site.json');
   if (!existsSync(file)) throw new Error(`No site.json in ${root}`);
-  const site = JSON.parse(readFileSync(file, 'utf8'));
+  let site = JSON.parse(readFileSync(file, 'utf8'));
+  if (layout) site = applyLayout(site, layout);
   for (const key of ['name', 'description', 'pages']) if (!site[key]) throw new Error(`site.json needs "${key}"`);
   site.design ??= {};
   const styleName = site.design.style ?? 'sky';
@@ -100,7 +103,7 @@ function chrome({ site, nav, text }, page) {
     nav.items.length && `<dialog class="sheet menu" id="gc-menu" aria-label="${esc(text.menu)}">${sheetHead(text.menu)}${navLinks(nav, page)}${nav.action ? `<a class="btn btn--fill" ${linkAttrs(nav.action.to)}>${esc(nav.action.label)}</a>` : ''}</dialog>`,
     nav.search && `<dialog class="sheet search" id="gc-search" aria-label="${esc(text.search)}"><div class="search__box">${icon('search', 'icon')}<input type="search" aria-label="${esc(text.searchHint)}" placeholder="${esc(text.searchHint)}">${iconButton('x', text.close, 'data-close')}</div><div class="search__list"></div></dialog>`,
     panel && `<dialog class="sheet panel" id="gc-panel" aria-label="${esc(text.appearance)}">${sheetHead(text.appearance)}<div class="panel__body">${has('theme') ? `<div class="seg" role="group" aria-label="${esc(text.theme)}">${['light', 'dark', 'auto'].map((m) => `<button type="button" data-mode="${m}">${esc(text[m])}</button>`).join('')}</div>` : ''}${has('navOpacity') ? range('nav', text.navOpacity) : ''}${has('glassOpacity') ? range('glass', text.glassOpacity) : ''}${has('motion') ? `<label class="switch">${esc(text.motion)}<input type="checkbox" role="switch" data-look="motion" checked></label>` : ''}<button class="btn btn--glass btn--sm" type="button" data-look-reset>${esc(text.reset)}</button></div></dialog>`,
-    shop && `<dialog class="sheet cart" id="gc-cart" aria-label="${esc(text.cart)}">${sheetHead(text.cart)}<ul class="cart__list"></ul><div class="cart__foot"><p class="cart__sum"><span>${esc(text.total)}</span><span data-cart-total></span></p><button class="btn btn--fill btn--block" type="button" data-checkout>${esc(text.checkout)}</button></div></dialog><div class="toast" role="status"></div>`,
+    shop && `<dialog class="sheet cart" id="gc-cart" aria-label="${esc(text.cart)}">${sheetHead(text.cart)}<ul class="cart__list"></ul><div class="cart__foot"><p class="cart__sum"><span>${esc(text.total)}</span><span data-cart-total></span></p><button class="btn btn--fill btn--block" type="button" data-checkout>${esc(text.checkout)}</button></div></dialog>`,
     page.sections.some((s) => s.type === 'gallery') && `<dialog class="sheet lightbox" id="gc-lightbox" aria-label="Image">${sheetHead(' ')}<div class="lightbox__stage"></div></dialog>`
   ].filter(Boolean).join('\n');
   return { header, dialogs };
@@ -125,10 +128,10 @@ function document_(ctx, page, assets) {
   const keep = ['toLight', 'toDark', 'noResults', 'added', 'cartEmpty', 'order', 'more', 'fewer', 'required', 'invalid'];
   const data = { key, theme: site.theme, currency: site.currency, checkout: site.checkout ?? '', products, index: nav.search ? assets.index : [], text: Object.fromEntries(keep.map((k) => [k, text[k]])) };
   const image = typeof site.design.backdrop === 'object' ? site.design.backdrop : null;
-  const scene = image ? `<img class="scene__img" src="${esc(image.image)}" alt=""><i class="scene__veil" style="--veil:${Number(image.veil ?? 0.6)}"></i>` : '<i></i>'.repeat(5);
+  const scene = image ? `<img class="scene__img" src="${esc(image.image)}" alt=""><i class="scene__veil" style="--veil:${Number(image.veil ?? 0.6)}"></i>` : `${'<i></i>'.repeat(5)}${(assets.studio ? sceneNames : [style.backdrop]).map(drawnScene).join('')}`;
   const backdrop = image ? 'image' : style.backdrop;
   return `<!doctype html>
-<html lang="${esc(site.lang)}" data-theme="${site.theme === 'dark' ? 'dark' : 'light'}" data-style="${esc(style.name)}" data-material="${style.material}" data-backdrop="${backdrop}" data-nav="${nav.shape}"${style.fonts.display === 'newsreader' ? ' data-italic' : ''}>
+<html lang="${esc(site.lang)}" data-theme="${site.theme === 'dark' ? 'dark' : 'light'}" data-style="${assets.studio ? 'mine' : esc(style.name)}" data-material="${style.material}" data-backdrop="${backdrop}" data-nav="${nav.shape}"${style.fonts.display === 'newsreader' ? ' data-italic' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -149,10 +152,11 @@ ${url ? `<link rel="canonical" href="${esc(url)}"><meta property="og:url" conten
 <div class="scene" aria-hidden="true">${scene}</div>
 ${header}
 <main id="main">
-${page.sections.map((s, i) => { try { return renderSection(s, ctx); } catch (e) { throw new Error(`Page "${page.path}", section ${i + 1} (${s.type}): ${e.message}`); } }).join('\n')}
+${page.sections.map((s, i) => { try { return renderSection(s, { ...ctx, page }); } catch (e) { throw new Error(`Page "${page.path}", section ${i + 1} (${s.type}): ${e.message}`); } }).join('\n')}
 </main>
 ${footer(site)}
 ${dialogs}
+<div class="toast" role="status"></div>
 ${style.material === 'liquid' || assets.studio ? REFRACT : ''}
 <script type="application/json" id="gc-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="assets/gc/site.js?v=${assets.hash}" defer></script>
@@ -162,8 +166,8 @@ ${assets.studio ? '<script src="assets/gc/studio.js" defer></script>' : ''}
 `;
 }
 
-export function build(root, { out = join(root, 'dist'), studio = false } = {}) {
-  const loaded = loadSite(root);
+export function build(root, { out = join(root, 'dist'), studio = false, layout } = {}) {
+  const loaded = loadSite(root, layout);
   const { site, style, nav } = loaded;
   const money = (value) => new Intl.NumberFormat(site.lang, { style: 'currency', currency: site.currency, minimumFractionDigits: Number.isInteger(value) ? 0 : 2 }).format(value);
   const ctx = { ...loaded, root, money };
@@ -179,8 +183,9 @@ export function build(root, { out = join(root, 'dist'), studio = false } = {}) {
   const fonts = [...new Set([style, ...all].flatMap((s) => [s.fonts.display, s.fonts.body]))];
   const css = [
     fontFaces(fonts, 'fonts/'), themeCss(style, { nav }),
+    studio ? themeCss(style, { nav, scope: '[data-style="mine"]' }) : '',
     ...all.map((s) => themeCss(s, { nav, scope: `[data-style="${s.name}"]` })),
-    ...['core', 'materials', 'backdrops', 'navigation', 'sections'].map((f) => read(`css/${f}.css`)),
+    ...['core', 'materials', 'backdrops', 'navigation', 'sections', 'heroes'].map((f) => read(`css/${f}.css`)),
     existsSync(join(root, 'custom.css')) ? readFileSync(join(root, 'custom.css'), 'utf8') : ''
   ].join('\n');
   const js = read('site.js');
@@ -188,8 +193,10 @@ export function build(root, { out = join(root, 'dist'), studio = false } = {}) {
   writeFileSync(join(target, 'assets/gc/site.css'), css);
   writeFileSync(join(target, 'assets/gc/site.js'), js);
   if (studio) {
-    const presets = Object.fromEntries(all.map((s) => [s.name, { label: s.label, material: s.material, backdrop: s.backdrop, nav: s.nav }]));
-    writeFileSync(join(target, 'assets/gc/studio.js'), `(function(){'use strict';\n${read('color.mjs').replace(/^export /gm, '')}\nconst PRESETS=${JSON.stringify(presets)};const CHOICES=${JSON.stringify({ MATERIALS, BACKDROPS, NAV_SHAPES })};const NAV=${JSON.stringify(nav.opacity)};\n${read('studio.js')}})();`);
+    const presets = Object.fromEntries([['mine', { label: 'Yours', material: style.material, backdrop: style.backdrop, nav: nav.shape }], ...all.map((s) => [s.name, { label: s.label, material: s.material, backdrop: s.backdrop, nav: s.nav }])]);
+    const hero = site.pages[0].sections[0].variant;
+    const about = { layouts: listLayouts().map((l) => [l.name, l.label, l.hero]), current: layout ?? listLayouts().find((l) => l.hero === hero)?.name ?? '', design: site.design, italic: ['mine', ...all.map((s) => s.name)].filter((n) => (n === 'mine' ? style : all.find((s) => s.name === n)).fonts.display === 'newsreader') };
+    writeFileSync(join(target, 'assets/gc/studio.js'), `(function(){'use strict';\n${read('color.mjs').replace(/^export /gm, '')}\nconst PRESETS=${JSON.stringify(presets)};const CHOICES=${JSON.stringify({ MATERIALS, BACKDROPS, NAV_SHAPES })};const NAV=${JSON.stringify(nav.opacity)};const ABOUT=${JSON.stringify(about)};\n${read('studio.js')}})();`);
   }
   if (!site.favicon) writeFileSync(join(target, 'assets/gc/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="${style.light.fill}"/><text x="16" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="18" fill="${style.light.onFill}">${esc([...site.name][0].toUpperCase())}</text></svg>`);
 

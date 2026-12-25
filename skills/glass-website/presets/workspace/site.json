@@ -1,0 +1,226 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Common Room",
+  "description": "One shared place for a small team’s notes, files and decisions.",
+  "logo": {
+    "icon": "messages-square"
+  },
+  "design": {
+    "style": "mauve"
+  },
+  "theme": "light",
+  "currency": "USD",
+  "nav": {
+    "shape": "islands",
+    "opacity": {
+      "top": 0.35,
+      "scrolled": 0.65
+    },
+    "items": [
+      {
+        "label": "Tour",
+        "to": "/#tour",
+        "icon": "compass"
+      },
+      {
+        "label": "Pricing",
+        "to": "/#pricing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Questions",
+        "to": "/#questions",
+        "icon": "circle-help"
+      }
+    ],
+    "action": {
+      "label": "Open a room",
+      "to": "/#pricing"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Common Room, a shared place for small teams",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "panel",
+          "title": "Where did we *decide* that?",
+          "text": "Common Room keeps the note, the file and the decision on one page, so nobody has to ask twice.",
+          "actions": [
+            {
+              "label": "Open a room",
+              "to": "#pricing"
+            },
+            {
+              "label": "Take the tour",
+              "to": "#tour"
+            }
+          ],
+          "controls": {
+            "title": "This week",
+            "search": "Find a decision",
+            "select": "Go to",
+            "toggle": "Motion",
+            "toastLabel": "Notify the room",
+            "toast": "The room has been told",
+            "card": {
+              "title": "Friday summary",
+              "text": "What changed, in five lines.",
+              "action": {
+                "label": "See plans",
+                "to": "#pricing"
+              }
+            }
+          },
+          "items": [
+            {
+              "title": "Notes",
+              "text": "Write together. Comments fold away when settled.",
+              "media": {
+                "art": "chat",
+                "alt": ""
+              }
+            },
+            {
+              "title": "Files",
+              "text": "The latest version is the only one you see."
+            },
+            {
+              "title": "Decisions",
+              "text": "Who, when and why, in one line each."
+            }
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "tour",
+          "title": "A short tour",
+          "items": [
+            {
+              "icon": "file-text",
+              "title": "Notes that end",
+              "text": "Every note has an outcome. When it is settled, it moves out of the way.",
+              "points": [
+                "Comments fold when resolved",
+                "One owner for each note"
+              ],
+              "media": {
+                "art": "window",
+                "alt": "A shared page"
+              }
+            },
+            {
+              "icon": "bell",
+              "title": "One message a day",
+              "text": "A summary arrives when you start work. Nothing else interrupts.",
+              "media": {
+                "art": "chat",
+                "alt": "Two speech bubbles"
+              }
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "Move in this afternoon",
+          "items": [
+            {
+              "title": "Name the room",
+              "text": "One for each team or project."
+            },
+            {
+              "title": "Drop things in",
+              "text": "Drag files and paste notes."
+            },
+            {
+              "title": "Decide something",
+              "text": "Write it down. That is the whole method."
+            }
+          ]
+        },
+        {
+          "type": "pricing",
+          "id": "pricing",
+          "title": "Rooms, not seats",
+          "items": [
+            {
+              "name": "One room",
+              "text": "For a project.",
+              "monthly": 0,
+              "yearly": 0,
+              "unit": "for good",
+              "points": [
+                "Unlimited people",
+                "1 GB of files"
+              ],
+              "action": {
+                "label": "Open one room",
+                "to": "mailto:hello@example.com"
+              }
+            },
+            {
+              "name": "Whole house",
+              "text": "For a company.",
+              "monthly": 24,
+              "yearly": 19,
+              "unit": "a month",
+              "pick": true,
+              "points": [
+                "Unlimited rooms",
+                "100 GB of files",
+                "Search across rooms"
+              ],
+              "action": {
+                "label": "Try the house",
+                "to": "mailto:hello@example.com"
+              }
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Asked often",
+          "items": [
+            {
+              "q": "Can guests join?",
+              "a": "Yes, in one room at a time."
+            },
+            {
+              "q": "Can we leave with our things?",
+              "a": "Any time, as ordinary files."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Tour",
+            "to": "/#tour"
+          },
+          {
+            "label": "Pricing",
+            "to": "/#pricing"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

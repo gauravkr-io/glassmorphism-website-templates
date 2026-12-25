@@ -1,0 +1,272 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Crumb",
+  "description": "A corner bakery that opens early and sells out by three.",
+  "logo": {
+    "icon": "croissant"
+  },
+  "design": {
+    "style": "bloom",
+    "material": "frosted",
+    "brand": "#a8431f",
+    "spread": 52,
+    "backdrop": "daylight",
+    "fonts": {
+      "display": "newsreader",
+      "body": "hanken-grotesk"
+    },
+    "type": {
+      "weight": 480,
+      "tracking": "-0.035em",
+      "leading": 1
+    },
+    "radius": 22
+  },
+  "theme": "light",
+  "currency": "EUR",
+  "nav": {
+    "shape": "bar",
+    "opacity": {
+      "top": 0.1,
+      "scrolled": 0.66
+    },
+    "items": [
+      {
+        "label": "Menu",
+        "to": "/#menu",
+        "icon": "utensils"
+      },
+      {
+        "label": "Our day",
+        "to": "/#day",
+        "icon": "clock"
+      },
+      {
+        "label": "Find us",
+        "to": "/#find-us",
+        "icon": "map-pin"
+      }
+    ],
+    "action": {
+      "label": "Order a cake",
+      "to": "/#order"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Crumb, a corner bakery",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "board",
+          "note": {
+            "icon": "clock",
+            "text": "Open today until three, or sold out"
+          },
+          "title": "Still warm at *half past seven*",
+          "text": "Bread, buns and coffee from one oven and three people.",
+          "actions": [
+            {
+              "label": "Order a cake",
+              "to": "#order"
+            },
+            {
+              "label": "Find us",
+              "to": "#find-us",
+              "icon": "map-pin"
+            }
+          ],
+          "media": {
+            "art": "cup",
+            "alt": "A steaming cup"
+          },
+          "items": [
+            {
+              "title": "Country loaf",
+              "price": "€5.50",
+              "text": "Two days in the making."
+            },
+            {
+              "title": "Cardamom bun",
+              "price": "€3.20",
+              "text": "Gone by ten most days."
+            },
+            {
+              "title": "Cheese scone",
+              "price": "€3.00",
+              "text": "Served hot, with butter."
+            },
+            {
+              "title": "Flat white",
+              "price": "€3.40",
+              "text": "Oat milk costs the same."
+            },
+            {
+              "title": "Soup and bread",
+              "price": "€7.50",
+              "text": "From noon."
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "menu",
+          "title": "What comes out of the oven",
+          "items": [
+            {
+              "width": 4,
+              "icon": "wheat",
+              "title": "Bread",
+              "text": "Country, rye and a seeded tin loaf. Ask us to slice it.",
+              "media": {
+                "art": "loaf",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "croissant",
+              "title": "Buns",
+              "text": "Cardamom all week. Orange on Saturdays."
+            },
+            {
+              "width": 2,
+              "icon": "coffee",
+              "title": "Coffee",
+              "text": "One good espresso and a filter that changes."
+            },
+            {
+              "width": 4,
+              "icon": "cake",
+              "title": "Cakes to order",
+              "text": "Tell us how many people and what they cannot eat.",
+              "media": {
+                "art": "table",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "id": "day",
+          "title": "Our day",
+          "items": [
+            {
+              "when": "04:00",
+              "title": "Oven on"
+            },
+            {
+              "when": "07:30",
+              "title": "Door open",
+              "text": "The first tray is buns."
+            },
+            {
+              "when": "12:00",
+              "title": "Soup",
+              "text": "One kind. It is good."
+            },
+            {
+              "when": "15:00",
+              "title": "Usually sold out"
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Good to know",
+          "items": [
+            {
+              "q": "Do you have gluten-free bread?",
+              "a": "On Thursdays, baked first in a clean oven. We cannot promise there are no traces."
+            },
+            {
+              "q": "Can I bring a dog?",
+              "a": "Yes. There is a bowl by the door."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "order",
+          "title": "Order a *cake*",
+          "text": "Two days’ notice is enough for most things.",
+          "form": {
+            "mailto": "orders@example.com",
+            "fields": [
+              {
+                "label": "Name",
+                "name": "name",
+                "autocomplete": "name"
+              },
+              {
+                "label": "Email",
+                "name": "email",
+                "type": "email",
+                "autocomplete": "email"
+              },
+              {
+                "label": "For how many",
+                "name": "people",
+                "type": "number"
+              },
+              {
+                "label": "Day",
+                "name": "day",
+                "type": "date"
+              },
+              {
+                "label": "Anything to avoid, or a message to write on it",
+                "name": "note",
+                "type": "textarea",
+                "optional": true
+              }
+            ],
+            "submit": "Send the order"
+          }
+        },
+        {
+          "type": "cta",
+          "id": "find-us",
+          "title": "The corner with the *queue*",
+          "text": "Sample Street 12, open Tuesday to Sunday from half past seven.",
+          "actions": [
+            {
+              "label": "Email us",
+              "to": "mailto:hello@example.com"
+            }
+          ],
+          "art": "loaf"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Menu",
+            "to": "/#menu"
+          },
+          {
+            "label": "Order a cake",
+            "to": "/#order"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

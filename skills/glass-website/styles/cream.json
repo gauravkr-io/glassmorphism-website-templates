@@ -1,0 +1,52 @@
+{
+  "name": "cream",
+  "label": "Cream",
+  "material": "acrylic",
+  "backdrop": "objects",
+  "nav": "window",
+  "radius": 16,
+  "blurb": "Overlapping sheets on ivory, with polished beads and one violet glow.",
+  "bestFor": "AI platforms, cloud services, consultancies",
+  "fonts": {
+    "display": "hanken-grotesk",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 600,
+    "tracking": "-0.04em",
+    "leading": 1.04
+  },
+  "glassAlpha": {
+    "light": 0.44,
+    "dark": 0.46
+  },
+  "blur": 16,
+  "light": {
+    "bg": "#ebe6d9",
+    "s1": "#faf7ee",
+    "s2": "#ddd6c4",
+    "s3": "#b4b0ea",
+    "s4": "#d6d2f0",
+    "ink": "#17171f",
+    "soft": "#45443f",
+    "accent": "#38329a",
+    "fill": "#1c1d27",
+    "onFill": "#ffffff",
+    "glass": "#fffdf6",
+    "shade": "#6b6250"
+  },
+  "dark": {
+    "bg": "#14130f",
+    "s1": "#22201a",
+    "s2": "#3a362a",
+    "s3": "#37338a",
+    "s4": "#4a4578",
+    "ink": "#f8f5ec",
+    "soft": "#cfcabb",
+    "accent": "#c2bdff",
+    "fill": "#c2bdff",
+    "onFill": "#17143f",
+    "glass": "#35322a",
+    "shade": "#040302"
+  }
+}

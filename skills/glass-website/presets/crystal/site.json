@@ -1,0 +1,213 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Facet",
+  "description": "A set of glass interface parts for web and mobile apps.",
+  "logo": {
+    "icon": "gem"
+  },
+  "design": {
+    "style": "crystal"
+  },
+  "theme": "light",
+  "currency": "USD",
+  "nav": {
+    "shape": "pill",
+    "opacity": {
+      "top": 0.4,
+      "scrolled": 0.7
+    },
+    "items": [
+      {
+        "label": "Parts",
+        "to": "/#parts",
+        "icon": "puzzle"
+      },
+      {
+        "label": "Pricing",
+        "to": "/#pricing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Questions",
+        "to": "/#questions",
+        "icon": "circle-help"
+      }
+    ],
+    "action": {
+      "label": "Get Facet",
+      "to": "/#pricing"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Facet, glass parts for interfaces",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "kit",
+          "title": "Buttons you want to *press*",
+          "text": "Ninety interface parts that look cast and work with a keyboard. Try the ones below.",
+          "actions": [
+            {
+              "label": "Get Facet",
+              "to": "#pricing"
+            },
+            {
+              "label": "See every part",
+              "to": "#parts"
+            }
+          ],
+          "controls": {
+            "search": "Search the parts",
+            "select": "Jump to a section",
+            "toggle": "Motion",
+            "toastLabel": "Send a toast",
+            "toast": "That is a toast",
+            "card": {
+              "title": "Team plan",
+              "text": "One licence for everyone who ships.",
+              "action": {
+                "label": "See pricing",
+                "to": "#pricing"
+              }
+            }
+          },
+          "items": [
+            {
+              "title": "Press",
+              "text": "Every state is drawn: rest, hover, press, focus and off.",
+              "media": {
+                "art": "ring",
+                "alt": "A cut stone"
+              }
+            },
+            {
+              "title": "Type",
+              "text": "Fields say what went wrong beside the field."
+            },
+            {
+              "title": "Choose",
+              "text": "Tabs, menus and switches follow the arrow keys."
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "parts",
+          "title": "Small things, finished properly",
+          "items": [
+            {
+              "width": 2,
+              "icon": "check",
+              "title": "All the states",
+              "text": "Loading and empty are designed, not forgotten."
+            },
+            {
+              "width": 4,
+              "icon": "palette",
+              "title": "One colour in, one theme out",
+              "text": "Give it your brand colour and both themes follow.",
+              "media": {
+                "art": "window",
+                "alt": ""
+              }
+            },
+            {
+              "width": 4,
+              "icon": "smartphone",
+              "title": "Made for thumbs",
+              "text": "Nothing you tap is smaller than it should be.",
+              "media": {
+                "art": "phone",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "code",
+              "title": "Plain code",
+              "text": "HTML and CSS first. Wrappers for the big frameworks."
+            }
+          ]
+        },
+        {
+          "type": "pricing",
+          "id": "pricing",
+          "title": "Pay once",
+          "items": [
+            {
+              "name": "Solo",
+              "text": "One person, any number of projects.",
+              "monthly": 49,
+              "points": [
+                "All 90 parts",
+                "A year of updates"
+              ],
+              "action": {
+                "label": "Buy Solo",
+                "to": "mailto:hello@example.com"
+              }
+            },
+            {
+              "name": "Team",
+              "text": "Up to ten people.",
+              "monthly": 199,
+              "pick": true,
+              "points": [
+                "All 90 parts",
+                "Design files",
+                "Two years of updates"
+              ],
+              "action": {
+                "label": "Buy Team",
+                "to": "mailto:hello@example.com"
+              }
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Good questions",
+          "items": [
+            {
+              "q": "Does it work in dark mode?",
+              "a": "Yes. Press the sun or moon above to see it."
+            },
+            {
+              "q": "Can I use it for clients?",
+              "a": "Yes, on either plan."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Parts",
+            "to": "/#parts"
+          },
+          {
+            "label": "Pricing",
+            "to": "/#pricing"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

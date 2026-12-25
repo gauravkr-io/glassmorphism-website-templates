@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { art, seeded } from './art.mjs';
+import { renderHero } from './heroes.mjs';
 import { esc, href, icon, inline, linkAttrs, markdown, plain, slug } from './html.mjs';
 
 const reveal = 'data-reveal';
@@ -60,6 +61,21 @@ export function floats(spec, seed = 'floats') {
   return `<ul class="floats">${lines ? `<svg class="floats__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>` : ''}${chips}</ul>`.replace(/^<ul class="floats">(<svg[\s\S]*?<\/svg>)/, '<div class="floats">$1<ul style="display:contents">').replace(/<\/ul>$/, lines ? '</ul></div>' : '</ul>');
 }
 
+function contactForm(s, ctx) {
+  const f = s.form ?? {};
+  const uid = s.id ?? 'contact';
+  const fields = f.fields ?? [{ label: 'Name', name: 'name', autocomplete: 'name' }, { label: 'Email', name: 'email', type: 'email', autocomplete: 'email' }, { label: 'Message', name: 'message', type: 'textarea' }];
+  const control = (x) => {
+    const id = `${uid}-${slug(x.name ?? x.label)}`;
+    const common = `class="input" id="${id}" name="${esc(x.name ?? slug(x.label))}" data-label="${esc(x.label)}" aria-describedby="${id}-e" ${x.optional ? '' : 'required'}${x.autocomplete ? ` autocomplete="${esc(x.autocomplete)}"` : ''}`;
+    const input = x.type === 'textarea' ? `<textarea ${common}></textarea>` : x.type === 'select' ? `<select ${common}><option value="">${esc(ctx.text.choose)}</option>${x.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>` : `<input ${common} type="${esc(x.type ?? 'text')}">`;
+    return `<div class="field"><label for="${id}">${esc(x.label)}${x.optional ? ` <span class="soft">(${esc(ctx.text.optional)})</span>` : ''}</label>${input}<p class="field__error" id="${id}-e" hidden></p></div>`;
+  };
+  const short = fields.filter((x) => x.type !== 'textarea');
+  const long = fields.filter((x) => x.type === 'textarea');
+  return `<form class="contact glass" data-form${f.mailto ? ` data-mail="${esc(f.mailto)}"` : ''} ${f.action ? `action="${href(f.action)}" method="post"` : ''} ${reveal}>${f.title ? `<h2 class="h3">${esc(f.title)}</h2>` : ''}<div class="contact__two">${short.map(control).join('')}</div>${long.map(control).join('')}<button class="btn btn--fill" type="submit">${esc(f.submit ?? ctx.text.send)}${icon('send')}</button></form>`;
+}
+
 /* Sections ---------------------------------------------------------------- */
 
 const wrap = (s, inner, cls = '') => `<section class="section ${cls}"${s.id ? ` id="${esc(s.id)}"` : ''}><div class="wrap">${inner}</div></section>`;
@@ -76,20 +92,7 @@ function card(item, cls = '', extra = '') {
 }
 
 const RENDER = {
-  hero(s) {
-    const variant = s.variant ?? 'split';
-    const note = s.note ? `<p class="hero__note">${s.note.icon ? icon(s.note.icon) : ''}${inline(s.note.text ?? s.note)}</p>` : '';
-    const layer = floats(s.floats, plain(s.title));
-    const media = s.media ? `<div class="hero__visual" ${reveal}><div class="visual glass ${s.media.src ? 'visual--portrait' : ''}">${picture(s.media, { eager: true })}</div>${variant === 'split' ? layer : ''}</div>` : '';
-    const title = `<h1>${inline(s.title)}</h1>`;
-    const text = s.text ? `<p class="lead">${inline(s.text)}</p>` : '';
-    const outer = variant === 'split' && s.media ? '' : layer;
-    if (!['split', 'center', 'poster'].includes(variant)) fail(`Unknown hero variant "${variant}"`);
-    const inner = variant === 'poster'
-      ? `<div class="hero__text">${note}${title}</div><div class="hero__foot glass">${text}${buttons(s.actions)}</div>`
-      : `<div class="hero__text">${note}${title}${text}${buttons(s.actions)}</div>${media}`;
-    return `<section class="hero hero--${variant}${s.media ? ' has-visual' : ''}"${s.id ? ` id="${esc(s.id)}"` : ''}><div class="wrap">${inner}</div>${outer}</section>`;
-  },
+  hero: (s, ctx) => renderHero(s, ctx, { buttons, mark, badge, picture, floats, form: contactForm, href }),
   pagehead: (s) => `<section class="pagehead"><div class="wrap"><h1>${inline(s.title)}</h1>${s.text ? `<p class="lead">${inline(s.text)}</p>` : ''}${buttons(s.actions)}</div></section>`,
   stats: (s) => wrap(s, `${head(s)}<dl class="stats glass" ${reveal}>${s.items.map((i) => `<div><dt>${inline(i.label)}</dt><dd>${esc(i.value)}</dd></div>`).join('')}</dl>`, 'section--tight'),
   strip: (s) => wrap(s, `${s.title ? `<p class="soft" style="text-align:center;margin-bottom:1.4rem">${inline(s.title)}</p>` : ''}<div class="strip">${s.items.map((i) => (i.src ? `<img src="${esc(i.src)}" alt="${esc(i.label)}" loading="lazy">` : `<span>${mark(i.icon)}${esc(i.label)}</span>`)).join('')}</div>`, 'section--tight'),
@@ -122,21 +125,8 @@ const RENDER = {
   cta: (s) => wrap(s, `<div class="cta glass" ${reveal}><h2>${inline(s.title)}</h2>${s.text ? `<p class="lead">${inline(s.text)}</p>` : ''}${buttons(s.actions)}${s.art ? `<div class="cta__art">${art(s.art, { bare: true })}</div>` : ''}</div>`),
   prose: (s, ctx) => wrap(s, `<article class="prose glass">${markdown(s.src ? readFileSync(join(ctx.root, s.src), 'utf8') : s.markdown)}</article>`),
   contact(s, ctx) {
-    const f = s.form;
-    const uid = s.id ?? 'contact';
-    const fields = f?.fields ?? [{ label: 'Name', name: 'name', autocomplete: 'name' }, { label: 'Email', name: 'email', type: 'email', autocomplete: 'email' }, { label: 'Message', name: 'message', type: 'textarea' }];
-    const control = (x) => {
-      const id = `${uid}-${slug(x.name ?? x.label)}`;
-      const common = `class="input" id="${id}" name="${esc(x.name ?? slug(x.label))}" data-label="${esc(x.label)}" aria-describedby="${id}-e" ${x.optional ? '' : 'required'}${x.autocomplete ? ` autocomplete="${esc(x.autocomplete)}"` : ''}`;
-      const input = x.type === 'textarea' ? `<textarea ${common}></textarea>` : x.type === 'select' ? `<select ${common}><option value="">${esc(ctx.text.choose)}</option>${x.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>` : `<input ${common} type="${esc(x.type ?? 'text')}">`;
-      return `<div class="field"><label for="${id}">${esc(x.label)}${x.optional ? ` <span class="soft">(${esc(ctx.text.optional)})</span>` : ''}</label>${input}<p class="field__error" id="${id}-e" hidden></p></div>`;
-    };
-    const short = fields.filter((x) => x.type !== 'textarea');
-    const long = fields.filter((x) => x.type === 'textarea');
-    const mail = f?.mailto ? ` data-mail="${esc(f.mailto)}"` : '';
-    const form = f === false ? '' : `<form class="contact glass" data-form${mail} ${f?.action ? `action="${href(f.action)}" method="post"` : ''} ${reveal}><div class="contact__two">${short.map(control).join('')}</div>${long.map(control).join('')}<button class="btn btn--fill" type="submit">${esc(f?.submit ?? ctx.text.send)}${icon('send')}</button></form>`;
     const ways = s.ways ? `<div class="ways">${s.ways.map((w) => (w.to ? `<a ${linkAttrs(w.to)}>${icon(w.icon)}${esc(w.label)}</a>` : `<div>${icon(w.icon)}${esc(w.label)}</div>`)).join('')}</div>` : '';
-    return wrap(s, `<div class="split"><div class="head" ${reveal}><h2>${inline(s.title)}</h2>${s.text ? `<p class="lead">${inline(s.text)}</p>` : ''}${ways}</div>${form}</div>`);
+    return wrap(s, `<div class="split"><div class="head" ${reveal}><h2>${inline(s.title)}</h2>${s.text ? `<p class="lead">${inline(s.text)}</p>` : ''}${ways}</div>${s.form === false ? '' : contactForm(s, ctx)}</div>`);
   }
 };
 

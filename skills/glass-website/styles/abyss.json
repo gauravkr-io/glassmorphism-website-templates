@@ -1,0 +1,52 @@
+{
+  "name": "abyss",
+  "label": "Abyss",
+  "material": "clear",
+  "backdrop": "reef",
+  "nav": "pill",
+  "radius": 34,
+  "blurb": "Deep water, shafts of light and a neon rim on every pane.",
+  "bestFor": "Travel, conservation, games, launches",
+  "fonts": {
+    "display": "schibsted-grotesk",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 720,
+    "tracking": "-0.035em",
+    "leading": 1.02
+  },
+  "glassAlpha": {
+    "light": 0.46,
+    "dark": 0.42
+  },
+  "blur": 16,
+  "light": {
+    "bg": "#d6ecfb",
+    "s1": "#f1faff",
+    "s2": "#a5dcf4",
+    "s3": "#c3c0fb",
+    "s4": "#fbc3d8",
+    "ink": "#081744",
+    "soft": "#26396e",
+    "accent": "#4a1fb0",
+    "fill": "#5a22c8",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#1c3f96"
+  },
+  "dark": {
+    "bg": "#050a2e",
+    "s1": "#0a1448",
+    "s2": "#0b4a78",
+    "s3": "#3a2190",
+    "s4": "#701f5e",
+    "ink": "#f3f9ff",
+    "soft": "#bfd3f3",
+    "accent": "#7fe0ff",
+    "fill": "#7fdcfb",
+    "onFill": "#06123c",
+    "glass": "#152460",
+    "shade": "#00020f"
+  }
+}

@@ -34,8 +34,7 @@
     });
     $$('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === (look.theme || boot.theme))); });
     $$('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', root.dataset.theme === 'dark' ? boot.text.toLight : boot.text.toDark); });
-    var motion = $('[data-look="motion"]');
-    if (motion) motion.checked = look.motion !== false;
+    $$('[data-look="motion"]').forEach(function (m) { m.checked = look.motion !== false; });
   }
   function setLook(part) { Object.assign(look, part); save('look', look); paint(); }
   system.addEventListener('change', paint);
@@ -153,6 +152,36 @@
     stage.textContent = ''; stage.append(shot.querySelector('img,svg').cloneNode(true));
     $('h2', box).textContent = shot.dataset.shot;
   });
+
+  /* --------------------------------------------- Tabs, pager, small tools */
+  $$('[data-tabs]').forEach(function (box) {
+    var tabs = $$('[role="tab"]', box);
+    function choose(t) {
+      tabs.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !on; });
+    }
+    box.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t) choose(t); });
+    box.addEventListener('keydown', function (e) {
+      var at = tabs.indexOf(document.activeElement), by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (at < 0 || !by) return;
+      var next = tabs[(at + by + tabs.length) % tabs.length]; choose(next); next.focus();
+    });
+  });
+  $$('[data-pager]').forEach(function (box) {
+    var row = $('ul', box), bar = $('.pager', box), here = 0, pages = 0;
+    function go(n) { here = Math.max(0, Math.min(pages - 1, n)); row.scrollTo({ left: here * row.clientWidth, behavior: still() ? 'auto' : 'smooth' }); mark(); }
+    function mark() { $$('[data-page]', bar).forEach(function (b, i) { b.setAttribute('aria-current', String(i === here)); }); }
+    function draw() {
+      var count = Math.max(1, Math.ceil((row.scrollWidth - 8) / row.clientWidth));
+      if (count === pages) return;
+      pages = count; bar.textContent = ''; bar.hidden = pages < 2;
+      for (var i = 0; i < pages; i++) (function (n) { var b = document.createElement('button'); b.type = 'button'; b.dataset.page = n; b.textContent = n + 1; b.addEventListener('click', function () { go(n); }); bar.append(b); })(i);
+      mark();
+    }
+    row.addEventListener('scroll', function () { var n = Math.round(row.scrollLeft / row.clientWidth); if (row.scrollLeft + row.clientWidth > row.scrollWidth - 4) n = pages - 1; if (n !== here) { here = n; mark(); } }, { passive: true });
+    new ResizeObserver(draw).observe(row); draw();
+  });
+  document.addEventListener('change', function (e) { if (e.target.matches('[data-go]') && e.target.value) location.href = e.target.value; });
+  document.addEventListener('click', function (e) { var t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast); });
 
   /* ------------------------------------------------------------ Countdown */
   $$('[data-until]').forEach(function (el) {

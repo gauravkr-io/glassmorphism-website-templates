@@ -47,7 +47,7 @@
       "sections": [
         {
           "type": "hero",
-          "variant": "poster",
+          "variant": "horizon",
           "title": "Stay until the sand goes *cold*",
           "text": "Six cabins with glass roofs, a long table and a bath outdoors. No televisions.",
           "actions": [
@@ -59,6 +59,26 @@
               "label": "Ask about dates",
               "to": "/cabins#book",
               "icon": "calendar"
+            }
+          ],
+          "items": [
+            {
+              "icon": "home",
+              "title": "Six cabins",
+              "text": "Glass roofs, wood stoves",
+              "to": "/cabins"
+            },
+            {
+              "icon": "calendar",
+              "title": "March to November",
+              "text": "We rest in winter",
+              "to": "/cabins#book"
+            },
+            {
+              "icon": "map",
+              "title": "Edge of the dunes",
+              "text": "We meet you at the station",
+              "to": "#getting-here"
             }
           ]
         },

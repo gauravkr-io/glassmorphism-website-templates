@@ -1,0 +1,253 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Noor Hale",
+  "description": "Photographer of buildings, water and the hour after sunset.",
+  "logo": {
+    "icon": "camera"
+  },
+  "design": {
+    "style": "noir",
+    "material": "frosted",
+    "radius": 14,
+    "backdrop": "daylight",
+    "glassOpacity": {
+      "light": 0.55,
+      "dark": 0.5
+    }
+  },
+  "theme": "dark",
+  "nav": {
+    "shape": "islands",
+    "opacity": {
+      "top": 0.35,
+      "scrolled": 0.66
+    },
+    "items": [
+      {
+        "label": "Pictures",
+        "to": "/#pictures",
+        "icon": "image"
+      },
+      {
+        "label": "Prints",
+        "to": "/#prints",
+        "icon": "frame"
+      },
+      {
+        "label": "Commissions",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Noor Hale, photographer",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "mosaic",
+          "title": "I wait for the *light* to leave",
+          "text": "Buildings, water and the hour after sunset.",
+          "actions": [
+            {
+              "label": "See the pictures",
+              "to": "#pictures"
+            },
+            {
+              "label": "Commission me",
+              "to": "#contact"
+            }
+          ],
+          "items": [
+            {
+              "title": "Three towers",
+              "media": {
+                "art": "tower",
+                "alt": "Three towers",
+                "seed": "wtower"
+              },
+              "to": "#pictures"
+            },
+            {
+              "title": "Held lake",
+              "media": {
+                "art": "lake",
+                "alt": "Held lake",
+                "seed": "wlake"
+              },
+              "to": "#pictures"
+            },
+            {
+              "title": "Doorway",
+              "media": {
+                "art": "arch",
+                "alt": "Doorway",
+                "seed": "warch"
+              },
+              "to": "#pictures"
+            },
+            {
+              "title": "Low tide",
+              "media": {
+                "art": "spheres",
+                "alt": "Low tide",
+                "seed": "wspheres"
+              },
+              "to": "#pictures"
+            },
+            {
+              "title": "Glasshouse",
+              "media": {
+                "art": "dome",
+                "alt": "Glasshouse",
+                "seed": "wdome"
+              },
+              "to": "#pictures"
+            },
+            {
+              "title": "Ridge",
+              "media": {
+                "art": "landscape",
+                "alt": "Ridge",
+                "seed": "wlandscape"
+              },
+              "to": "#pictures"
+            },
+            {
+              "title": "Pylons",
+              "media": {
+                "art": "signal",
+                "alt": "Pylons",
+                "seed": "wsignal"
+              },
+              "to": "#pictures"
+            },
+            {
+              "title": "Last show",
+              "media": {
+                "art": "stage",
+                "alt": "Last show",
+                "seed": "wstage"
+              },
+              "to": "#pictures"
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "pictures",
+          "title": "Pictures",
+          "items": [
+            {
+              "caption": "Doorway, evening",
+              "media": {
+                "art": "arch",
+                "alt": "Doorway, evening",
+                "seed": "garch"
+              }
+            },
+            {
+              "caption": "Three towers",
+              "media": {
+                "art": "tower",
+                "alt": "Three towers",
+                "seed": "gtower"
+              }
+            },
+            {
+              "caption": "Held lake",
+              "media": {
+                "art": "lake",
+                "alt": "Held lake",
+                "seed": "glake"
+              }
+            },
+            {
+              "caption": "Glasshouse",
+              "media": {
+                "art": "dome",
+                "alt": "Glasshouse",
+                "seed": "gdome"
+              }
+            },
+            {
+              "caption": "Low tide",
+              "media": {
+                "art": "spheres",
+                "alt": "Low tide",
+                "seed": "gspheres"
+              }
+            },
+            {
+              "caption": "Ridge",
+              "media": {
+                "art": "landscape",
+                "alt": "Ridge",
+                "seed": "glandscape"
+              }
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "prints",
+          "title": "Prints",
+          "items": [
+            {
+              "icon": "frame",
+              "title": "Small",
+              "text": "A4 on cotton paper, signed. €60."
+            },
+            {
+              "icon": "frame",
+              "title": "Large",
+              "text": "A2, edition of twenty-five. €220."
+            },
+            {
+              "icon": "frame",
+              "title": "Wall",
+              "text": "Made to measure. Ask me."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Commission a *picture*",
+          "text": "Tell me where it is and what time the sun goes.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Pictures",
+            "to": "/#pictures"
+          },
+          {
+            "label": "Prints",
+            "to": "/#prints"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

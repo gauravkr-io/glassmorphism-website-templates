@@ -116,7 +116,7 @@
       "sections": [
         {
           "type": "hero",
-          "variant": "split",
+          "variant": "shelf",
           "title": "Glass that waits for the *light*",
           "text": "Small batches, blown and cut by hand. No two pieces hold colour in quite the same way.",
           "actions": [
@@ -129,35 +129,20 @@
               "to": "/studio"
             }
           ],
-          "media": {
-            "art": "vase",
-            "alt": "A tinted glass vase"
-          },
-          "floats": {
-            "layout": "orbit",
-            "items": [
-              {
-                "icon": "flame",
-                "name": "Fire"
-              },
-              {
-                "icon": "droplets",
-                "name": "Water"
-              },
-              {
-                "icon": "sun",
-                "name": "Light"
-              },
-              {
-                "icon": "flower-2",
-                "name": "Flowers"
-              },
-              {
-                "icon": "gem",
-                "name": "Colour"
-              }
-            ]
-          }
+          "items": [
+            {
+              "product": "sorrel-vase"
+            },
+            {
+              "product": "evening-lamp"
+            },
+            {
+              "product": "long-carafe"
+            },
+            {
+              "product": "window-bottle"
+            }
+          ]
         },
         {
           "type": "products",

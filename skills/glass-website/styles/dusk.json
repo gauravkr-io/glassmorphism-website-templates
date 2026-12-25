@@ -1,0 +1,52 @@
+{
+  "name": "dusk",
+  "label": "Dusk",
+  "material": "clear",
+  "backdrop": "lake",
+  "nav": "islands",
+  "radius": 28,
+  "blurb": "Barely-there glass over a still lake at the pink end of the evening.",
+  "bestFor": "Wellness, courses, meditation, travel",
+  "fonts": {
+    "display": "inter",
+    "body": "inter"
+  },
+  "type": {
+    "weight": 640,
+    "tracking": "-0.035em",
+    "leading": 1.06
+  },
+  "glassAlpha": {
+    "light": 0.4,
+    "dark": 0.36
+  },
+  "blur": 20,
+  "light": {
+    "bg": "#eadff0",
+    "s1": "#fbf1f3",
+    "s2": "#f3c3d2",
+    "s3": "#cbbcec",
+    "s4": "#f7cdb4",
+    "ink": "#22153d",
+    "soft": "#4b3b66",
+    "accent": "#6a2583",
+    "fill": "#5b3a92",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#5a3f86"
+  },
+  "dark": {
+    "bg": "#1d1636",
+    "s1": "#2a2049",
+    "s2": "#63345f",
+    "s3": "#443a86",
+    "s4": "#6a3434",
+    "ink": "#fdf6fc",
+    "soft": "#dccfe6",
+    "accent": "#f6bfdb",
+    "fill": "#f3d5ee",
+    "onFill": "#2c1440",
+    "glass": "#40335f",
+    "shade": "#0a0618"
+  }
+}

@@ -1,83 +1,237 @@
+<div align="center">
+
+![Glasscraft, twenty glass layouts in light and dark](docs/banner.jpg)
+
 # Glasscraft
 
-Skills and tools for designing complete glass websites. Give an AI coding agent a short brief, or edit one JSON file yourself, and get a fast static site with light and dark themes, floating icons and glass navigation you can set to any opacity.
+**Twenty glass website layouts for shops, portfolios and businesses.**<br>
+Light and dark themes, floating icons, and navigation you can fade from clear to solid.
 
-![Eight glass styles, each in light and dark](docs/styles.jpg)
+[Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-layouts) · [Recipes](#recipes) · [Beginner guide](GUIDE.md)
 
-## What is inside
+![Layouts changing between light and dark](docs/layouts.gif)
 
-| Part | What it does |
-| --- | --- |
-| `skills/glass-website` | Plans, writes and builds a whole site |
-| `skills/glass-style` | Makes a new glass look or a palette from a brand colour |
-| `skills/glass-review` | Tests and polishes a glass interface, including ones built elsewhere |
+</div>
 
-The builder lives in `skills/glass-website`. It has no dependencies and needs Node 20 or newer.
+## Why it is different
 
-## Try it
+- **Layout and content are separate.** Any of the 20 layouts can wear any content. Change your mind later and keep every word.
+- **The glass is yours to set.** Navigation opacity, glass opacity, blur, corners and brand colour, all live in the browser.
+- **It stays readable.** Text colours are tested against every scene at clear, normal and solid glass.
+- **Nothing to install.** It needs Node 20 or newer and has no other dependencies. The finished site is plain HTML, CSS and JavaScript.
+
+## Start in one minute
 
 ```
-node skills/glass-website/scripts/glasscraft.mjs new sites/hello --preset portfolio --style aurora
-node skills/glass-website/scripts/glasscraft.mjs studio sites/hello
+git clone <this repository> glasscraft
+cd glasscraft
+node skills/glass-website/scripts/glasscraft.mjs start
 ```
 
-Open http://localhost:4400. The studio panel changes the style, material, backdrop, navigation, opacity, blur and brand colour while you watch. "Copy design" gives you the JSON to keep.
+Answer seven questions. You get a finished site to edit.
 
-Run `npm link` once and the command shortens to `glasscraft`.
+![Seven questions in the terminal](docs/start.webp)
 
-| Command | Result |
+Then open the studio and shape it:
+
+```
+node skills/glass-website/scripts/glasscraft.mjs studio sites/bluebell-books
+```
+
+![The studio panel beside a live site](docs/studio.webp)
+
+Pick a layout, move the sliders, press **Save to my site**. New to this? The [beginner guide](GUIDE.md) walks through a whole example.
+
+> **Shorter commands.** Run `npm link` once inside this folder. After that you can type `glasscraft start` instead of the full path. The rest of this page uses the short form.
+
+## The twenty layouts
+
+Browse them all in your browser with `glasscraft gallery`. The groups show what each demo was written for. Every layout works for every purpose.
+
+### Shops
+
+<table>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/shop/preview.webp" alt="The Shelf layout in light and dark"><br><b>Shelf</b> <code>--layout shop</code><br>Products stand on a glass shelf, ready to add to the basket.</td>
+<td width="50%"><img src="skills/glass-website/presets/monolith/preview.webp" alt="The Monolith layout in light and dark"><br><b>Monolith</b> <code>--layout monolith</code><br>Tilted panes of product circle a calm centre card. Hover to straighten them.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/runway/preview.webp" alt="The Runway layout in light and dark"><br><b>Runway</b> <code>--layout runway</code><br>Tall panes open as you move across them, like a rail of clothes.</td>
+<td width="50%"><img src="skills/glass-website/presets/gadget/preview.webp" alt="The Gadget layout in light and dark"><br><b>Gadget</b> <code>--layout gadget</code><br>One product in the light, facts pointing at it, and a bar to buy it.</td>
+</tr>
+</table>
+
+### Portfolios
+
+<table>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/portfolio/preview.webp" alt="The Studio layout in light and dark"><br><b>Studio</b> <code>--layout portfolio</code><br>Words on the left, a picture ringed with floating icons on the right.</td>
+<td width="50%"><img src="skills/glass-website/presets/resume/preview.webp" alt="The Résumé layout in light and dark"><br><b>Résumé</b> <code>--layout resume</code><br>An identity card on the left and your story on the right. Made for a one-page CV.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/gallery/preview.webp" alt="The Gallery layout in light and dark"><br><b>Gallery</b> <code>--layout gallery</code><br>A wall of pictures with one glass card in the middle.</td>
+<td width="50%"><img src="skills/glass-website/presets/agency/preview.webp" alt="The Index layout in light and dark"><br><b>Index</b> <code>--layout agency</code><br>Projects listed at headline size. A preview appears as you point at each one.</td>
+</tr>
+</table>
+
+### Businesses, services and events
+
+<table>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/product/preview.webp" alt="The Launch layout in light and dark"><br><b>Launch</b> <code>--layout product</code><br>A centred statement with a constellation of linked icons.</td>
+<td width="50%"><img src="skills/glass-website/presets/event/preview.webp" alt="The Poster layout in light and dark"><br><b>Poster</b> <code>--layout event</code><br>Very large type across blocks of colour. Made for a date.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/retreat/preview.webp" alt="The Horizon layout in light and dark"><br><b>Horizon</b> <code>--layout retreat</code><br>One statement over a wide view, with three facts on a ledge.</td>
+<td width="50%"><img src="skills/glass-website/presets/atelier/preview.webp" alt="The Atelier layout in light and dark"><br><b>Atelier</b> <code>--layout atelier</code><br>A framed window of overlapping sheets, with a tile board on the right.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/stillness/preview.webp" alt="The Stillness layout in light and dark"><br><b>Stillness</b> <code>--layout stillness</code><br>A wide scene on top, then a course of picture cards with numbered pages.</td>
+<td width="50%"><img src="skills/glass-website/presets/reef/preview.webp" alt="The Reef layout in light and dark"><br><b>Reef</b> <code>--layout reef</code><br>A pane with a flowing edge cuts across large artwork, with a facts bar below.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/crystal/preview.webp" alt="The Crystal layout in light and dark"><br><b>Crystal</b> <code>--layout crystal</code><br>Working cast-glass controls spread out like pieces on a table.</td>
+<td width="50%"><img src="skills/glass-website/presets/workspace/preview.webp" alt="The Workspace layout in light and dark"><br><b>Workspace</b> <code>--layout workspace</code><br>Your words on the left, a plate of working controls on the right.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/console/preview.webp" alt="The Console layout in light and dark"><br><b>Console</b> <code>--layout console</code><br>The home page is a control room with a side menu, tiles and a progress ring.</td>
+<td width="50%"><img src="skills/glass-website/presets/strata/preview.webp" alt="The Strata layout in light and dark"><br><b>Strata</b> <code>--layout strata</code><br>Sheets of acrylic slide over each other inside a frame, among polished beads.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/cafe/preview.webp" alt="The Café layout in light and dark"><br><b>Café</b> <code>--layout cafe</code><br>Your words beside a written menu, with prices on dotted lines.</td>
+<td width="50%"><img src="skills/glass-website/presets/clinic/preview.webp" alt="The Booking layout in light and dark"><br><b>Booking</b> <code>--layout clinic</code><br>The form is the first thing on the page. Made for clinics, salons and trades.</td>
+</tr>
+</table>
+
+All of them adapt to phones.
+
+![Six layouts on phones](docs/phones.webp)
+
+## Recipes
+
+Each one makes a complete site you can edit.
+
+| I want | Command |
 | --- | --- |
-| `new <folder>` | A working site from a preset |
-| `dev <folder>` | Local server that rebuilds when you save |
-| `studio <folder>` | The same, with the design panel |
-| `build <folder>` | Static files in `dist`, ready for any host |
-| `check <folder>` | Tests contrast, links, images and headings |
-| `palette "#hex"` | Light and dark colours from one brand colour |
-| `list` | Every style, section, icon and piece of art |
+| A fashion shop | `glasscraft new sites/shop --layout runway` |
+| A single product launch | `glasscraft new sites/launch --layout gadget --brand "#e4572e"` |
+| A furniture or jewellery shop | `glasscraft new sites/store --layout monolith` |
+| A one-page CV | `glasscraft new sites/cv --layout resume --name "Your Name"` |
+| A photographer's portfolio | `glasscraft new sites/photos --layout gallery` |
+| A developer or designer portfolio | `glasscraft new sites/me --layout portfolio` |
+| A studio or agency site | `glasscraft new sites/studio --layout agency` |
+| A café or restaurant | `glasscraft new sites/cafe --layout cafe` |
+| A clinic, salon or trade with bookings | `glasscraft new sites/clinic --layout clinic` |
+| A software product | `glasscraft new sites/app --layout console` |
+| An event | `glasscraft new sites/event --layout event` |
 
-## Use it with Claude Code
+**Mix any layout with any purpose** by adding `--for`:
+
+```
+glasscraft new sites/ocean-shop  --layout reef    --for shop
+glasscraft new sites/ocean-me    --layout reef    --for portfolio
+glasscraft new sites/ocean-firm  --layout reef    --for business
+```
+
+**Change the layout of a site you already wrote.** Your words, pages and products stay, and the old version is kept in `site.backup.json`:
+
+```
+glasscraft layout sites/cafe stillness
+glasscraft layout sites/cafe stillness --keep colours
+```
+
+## Set the glass
+
+![Navigation opacity moving from clear to solid, in light and dark](docs/opacity.gif)
+
+Everything lives in one file, `site.json`:
+
+```json
+{
+  "theme": "auto",
+  "design": {
+    "style": "abyss",
+    "brand": "#0a84ff",
+    "material": "crystal",
+    "backdrop": "lake",
+    "glassOpacity": 0.45,
+    "blur": 16,
+    "radius": 24
+  },
+  "nav": {
+    "shape": "pill",
+    "opacity": { "top": 0, "scrolled": 0.6 }
+  },
+  "controls": ["theme", "navOpacity", "glassOpacity", "motion"]
+}
+```
+
+| Setting | Choices |
+| --- | --- |
+| Styles | sky, aurora, prism, ember, lagoon, noir, bloom, reed, pearl, dusk, abyss, crystal, slate, mauve, cream, stone |
+| Materials | frosted, clear, liquid, iridescent, grain, smoked, reeded, stained, crystal, acrylic |
+| Backdrops | sky, aurora, prism, ember, lagoon, noir, bloom, columns, ribbon, lake, reef, softbox, daylight, objects, plinth, or your own photo |
+| Navigation | pill, bar, islands, dock, rail, window |
+| Visitor controls | Any of theme, navigation opacity, glass opacity and motion |
+
+Below about 45% scrolled opacity, a dark photo passing under the navigation can make its labels hard to read. The checker warns you.
+
+## What is in the box
+
+- 20 section types, including filters, gallery, pricing, schedule, countdown, questions and forms
+- A basket that hands over to email or your own checkout
+- Search with Ctrl K or Cmd K, and a phone menu
+- 183 icons and 41 illustrations that recolour with the theme
+- Six floating icon layouts, with your own logos if you like
+- Support for keyboards, screen readers, reduced motion and reduced transparency
+
+## Use it with an AI coding agent
+
+Glasscraft is also a set of skills. In Claude Code:
 
 ```
 claude --plugin-dir /path/to/glasscraft
 ```
 
-Then ask for what you want, for example "Build a glass website for my pottery studio, with a shop and a very clear navigation bar".
+Then ask in plain words:
 
-To install it for good, from inside Claude Code:
+> Build a glass website for my pottery studio with a shop. Use the monolith layout, our green #2f6b4f, and a navigation bar that is clear until you scroll.
 
-```
-/plugin marketplace add /path/to/glasscraft
-/plugin install glasscraft@glasscraft
-```
+| Skill | What it does |
+| --- | --- |
+| `glass-website` | Plans, writes and builds a whole site |
+| `glass-style` | Makes a new glass look or a palette from a brand colour |
+| `glass-review` | Tests and polishes a glass interface, including ones built elsewhere |
 
-## What you can choose
+To install it for good, from inside Claude Code run `/plugin marketplace add /path/to/glasscraft` and then `/plugin install glasscraft@glasscraft`.
 
-- **8 styles**: sky, aurora, prism, ember, lagoon, noir, bloom, reed
-- **8 materials**: frosted, clear, liquid, iridescent, grain, smoked, reeded, stained
-- **8 backdrops**, or your own photo
-- **5 navigation shapes**: pill, bar, islands, dock, rail
-- **6 floating icon layouts**, using 111 built-in icons or your own logos
-- **20 section types**, including a shop with a basket, pricing, filters, gallery, schedule and forms
-- **5 starter sites**: portfolio, product, shop, event, retreat
+## Commands
 
-They mix freely, and any brand colour can replace the palette.
+| Command | Result |
+| --- | --- |
+| `start` | Seven questions, then a site |
+| `gallery` | Every layout in your browser |
+| `new <folder>` | A site from `--layout`, with `--for`, `--brand`, `--name` and `--style` |
+| `layout <folder> <name>` | A new layout, the same words |
+| `studio <folder>` | Live design panel with Save |
+| `dev <folder>` | Rebuilds each time you save a file |
+| `check <folder>` | Tests contrast, links, images and headings |
+| `build <folder>` | Finished files in `dist` |
+| `list` | Every layout, style, section, icon and illustration |
+| `palette "#hex"` | Light and dark colours from one colour |
 
-## Navigation opacity
+## Learn more
 
-```json
-"nav": { "shape": "pill", "opacity": { "top": 0, "scrolled": 0.6 } }
-```
-
-That bar is invisible at the top of the page and becomes a pane of glass after scrolling. Visitors can also adjust it from the appearance panel. Text colours are tested against each scene at 0, normal and full glass opacity, so they stay readable across the range. Photos are the exception and need a look by eye.
-
-![The appearance panel](docs/appearance-panel.jpg)
+- [Beginner guide](GUIDE.md): a full example from start to published
+- [Every setting](skills/glass-website/references/config.md)
+- [Every section and layout](skills/glass-website/references/sections.md)
+- [Creative direction](skills/glass-website/references/creative-direction.md)
+- [Design system for custom CSS](skills/glass-website/references/design-system.md)
 
 ## Tests
 
-```
-npm test
-```
+`npm test` builds every layout with every kind of content and checks each one.
 
 ## Licences
 
-The code is MIT. Fonts use the SIL Open Font License and icons come from Lucide under the ISC licence. Their texts are in `skills/glass-website/assets/licenses`. All names and content in the presets are made up.
+The code is MIT. Fonts use the SIL Open Font License and icons come from Lucide under the ISC licence. Their texts are in `skills/glass-website/assets/licenses`. All names and content in the demos are made up.

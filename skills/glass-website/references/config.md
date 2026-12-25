@@ -41,8 +41,9 @@ Only `style` is needed. Everything else overrides it.
 
 - `brand` builds a new light and dark palette from one colour, with contrast already corrected.
 - `spread` sets how far the scene colours move from the brand hue. 20 is calm and 70 is loud.
-- `material`: frosted, clear, liquid, iridescent, grain, smoked, reeded, stained.
-- `backdrop`: sky, aurora, prism, ember, lagoon, noir, bloom, columns. For a photo use `{ "image": "assets/view.webp", "veil": 0.6 }`. The checker cannot see inside a photo, so look at it in both themes and raise `veil` until text is easy to read.
+- `material`: frosted, clear, liquid, iridescent, grain, smoked, reeded, stained, crystal, acrylic.
+- `style`: sky, aurora, prism, ember, lagoon, noir, bloom, reed, pearl, dusk, abyss, crystal, slate, mauve, cream, stone.
+- `backdrop`: sky, aurora, prism, ember, lagoon, noir, bloom, columns, ribbon, lake, reef, softbox, daylight, objects, plinth. For a photo use `{ "image": "assets/view.webp", "veil": 0.6 }`. The checker cannot see inside a photo, so look at it in both themes and raise `veil` until text is easy to read.
 - Fonts: inter, schibsted-grotesk, archivo, newsreader, hanken-grotesk, bricolage-grotesque, familjen-grotesk, young-serif, unbounded. They are served from the site itself.
 
 ## nav
@@ -58,7 +59,7 @@ Only `style` is needed. Everything else overrides it.
 ```
 
 - `opacity` runs from 0, fully clear, to 1, solid. One number sets both. Blur rises as opacity falls. Keep `scrolled` at 0.45 or more, because pictures pass underneath.
-- `shape`: `pill` floats, `bar` spans the page, `islands` splits into three, `dock` sits at the bottom with icons, `rail` stands at the side.
+- `shape`: `pill` floats, `bar` spans the page, `islands` splits into three, `dock` sits at the bottom with icons, `rail` stands at the side, `window` forms the top edge of the `window` and `layers` heroes and lets go on scroll.
 - Every item needs an `icon`, used by the dock, the rail and the phone menu.
 
 ## Links

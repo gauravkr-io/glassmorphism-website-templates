@@ -1,0 +1,234 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Plain Speaking",
+  "description": "A small studio for names, words and identities.",
+  "logo": {
+    "icon": "quote"
+  },
+  "design": {
+    "style": "noir"
+  },
+  "theme": "light",
+  "nav": {
+    "shape": "rail",
+    "opacity": {
+      "top": 0.45,
+      "scrolled": 0.6
+    },
+    "items": [
+      {
+        "label": "Work",
+        "to": "/work",
+        "icon": "briefcase"
+      },
+      {
+        "label": "Services",
+        "to": "/#services",
+        "icon": "pen-tool"
+      },
+      {
+        "label": "Contact",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ],
+    "action": {
+      "label": "Start something",
+      "to": "/#contact"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Plain Speaking, words and identities",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "index",
+          "title": "We name things, then make them *look* like the name",
+          "actions": [],
+          "items": [
+            {
+              "title": "North Ferry",
+              "tags": [
+                "Identity",
+                "Signs"
+              ],
+              "media": {
+                "art": "landscape",
+                "alt": "",
+                "seed": "ferry"
+              },
+              "to": "/work"
+            },
+            {
+              "title": "Kettle & Pane",
+              "tags": [
+                "Naming"
+              ],
+              "media": {
+                "art": "cup",
+                "alt": ""
+              },
+              "to": "/work"
+            },
+            {
+              "title": "Half Moon Radio",
+              "tags": [
+                "Identity",
+                "Sound"
+              ],
+              "media": {
+                "art": "signal",
+                "alt": ""
+              },
+              "to": "/work"
+            },
+            {
+              "title": "Tall Order",
+              "tags": [
+                "Packaging"
+              ],
+              "media": {
+                "art": "bottle",
+                "alt": ""
+              },
+              "to": "/work"
+            },
+            {
+              "title": "The Quiet Bank",
+              "tags": [
+                "Words"
+              ],
+              "media": {
+                "art": "tower",
+                "alt": ""
+              },
+              "to": "/work"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "services",
+          "title": "What we are asked for",
+          "items": [
+            {
+              "icon": "pen-tool",
+              "title": "Names",
+              "text": "Three good ones, checked in the languages you sell in."
+            },
+            {
+              "icon": "palette",
+              "title": "Identities",
+              "text": "A mark, a voice and rules short enough to follow."
+            },
+            {
+              "icon": "book-open",
+              "title": "Words",
+              "text": "The sentence everyone in the company can repeat."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "What is it *called*?",
+          "text": "If you do not know yet, that is the best time to write.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    },
+    {
+      "path": "work",
+      "title": "Work",
+      "description": "Selected naming and identity projects.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Work"
+        },
+        {
+          "type": "collection",
+          "id": "all",
+          "columns": 2,
+          "items": [
+            {
+              "title": "North Ferry",
+              "text": "Signs you can read from a moving deck.",
+              "groups": [
+                "Identity"
+              ],
+              "media": {
+                "art": "landscape",
+                "alt": "",
+                "seed": "ferry"
+              }
+            },
+            {
+              "title": "Kettle & Pane",
+              "text": "A tea room in a greenhouse.",
+              "groups": [
+                "Naming"
+              ],
+              "media": {
+                "art": "cup",
+                "alt": ""
+              }
+            },
+            {
+              "title": "Half Moon Radio",
+              "text": "An identity that is mostly a sound.",
+              "groups": [
+                "Identity"
+              ],
+              "media": {
+                "art": "signal",
+                "alt": ""
+              }
+            },
+            {
+              "title": "Tall Order",
+              "text": "A bottle with the instructions on the front.",
+              "groups": [
+                "Packaging"
+              ],
+              "media": {
+                "art": "bottle",
+                "alt": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Work",
+            "to": "/work"
+          },
+          {
+            "label": "Services",
+            "to": "/#services"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

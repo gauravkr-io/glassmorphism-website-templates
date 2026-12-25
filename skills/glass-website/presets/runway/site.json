@@ -1,0 +1,200 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Selvedge Row",
+  "description": "A short rail of well-cut clothes, remade each season.",
+  "logo": {
+    "icon": "scissors"
+  },
+  "design": {
+    "style": "prism"
+  },
+  "theme": "light",
+  "currency": "EUR",
+  "checkout": "mailto:orders@example.com",
+  "nav": {
+    "shape": "islands",
+    "opacity": {
+      "top": 0.45,
+      "scrolled": 0.72
+    },
+    "items": [
+      {
+        "label": "The rail",
+        "to": "/rail",
+        "icon": "shirt"
+      },
+      {
+        "label": "Fit",
+        "to": "/#fit",
+        "icon": "ruler"
+      },
+      {
+        "label": "Repairs",
+        "to": "/#repairs",
+        "icon": "scissors"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "long-coat",
+      "name": "The long coat",
+      "text": "Wool, half lined, deep pockets.",
+      "price": 390,
+      "group": "Outerwear",
+      "media": {
+        "art": "coat",
+        "alt": "The long coat",
+        "seed": "long-coat"
+      }
+    },
+    {
+      "id": "column-dress",
+      "name": "Column dress",
+      "text": "Cut on the bias. No zip.",
+      "price": 240,
+      "group": "Dresses",
+      "media": {
+        "art": "dress",
+        "alt": "Column dress",
+        "seed": "column-dress"
+      }
+    },
+    {
+      "id": "flat-bag",
+      "name": "Flat bag",
+      "text": "One hide, four seams.",
+      "price": 210,
+      "group": "Accessories",
+      "media": {
+        "art": "bag",
+        "alt": "Flat bag",
+        "seed": "flat-bag"
+      }
+    },
+    {
+      "id": "wide-hat",
+      "name": "Wide hat",
+      "text": "Felt that forgives a suitcase.",
+      "price": 95,
+      "group": "Accessories",
+      "media": {
+        "art": "hat",
+        "alt": "Wide hat",
+        "seed": "wide-hat"
+      }
+    },
+    {
+      "id": "court-shoe",
+      "name": "Court shoe",
+      "text": "Resoled for free, once.",
+      "price": 180,
+      "group": "Shoes",
+      "media": {
+        "art": "shoe",
+        "alt": "Court shoe",
+        "seed": "court-shoe"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "index",
+      "title": "Selvedge Row, a short rail of clothes",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "lookbook",
+          "title": "Five pieces. *Many* mornings",
+          "text": "We make a short rail each season and stop when it sells.",
+          "actions": [
+            {
+              "label": "See the rail",
+              "to": "/rail"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "fit",
+          "title": "Get the size right",
+          "items": [
+            {
+              "icon": "ruler",
+              "title": "Measure something you love",
+              "text": "Lay it flat and compare it with our numbers."
+            },
+            {
+              "icon": "package",
+              "title": "Try two",
+              "text": "Order both sizes. Sending one back is free."
+            },
+            {
+              "icon": "message-circle",
+              "title": "Ask a cutter",
+              "text": "The people who cut it answer the email."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "id": "repairs",
+          "title": "We mend what we *make*",
+          "text": "Send it back with a note pinned on.",
+          "actions": [
+            {
+              "label": "Book a repair",
+              "to": "mailto:repairs@example.com"
+            }
+          ],
+          "art": "coat"
+        }
+      ]
+    },
+    {
+      "path": "rail",
+      "title": "The rail",
+      "description": "Every piece available this season.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "The rail"
+        },
+        {
+          "type": "products",
+          "id": "all"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "The rail",
+            "to": "/rail"
+          },
+          {
+            "label": "Fit",
+            "to": "/#fit"
+          },
+          {
+            "label": "Repairs",
+            "to": "/#repairs"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

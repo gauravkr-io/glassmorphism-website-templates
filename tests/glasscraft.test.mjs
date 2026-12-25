@@ -7,7 +7,12 @@ import { build, listStyles, NAV_SHAPES, SKILL } from '../skills/glass-website/en
 import { checkSite, checkStyle } from '../skills/glass-website/engine/check.mjs';
 import { contrast, hexToOklch, hexToRgb, oklch, paletteFrom } from '../skills/glass-website/engine/color.mjs';
 import { art, motifNames } from '../skills/glass-website/engine/art.mjs';
-import { href, inline, markdown } from '../skills/glass-website/engine/html.mjs';
+import { href, iconNames, inline, markdown } from '../skills/glass-website/engine/html.mjs';
+import { applyLayout, contentFor, layoutNames, layoutSite, listLayouts, purposes } from '../skills/glass-website/engine/layouts.mjs';
+import { heroVariants } from '../skills/glass-website/engine/heroes.mjs';
+import { sectionTypes } from '../skills/glass-website/engine/sections.mjs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const work = mkdtempSync(join(tmpdir(), 'glasscraft-'));
 after(() => rmSync(work, { recursive: true, force: true }));
@@ -103,4 +108,106 @@ test('art is repeatable and has unique ids', () => {
 test('markdown handles the common blocks', () => {
   const html = markdown('## Title\n\nSome **bold**.\n\n- one\n- two\n\n```\n<b>\n```\n\n> quote');
   for (const part of ['<h2 id="title">', '<strong>bold</strong>', '<ul><li>one</li>', '&lt;b&gt;', '<blockquote>quote']) assert.ok(html.includes(part), part);
+});
+
+const REPO = fileURLToPath(new URL('..', import.meta.url));
+const CLI = join(SKILL, 'scripts/glasscraft.mjs');
+const cli = (argv, input) => spawnSync(process.execPath, [CLI, ...argv], { cwd: work, input, encoding: 'utf8' });
+
+test('there are twenty layouts and each has its own composition', () => {
+  assert.equal(layoutNames().length, 20);
+  assert.equal(new Set(listLayouts().map((l) => l.hero)).size, 20);
+  for (const l of listLayouts()) {
+    assert.equal(layoutSite(l.name).pages[0].sections[0].variant, l.hero, l.name);
+    assert.ok(existsSync(join(SKILL, 'presets', l.name, 'preview.webp')), `${l.name} has a preview`);
+  }
+});
+
+test('every layout works with shop, portfolio and business content', () => {
+  for (const layout of layoutNames()) for (const purpose of purposes) {
+    const from = contentFor(layout, purpose);
+    const dir = siteFrom(from, (s) => Object.assign(s, applyLayout(s, layout)));
+    assert.deepEqual(checkSite(build(dir)).errors, [], `${layout} for ${purpose}`);
+  }
+});
+
+test('changing layout keeps words, pages, products and links', () => {
+  const before = layoutSite('shop');
+  for (const name of layoutNames()) {
+    const after = applyLayout(before, name);
+    const { variant: a, ...heroBefore } = before.pages[0].sections[0];
+    const { variant: b, ...heroAfter } = after.pages[0].sections[0];
+    assert.deepEqual(heroAfter, heroBefore);
+    assert.deepEqual(after.pages.slice(1), before.pages.slice(1));
+    assert.deepEqual([after.products, after.nav.items, after.name], [before.products, before.nav.items, before.name]);
+  }
+});
+
+test('every hero copes with nothing but a title', () => {
+  for (const variant of heroVariants) {
+    const result = build(siteFrom('retreat', (s) => { s.nav.items = []; delete s.nav.action; s.footer = {}; s.pages = [{ path: 'index', title: 'Bare', sections: [{ type: 'hero', variant, title: 'Bare' }] }]; }));
+    assert.deepEqual(checkSite(result).errors, [], variant);
+    assert.doesNotMatch(home(result), /undefined|\[object|NaN/, variant);
+  }
+});
+
+test('every section type builds', () => {
+  const extra = [
+    { type: 'stats', items: [{ value: '4', label: 'Rooms' }] },
+    { type: 'quotes', title: 'Said', items: [{ quote: 'Good.', name: 'A', role: 'B' }] },
+    { type: 'prose', markdown: '## Hello\n\nText.' }
+  ];
+  const used = new Set(extra.map((s) => s.type));
+  for (const name of layoutNames()) for (const p of layoutSite(name).pages) for (const s of p.sections) used.add(s.type);
+  assert.deepEqual(sectionTypes.filter((t) => !used.has(t)), []);
+  assert.deepEqual(checkSite(build(siteFrom('retreat', (s) => { s.pages[0].sections.push(...extra); }))).errors, []);
+});
+
+test('the setup questions make a working site', () => {
+  const run = cli(['start'], 'Bluebell & Co\n1\n3\n7a2e8c\ndark\n10\nshop@bluebell.test\n');
+  assert.equal(run.status, 0, run.stderr);
+  const dir = join(work, 'sites/bluebell-co');
+  const site = JSON.parse(readFileSync(join(dir, 'site.json'), 'utf8'));
+  assert.deepEqual([site.name, site.theme, site.design.brand, site.nav.opacity.top, site.pages[0].sections[0].variant], ['Bluebell & Co', 'dark', '#7a2e8c', 0.1, 'lookbook']);
+  assert.equal(site.checkout, 'mailto:shop@bluebell.test');
+  assert.deepEqual(checkSite(build(dir)).errors, []);
+  assert.notEqual(cli(['new', 'sites/bluebell-co']).status, 0, 'it must not write over a site');
+  assert.equal(cli(['layout', 'sites/bluebell-co', 'reef', '--keep', 'colours']).status, 0);
+  const changed = JSON.parse(readFileSync(join(dir, 'site.json'), 'utf8'));
+  assert.deepEqual([changed.name, changed.design.brand, changed.pages[0].sections[0].variant], ['Bluebell & Co', '#7a2e8c', 'wave']);
+  assert.ok(existsSync(join(dir, 'site.backup.json')));
+});
+
+test('unusual answers are asked again, not accepted', () => {
+  const run = cli(['start'], 'Odd\n9\n2\n99\n1\npurple\n#123\nblue\nlight\n400\n0\nnot-an-email\nme@odd.test\n');
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stdout.match(/try that again/g).length, 6);
+});
+
+test('the examples in the beginner guide work', () => {
+  const guide = readFileSync(join(REPO, 'GUIDE.md'), 'utf8');
+  const examples = [...guide.matchAll(/```json\n([\s\S]*?)```/g)].map((m) => m[1].trim());
+  const parse = (t) => JSON.parse(t.startsWith('{') ? t : `{${t.replace(/,$/, '')}}`);
+  const [headline, product, opacity, faq, media, logo, address] = examples.map(parse);
+  const dir = siteFrom('runway', (s) => {
+    Object.assign(s.pages[0].sections[0], headline); s.products.push({ ...product, ...media }); Object.assign(s.nav, opacity);
+    s.pages[0].sections.push(faq); Object.assign(s, logo, address);
+  });
+  writeFileSync(join(dir, 'custom.css'), '');
+  cpSync(join(SKILL, 'presets/shop/preview.webp'), join(dir, 'assets/night-train.webp'));
+  writeFileSync(join(dir, 'assets/logo.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  const result = build(dir);
+  assert.deepEqual(checkSite(result).errors, []);
+  assert.ok(existsSync(join(result.out, 'sitemap.xml')));
+});
+
+test('the documents point at things that exist', () => {
+  for (const file of ['README.md', 'GUIDE.md']) {
+    const text = readFileSync(join(REPO, file), 'utf8');
+    for (const [, link] of [...text.matchAll(/\]\(([^)#\s]+)[^)]*\)/g), ...text.matchAll(/src="([^"]+)"/g)]) if (!/^https?:/.test(link)) assert.ok(existsSync(join(REPO, link)), `${file}: ${link}`);
+    for (const [, name] of text.matchAll(/--layout (\w+)/g)) assert.ok(layoutNames().includes(name), `${file}: ${name}`);
+  }
+  const readme = readFileSync(join(REPO, 'README.md'), 'utf8');
+  assert.ok(readme.includes(`${iconNames.length} icons and ${motifNames.length} illustrations`));
+  assert.ok(readme.includes(`${sectionTypes.length} section types`));
 });

@@ -1,0 +1,52 @@
+{
+  "name": "stone",
+  "label": "Stone",
+  "material": "frosted",
+  "backdrop": "plinth",
+  "nav": "bar",
+  "radius": 14,
+  "blurb": "Frosted cards among sandstone, brass and a warm lamp.",
+  "bestFor": "Interiors, jewellery, furniture, premium services",
+  "fonts": {
+    "display": "familjen-grotesk",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 600,
+    "tracking": "-0.035em",
+    "leading": 1.02
+  },
+  "glassAlpha": {
+    "light": 0.46,
+    "dark": 0.46
+  },
+  "blur": 18,
+  "light": {
+    "bg": "#ddd3c5",
+    "s1": "#f5eee4",
+    "s2": "#d2c1ab",
+    "s3": "#efc9a7",
+    "s4": "#bfcbd2",
+    "ink": "#1f1711",
+    "soft": "#4a3c30",
+    "accent": "#7a3310",
+    "fill": "#2f211a",
+    "onFill": "#ffe8d1",
+    "glass": "#fffaf2",
+    "shade": "#6a5440"
+  },
+  "dark": {
+    "bg": "#17120e",
+    "s1": "#261e18",
+    "s2": "#4a3a2b",
+    "s3": "#6a3f22",
+    "s4": "#33434c",
+    "ink": "#fbf3e9",
+    "soft": "#d8c9b8",
+    "accent": "#ffc08f",
+    "fill": "#ffcfa3",
+    "onFill": "#2b1607",
+    "glass": "#3b3026",
+    "shade": "#050302"
+  }
+}

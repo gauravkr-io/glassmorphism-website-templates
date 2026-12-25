@@ -49,3 +49,15 @@
 @media (prefers-reduced-transparency: reduce) {
   :root { --glass-a: .96 !important; --nav-top: .98 !important; --nav-scrolled: .98 !important; }
 }
+
+/* Acrylic: a thick clear slab. The edge catches light at two corners. */
+[data-material="acrylic"] .glass { border-color: var(--rim); box-shadow: 0 34px 60px -30px rgb(var(--shade) / var(--shadow-a)), 0 10px 20px -12px rgb(var(--shade) / calc(var(--shadow-a) * .7)), inset 0 0 0 1px var(--sheen), inset 0 0 18px var(--sheen); }
+[data-material="acrylic"] .glass::after { inset: -1px; padding: 2px; background: conic-gradient(from 300deg, var(--shine), transparent 12% 38%, var(--shine) 50%, transparent 62% 88%, var(--shine)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); z-index: 0; }
+
+/* Crystal: cast glass with a gloss band, a thick lower lip and a caustic glow */
+[data-material="crystal"] :is(.glass, .gem) { border-color: color-mix(in oklab, var(--rim) 70%, rgb(var(--shade) / .5)); box-shadow: 0 18px 28px -16px rgb(var(--shade) / var(--shadow-a)), 18px 24px 24px -20px var(--s4), 2px 24px 24px -20px var(--s2), inset 0 0 0 2px var(--rim), inset 0 3px 3px 1px var(--shine), inset 0 -5px 4px -2px var(--shine), inset 0 -14px 18px -12px color-mix(in oklab, var(--s2) 80%, rgb(var(--shade))), inset 12px 0 14px -12px color-mix(in oklab, var(--s3) 70%, rgb(var(--shade))), inset -12px 0 14px -12px color-mix(in oklab, var(--s2) 70%, rgb(var(--shade))); }
+[data-material="crystal"] .glass::after { background: linear-gradient(177deg, var(--shine), transparent 15%), radial-gradient(34% 24% at 96% 100%, var(--s4), transparent), radial-gradient(28% 16% at 6% 100%, var(--s2), transparent), radial-gradient(22% 14% at 98% 0, var(--s3), transparent); opacity: .85; }
+[data-material="crystal"] .gem { background: linear-gradient(177deg, var(--shine), transparent 24%), linear-gradient(90deg, transparent 72%, color-mix(in oklab, var(--s4) 60%, transparent)), rgb(var(--glass) / max(var(--glass-a), .42)); }
+[data-theme="dark"][data-material="crystal"] .glass::after { opacity: .5; }
+[data-material="crystal"] .btn { position: relative; box-shadow: 0 12px 22px -10px rgb(var(--shade) / .55), inset 0 2px 1px rgb(255 255 255 / .5), inset 0 -3px 5px rgb(255 255 255 / .28); }
+[data-material="crystal"] .btn--fill { box-shadow: 0 16px 24px -12px color-mix(in oklab, var(--fill) 80%, transparent), 10px 18px 20px -14px var(--s4), inset 0 2px 1px rgb(255 255 255 / .55), inset 0 -4px 8px rgb(255 255 255 / .22); }

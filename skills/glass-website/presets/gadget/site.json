@@ -1,0 +1,203 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Hush",
+  "description": "Headphones that make trains quiet and voices clear.",
+  "logo": {
+    "icon": "headphones"
+  },
+  "design": {
+    "style": "noir",
+    "material": "clear"
+  },
+  "theme": "dark",
+  "currency": "USD",
+  "checkout": "mailto:orders@example.com",
+  "nav": {
+    "shape": "pill",
+    "opacity": {
+      "top": 0.2,
+      "scrolled": 0.62
+    },
+    "items": [
+      {
+        "label": "Inside",
+        "to": "/#inside",
+        "icon": "cpu"
+      },
+      {
+        "label": "In the box",
+        "to": "/#box",
+        "icon": "package"
+      },
+      {
+        "label": "Questions",
+        "to": "/#questions",
+        "icon": "circle-help"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "hush-one",
+      "name": "Hush One",
+      "text": "Over-ear, 40 hours, folds flat.",
+      "price": 249,
+      "group": "Headphones",
+      "media": {
+        "art": "headphones",
+        "alt": "Hush One",
+        "seed": "hush-one"
+      }
+    },
+    {
+      "id": "hush-case",
+      "name": "Travel case",
+      "text": "Felt lined, fits a coat pocket.",
+      "price": 39,
+      "group": "Extras",
+      "media": {
+        "art": "bag",
+        "alt": "Travel case",
+        "seed": "hush-case"
+      }
+    },
+    {
+      "id": "hush-pads",
+      "name": "Spare pads",
+      "text": "Two minutes to change.",
+      "price": 19,
+      "group": "Extras",
+      "media": {
+        "art": "ring",
+        "alt": "Spare pads",
+        "seed": "hush-pads"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "index",
+      "title": "Hush One, quiet headphones",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "stage",
+          "title": "The train is still *there*",
+          "text": "You just cannot hear it.",
+          "media": {
+            "art": "headphones",
+            "alt": "Over-ear headphones"
+          },
+          "items": [
+            {
+              "product": "hush-one"
+            }
+          ],
+          "points": [
+            {
+              "title": "40 hours",
+              "text": "A working week on one charge."
+            },
+            {
+              "title": "Six microphones",
+              "text": "Four listen out, two listen to you."
+            },
+            {
+              "title": "240 grams",
+              "text": "Lighter than the book you packed."
+            },
+            {
+              "title": "Every part unscrews",
+              "text": "Pads, battery and band."
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "inside",
+          "title": "What is going on in there",
+          "items": [
+            {
+              "width": 4,
+              "icon": "waves",
+              "title": "Quiet that adapts",
+              "text": "It hears the room change and changes with it, so doors do not thump.",
+              "media": {
+                "art": "signal",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "mic",
+              "title": "Your voice, not the street",
+              "text": "Calls work on a windy platform."
+            },
+            {
+              "width": 2,
+              "icon": "battery-charging",
+              "title": "Ten minutes",
+              "text": "Plug in for ten, listen for five hours."
+            },
+            {
+              "width": 4,
+              "icon": "wrench",
+              "title": "Made to be mended",
+              "text": "One screwdriver opens everything, and it is in the box.",
+              "media": {
+                "art": "puzzle",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "products",
+          "id": "box",
+          "title": "Take the whole set"
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Fair questions",
+          "items": [
+            {
+              "q": "Do they work with a cable?",
+              "a": "Yes, even when the battery is empty."
+            },
+            {
+              "q": "How long is the guarantee?",
+              "a": "Three years. Pads and batteries are sold as spares for ten."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Inside",
+            "to": "/#inside"
+          },
+          {
+            "label": "Shop",
+            "to": "/#box"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

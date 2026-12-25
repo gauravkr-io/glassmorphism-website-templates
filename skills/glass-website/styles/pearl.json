@@ -1,0 +1,52 @@
+{
+  "name": "pearl",
+  "label": "Pearl",
+  "material": "acrylic",
+  "backdrop": "ribbon",
+  "nav": "window",
+  "radius": 26,
+  "blurb": "White acrylic sheets over a cream ribbon, with pastel light caught in the edges.",
+  "bestFor": "Product studios, design teams, consumer hardware",
+  "fonts": {
+    "display": "inter",
+    "body": "inter"
+  },
+  "type": {
+    "weight": 680,
+    "tracking": "-0.04em",
+    "leading": 1.04
+  },
+  "glassAlpha": {
+    "light": 0.62,
+    "dark": 0.52
+  },
+  "blur": 22,
+  "light": {
+    "bg": "#e6e5ec",
+    "s1": "#fbfafc",
+    "s2": "#f8e3c4",
+    "s3": "#cbdafc",
+    "s4": "#f6d0dd",
+    "ink": "#0f1019",
+    "soft": "#45475a",
+    "accent": "#4038a8",
+    "fill": "#191a2b",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#5b5a80"
+  },
+  "dark": {
+    "bg": "#101119",
+    "s1": "#1c1d29",
+    "s2": "#4d3a22",
+    "s3": "#27386b",
+    "s4": "#5a2b40",
+    "ink": "#f6f5fa",
+    "soft": "#c6c6d4",
+    "accent": "#c3bcff",
+    "fill": "#f6f5fa",
+    "onFill": "#15161f",
+    "glass": "#2c2d3c",
+    "shade": "#020208"
+  }
+}

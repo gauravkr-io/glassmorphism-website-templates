@@ -1,0 +1,52 @@
+{
+  "name": "slate",
+  "label": "Slate",
+  "material": "acrylic",
+  "backdrop": "daylight",
+  "nav": "bar",
+  "radius": 24,
+  "blurb": "A thick clear slab in a grey room with one window open.",
+  "bestFor": "Dashboards, business software, reports",
+  "fonts": {
+    "display": "schibsted-grotesk",
+    "body": "schibsted-grotesk"
+  },
+  "type": {
+    "weight": 680,
+    "tracking": "-0.03em",
+    "leading": 1.08
+  },
+  "glassAlpha": {
+    "light": 0.44,
+    "dark": 0.46
+  },
+  "blur": 18,
+  "light": {
+    "bg": "#c9ccd4",
+    "s1": "#f1f2f6",
+    "s2": "#cfc4f6",
+    "s3": "#b9e4cc",
+    "s4": "#f9c4b7",
+    "ink": "#14161d",
+    "soft": "#373b47",
+    "accent": "#7a2417",
+    "fill": "#f28b7b",
+    "onFill": "#2b0a05",
+    "glass": "#ffffff",
+    "shade": "#4a4f60"
+  },
+  "dark": {
+    "bg": "#15171c",
+    "s1": "#22252c",
+    "s2": "#3c3170",
+    "s3": "#1d4a36",
+    "s4": "#64302a",
+    "ink": "#f4f5f8",
+    "soft": "#c7cad3",
+    "accent": "#ffb5a6",
+    "fill": "#f79a8a",
+    "onFill": "#2b0a05",
+    "glass": "#323640",
+    "shade": "#020204"
+  }
+}

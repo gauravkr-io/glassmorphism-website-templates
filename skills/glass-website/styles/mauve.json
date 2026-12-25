@@ -1,0 +1,52 @@
+{
+  "name": "mauve",
+  "label": "Mauve",
+  "material": "crystal",
+  "backdrop": "daylight",
+  "nav": "islands",
+  "radius": 26,
+  "blurb": "Violet and teal glass on warm plaster in late afternoon.",
+  "bestFor": "Collaboration tools, creative software, agencies",
+  "fonts": {
+    "display": "bricolage-grotesque",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 680,
+    "tracking": "-0.04em",
+    "leading": 1.02
+  },
+  "glassAlpha": {
+    "light": 0.4,
+    "dark": 0.42
+  },
+  "blur": 14,
+  "light": {
+    "bg": "#dcd1d3",
+    "s1": "#f4ebe8",
+    "s2": "#c4b8f3",
+    "s3": "#a9dcd9",
+    "s4": "#f8c4bb",
+    "ink": "#1c1524",
+    "soft": "#443a4e",
+    "accent": "#4a28b4",
+    "fill": "#5a3fdf",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#5d4a68"
+  },
+  "dark": {
+    "bg": "#17131d",
+    "s1": "#251f2e",
+    "s2": "#3f2f86",
+    "s3": "#1a4a4d",
+    "s4": "#642f3c",
+    "ink": "#f8f4fa",
+    "soft": "#cfc6d6",
+    "accent": "#c9b9ff",
+    "fill": "#b9a6ff",
+    "onFill": "#1c0f45",
+    "glass": "#372f43",
+    "shade": "#040207"
+  }
+}

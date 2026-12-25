@@ -1,0 +1,238 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Sam Okoro",
+  "description": "Data engineer who makes reports arrive on time.",
+  "design": {
+    "style": "aurora",
+    "material": "frosted",
+    "brand": "#2447d8",
+    "spread": 28,
+    "backdrop": "ribbon"
+  },
+  "theme": "auto",
+  "nav": {
+    "shape": "dock",
+    "opacity": {
+      "top": 0.3,
+      "scrolled": 0.68
+    },
+    "items": [
+      {
+        "label": "Home",
+        "to": "/",
+        "icon": "user"
+      },
+      {
+        "label": "Work",
+        "to": "/#experience",
+        "icon": "briefcase"
+      },
+      {
+        "label": "Projects",
+        "to": "/#projects",
+        "icon": "folder"
+      },
+      {
+        "label": "Contact",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ],
+    "action": {
+      "label": "Download CV",
+      "to": "mailto:sam@example.com"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Sam Okoro, data engineer",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "profile",
+          "note": {
+            "icon": "briefcase",
+            "text": "Open to senior roles"
+          },
+          "title": "I make the numbers *arrive* on time",
+          "text": "Seven years building the pipes between a database and the meeting where someone asks a question.",
+          "media": {
+            "art": "avatar",
+            "alt": "Portrait placeholder"
+          },
+          "person": {
+            "name": "Sam Okoro",
+            "role": "Data engineer, remote",
+            "ways": [
+              {
+                "icon": "mail",
+                "label": "sam@example.com",
+                "to": "mailto:sam@example.com"
+              },
+              {
+                "icon": "map-pin",
+                "label": "Lagos, UTC+1"
+              }
+            ]
+          },
+          "actions": [
+            {
+              "label": "Email me",
+              "to": "mailto:sam@example.com",
+              "icon": "mail"
+            }
+          ],
+          "items": [
+            {
+              "icon": "database",
+              "title": "Pipelines",
+              "text": "Batch and streaming, with tests."
+            },
+            {
+              "icon": "gauge",
+              "title": "Speed",
+              "text": "Queries people stop waiting for."
+            },
+            {
+              "icon": "bell",
+              "title": "Alerts",
+              "text": "Before the report is wrong."
+            },
+            {
+              "icon": "users",
+              "title": "Teaching",
+              "text": "SQL for people who fear it."
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "id": "experience",
+          "title": "Experience",
+          "items": [
+            {
+              "when": "2023 to now",
+              "title": "Senior data engineer",
+              "meta": "Example Logistics",
+              "text": "Own the daily numbers for forty depots.",
+              "tags": [
+                "Python",
+                "Airflow",
+                "Postgres"
+              ]
+            },
+            {
+              "when": "2019 to 2023",
+              "title": "Data engineer",
+              "meta": "Sample Bank",
+              "text": "Moved nightly jobs to hourly.",
+              "tags": [
+                "Spark",
+                "SQL"
+              ]
+            },
+            {
+              "when": "2019",
+              "title": "BSc Statistics",
+              "meta": "Example University"
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "projects",
+          "title": "Side projects",
+          "columns": 3,
+          "items": [
+            {
+              "title": "Bus board",
+              "text": "Live times for my street on an old tablet.",
+              "groups": [
+                "Hardware"
+              ],
+              "media": {
+                "art": "window",
+                "alt": "",
+                "seed": "bus"
+              }
+            },
+            {
+              "title": "Tiny charts",
+              "text": "A chart library that prints to a terminal.",
+              "groups": [
+                "Open source"
+              ],
+              "media": {
+                "art": "bars",
+                "alt": "",
+                "seed": "tiny"
+              }
+            },
+            {
+              "title": "Rain log",
+              "text": "Ten years of buckets, now a dataset.",
+              "groups": [
+                "Data",
+                "Open source"
+              ],
+              "media": {
+                "art": "signal",
+                "alt": "",
+                "seed": "rain"
+              }
+            }
+          ]
+        },
+        {
+          "type": "strip",
+          "title": "Tools",
+          "items": [
+            {
+              "icon": "terminal",
+              "label": "Python"
+            },
+            {
+              "icon": "database",
+              "label": "Postgres"
+            },
+            {
+              "icon": "workflow",
+              "label": "Airflow"
+            },
+            {
+              "icon": "cloud",
+              "label": "Cloud"
+            },
+            {
+              "icon": "git-branch",
+              "label": "Git"
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Say *hello*",
+          "text": "I read everything and answer most of it.",
+          "form": {
+            "mailto": "sam@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email",
+            "to": "mailto:sam@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

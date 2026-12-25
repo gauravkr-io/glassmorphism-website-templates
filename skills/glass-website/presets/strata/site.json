@@ -1,0 +1,186 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Quarry",
+  "description": "Search across a company’s own documents, with sources shown.",
+  "logo": {
+    "icon": "layers"
+  },
+  "design": {
+    "style": "cream"
+  },
+  "theme": "light",
+  "nav": {
+    "shape": "window",
+    "opacity": {
+      "top": 0.5,
+      "scrolled": 0.74
+    },
+    "items": [
+      {
+        "label": "How it works",
+        "to": "/#how",
+        "icon": "workflow"
+      },
+      {
+        "label": "Security",
+        "to": "/#security",
+        "icon": "lock"
+      },
+      {
+        "label": "Questions",
+        "to": "/#questions",
+        "icon": "circle-help"
+      }
+    ],
+    "action": {
+      "label": "Ask for a demo",
+      "to": "/#contact"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Quarry, answers from your own documents",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "layers",
+          "title": "Ask your files. See the *source*",
+          "text": "Quarry reads the documents you already have and answers with the page it came from.",
+          "actions": [
+            {
+              "label": "Ask for a demo",
+              "to": "#contact"
+            },
+            {
+              "label": "How it works",
+              "to": "#how"
+            }
+          ],
+          "items": [
+            {
+              "title": "Every answer has a page",
+              "text": "Click a line to open the original beside it.",
+              "media": {
+                "art": "layers",
+                "alt": "Stacked sheets"
+              },
+              "to": "#how"
+            },
+            {
+              "title": "It says when it is unsure",
+              "text": "No source, no answer.",
+              "media": {
+                "art": "orbit",
+                "alt": "Small spheres in orbit"
+              },
+              "to": "#security"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "id": "how",
+          "title": "From folder to answer",
+          "items": [
+            {
+              "title": "Connect",
+              "text": "Point it at the folders you choose."
+            },
+            {
+              "title": "Read",
+              "text": "It indexes text, tables and scans."
+            },
+            {
+              "title": "Ask",
+              "text": "Plain questions, sourced answers."
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "security",
+          "title": "Careful by design",
+          "items": [
+            {
+              "width": 3,
+              "icon": "lock",
+              "title": "Same permissions",
+              "text": "People only get answers from files they could already open.",
+              "media": {
+                "art": "servers",
+                "alt": ""
+              }
+            },
+            {
+              "width": 3,
+              "icon": "server",
+              "title": "Runs where you want",
+              "text": "In your own cloud, or on a machine under a desk.",
+              "media": {
+                "art": "flow",
+                "alt": ""
+              }
+            },
+            {
+              "width": 6,
+              "icon": "trash-2",
+              "title": "Delete means delete",
+              "text": "Remove a file and its answers go with it, the same hour."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "What people ask",
+          "items": [
+            {
+              "q": "Does it learn from our data?",
+              "a": "No. Your documents are searched, not used for training."
+            },
+            {
+              "q": "Which languages?",
+              "a": "Questions and files can be in different languages."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Bring a *hard* question",
+          "text": "We will run it on a few of your own files.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "How it works",
+            "to": "/#how"
+          },
+          {
+            "label": "Security",
+            "to": "/#security"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

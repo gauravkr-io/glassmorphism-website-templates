@@ -1,0 +1,240 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Oast",
+  "description": "Lamps, seats and vessels in stone, brass and glass.",
+  "logo": {
+    "icon": "mountain"
+  },
+  "design": {
+    "style": "stone"
+  },
+  "theme": "light",
+  "currency": "GBP",
+  "checkout": "mailto:orders@example.com",
+  "nav": {
+    "shape": "bar",
+    "opacity": {
+      "top": 0.3,
+      "scrolled": 0.68
+    },
+    "items": [
+      {
+        "label": "Shop",
+        "to": "/shop",
+        "icon": "shopping-bag"
+      },
+      {
+        "label": "Rooms",
+        "to": "/#rooms",
+        "icon": "home"
+      },
+      {
+        "label": "Trade",
+        "to": "/#trade",
+        "icon": "briefcase"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "kiln-lamp",
+      "name": "Kiln lamp",
+      "text": "Brass cap, smoked glass.",
+      "price": 185,
+      "group": "Lighting",
+      "media": {
+        "art": "lamp",
+        "alt": "Kiln lamp",
+        "seed": "kiln-lamp"
+      }
+    },
+    {
+      "id": "hearth-stool",
+      "name": "Hearth stool",
+      "text": "Turned ash, waxed twice.",
+      "price": 140,
+      "group": "Seating",
+      "media": {
+        "art": "stool",
+        "alt": "Hearth stool",
+        "seed": "hearth-stool"
+      }
+    },
+    {
+      "id": "tall-vessel",
+      "name": "Tall vessel",
+      "text": "Hand-thrown, ash glaze.",
+      "price": 95,
+      "group": "Vessels",
+      "media": {
+        "art": "vase",
+        "alt": "Tall vessel",
+        "seed": "tall-vessel"
+      }
+    },
+    {
+      "id": "field-chair",
+      "name": "Field chair",
+      "text": "Bent frame, wool seat.",
+      "price": 320,
+      "group": "Seating",
+      "media": {
+        "art": "chair",
+        "alt": "Field chair",
+        "seed": "field-chair"
+      }
+    },
+    {
+      "id": "well-bowl",
+      "name": "Well bowl",
+      "text": "Turned from one piece of stone.",
+      "price": 110,
+      "group": "Vessels",
+      "media": {
+        "art": "bowl",
+        "alt": "Well bowl",
+        "seed": "well-bowl"
+      }
+    },
+    {
+      "id": "fern-pot",
+      "name": "Fern pot",
+      "text": "Sand-cast, with a deep saucer.",
+      "price": 48,
+      "group": "Vessels",
+      "media": {
+        "art": "plant",
+        "alt": "Fern pot",
+        "seed": "fern-pot"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "index",
+      "title": "Oast, objects for quiet rooms",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "shards",
+          "title": "Heavy things, *lightly* made",
+          "text": "Lamps, seats and vessels from four small workshops.",
+          "actions": [
+            {
+              "label": "Shop everything",
+              "to": "/shop"
+            }
+          ],
+          "items": [
+            {
+              "product": "kiln-lamp"
+            },
+            {
+              "product": "hearth-stool"
+            },
+            {
+              "product": "well-bowl"
+            },
+            {
+              "product": "field-chair"
+            }
+          ]
+        },
+        {
+          "type": "products",
+          "id": "new",
+          "title": "New this month",
+          "items": [
+            "tall-vessel",
+            "kiln-lamp",
+            "field-chair"
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "rooms",
+          "title": "Put together",
+          "items": [
+            {
+              "title": "A corner to read in",
+              "text": "One lamp at shoulder height, one chair, and somewhere to put a cup.",
+              "media": {
+                "art": "chair",
+                "alt": "A reading chair",
+                "seed": "corner"
+              },
+              "action": {
+                "label": "Shop seating",
+                "to": "/shop"
+              }
+            },
+            {
+              "title": "A table by a window",
+              "text": "Three vessels of different heights always look right.",
+              "media": {
+                "art": "carafe",
+                "alt": "Glass by a window",
+                "seed": "table"
+              }
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Fitting out a *whole* place?",
+          "text": "Trade prices start at ten pieces.",
+          "actions": [
+            {
+              "label": "Ask about trade",
+              "to": "mailto:trade@example.com"
+            }
+          ],
+          "art": "stool",
+          "id": "trade"
+        }
+      ]
+    },
+    {
+      "path": "shop",
+      "title": "Shop",
+      "description": "Lighting, seating and vessels.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Shop",
+          "text": "Made to order in about three weeks."
+        },
+        {
+          "type": "products",
+          "id": "all"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Shop",
+            "to": "/shop"
+          },
+          {
+            "label": "Rooms",
+            "to": "/#rooms"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

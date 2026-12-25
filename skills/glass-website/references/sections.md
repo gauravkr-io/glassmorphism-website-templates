@@ -4,7 +4,7 @@ Each section is an object with a `type`. Most accept `id`, `title`, `text` and `
 
 | Type | Use it for | Main fields |
 | --- | --- | --- |
-| `hero` | The top of a home page | `variant`, `note`, `title`, `text`, `actions`, `media`, `floats` |
+| `hero` | The top of a home page | `variant`, `note`, `title`, `text`, `actions`, `media`, `floats`, and more below |
 | `pagehead` | The top of every other page | `title`, `text`, `actions` |
 | `bento` | Uneven tiles with a clear lead | `items` with `width` 2, 3, 4 or 6, adding up to 6 per row |
 | `cards` | Equal choices | `columns`, `items` |
@@ -29,9 +29,41 @@ Tiles in `bento`, `cards` and `collection` share these fields: `icon`, `title`, 
 
 ## Hero variants
 
-- `split`: words on one side, picture on the other. The safe choice when there is a strong picture.
-- `center`: a statement with icons around it, and an optional wide picture below.
-- `poster`: very large words at the bottom of the screen with a glass footer. Best with a short title and a strong backdrop.
+Each layout uses one of these. All of them read the same fields, so changing `variant` is safe.
+
+| Variant | Shows | Fields it makes the most of |
+| --- | --- | --- |
+| `split` | Words and a picture | `media`, `floats` |
+| `center` | A centred statement | `media`, `floats` |
+| `poster` | Very large words | A short `title` |
+| `horizon` | A statement and three facts | `items` |
+| `shelf` | Four objects standing on glass | `items` with `media` and `price` |
+| `lookbook` | Up to five panes that open | `items` with `media` |
+| `shards` | Four tilted panes | `items` with `media` |
+| `stage` | One object with callouts | `media`, four `points`, one `items` product |
+| `window` | Side panel, main sheet, six tiles | `aside`, `items`, `tags` |
+| `layers` | Three overlapping sheets | Two `items` with `text` and `media` |
+| `panorama` | Wide picture above paged cards | `media`, `tags`, `stats`, `progress`, `items` |
+| `wave` | A flowing pane over artwork | `media`, three `items`, `stats` |
+| `kit` | Working controls on the page | `controls`, three `items` |
+| `panel` | Working controls on a plate | `controls`, three `items` |
+| `dashboard` | Side menu, tiles, ring, list | `items`, `progress`, `stats` |
+| `board` | A list with dotted lines | `items` with `price` |
+| `profile` | An identity card | `person`, `media`, `items`, `stats` |
+| `mosaic` | A picture wall | Eight `items` with `media` |
+| `index` | A list at headline size | `items` with `tags` and `media` |
+| `booking` | A form | `form`, `items` as reasons |
+
+**Fields**
+
+- `items`: `{ "icon", "title", "text", "media", "price", "tags", "to" }`. Use `{ "product": "id" }` to show something from the shop.
+- `progress`: `{ "label": "Step 3 of 5", "value": 3, "max": 5 }`
+- `person`: `{ "name", "role", "ways": [{ "icon", "label", "to" }] }`
+- `aside`: `{ "title", "text", "card", "icon" }`
+- `controls`: `{ "title", "search", "select", "toggle", "toastLabel", "toast", "card": { "title", "text", "action" } }`
+- `form`: the same as in the `contact` section, with an optional `title`
+
+Anything you leave out is borrowed from the page: products first, then the next section with items. For the best result write `items` yourself.
 
 ## Floating icons
 
@@ -59,6 +91,7 @@ Tiles in `bento`, `cards` and `collection` share these fields: `icon`, `title`, 
 - `depth` from 0.4 to 1.4 sets size and how far the icon follows the pointer.
 - `x` and `y` place one by hand, in percent.
 - Without a `label`, give a `name` for screen readers.
+- They work with `split`, `center`, `poster` (as an `arc`) and `horizon` (as an `arc`). Other heroes leave them out.
 - They settle into a row on small screens and hold still when motion is off.
 
 ## Form fields

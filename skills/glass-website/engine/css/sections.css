@@ -150,7 +150,7 @@
 .prose :not(pre) > code { padding: .12em .4em; border-radius: 5px; background: rgb(var(--glass) / .7); border: 1px solid var(--line); font-size: .92em; }
 .prose blockquote { padding-left: 1.3rem; border-left: 3px solid var(--accent); font-size: 1.15rem; }
 .pagehead { padding-block: clamp(3.5rem, 8vw, 7rem) 1rem; }
-.pagehead .wrap { display: grid; gap: 1.2rem; }
+.pagehead .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 90; translate: -50% 8rem; padding: .9rem 1.4rem; border-radius: var(--r-btn); background: var(--fill); color: var(--on-fill); font-weight: 600; visibility: hidden; transition: translate .4s var(--ease), visibility .4s; }
 .toast.on { translate: -50% 0; visibility: visible; }
 [data-nav="dock"] .toast.on { translate: -50% -6rem; }

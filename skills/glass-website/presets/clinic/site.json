@@ -1,0 +1,195 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Elmside Dental",
+  "description": "A small dental practice with early and late appointments.",
+  "logo": {
+    "icon": "smile"
+  },
+  "design": {
+    "style": "sky",
+    "brand": "#0b7285",
+    "spread": 30,
+    "backdrop": "softbox",
+    "radius": 20
+  },
+  "theme": "light",
+  "currency": "GBP",
+  "nav": {
+    "shape": "bar",
+    "opacity": {
+      "top": 0.35,
+      "scrolled": 0.74
+    },
+    "items": [
+      {
+        "label": "Treatments",
+        "to": "/#treatments",
+        "icon": "heart"
+      },
+      {
+        "label": "Team",
+        "to": "/#team",
+        "icon": "users"
+      },
+      {
+        "label": "Questions",
+        "to": "/#questions",
+        "icon": "circle-help"
+      }
+    ],
+    "action": {
+      "label": "Book a visit",
+      "to": "/#booking"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Elmside Dental, book a visit",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "booking",
+          "note": {
+            "icon": "clock",
+            "text": "Early and late appointments"
+          },
+          "title": "We will tell you *before* it pinches",
+          "text": "A calm practice with time to explain things.",
+          "items": [
+            {
+              "title": "Prices given before any treatment"
+            },
+            {
+              "title": "A quiet hour every Wednesday"
+            },
+            {
+              "title": "Step-free from the street"
+            }
+          ],
+          "form": {
+            "title": "Ask for an appointment",
+            "mailto": "hello@example.com",
+            "fields": [
+              {
+                "label": "Name",
+                "name": "name",
+                "autocomplete": "name"
+              },
+              {
+                "label": "Email",
+                "name": "email",
+                "type": "email",
+                "autocomplete": "email"
+              },
+              {
+                "label": "Reason",
+                "name": "reason",
+                "type": "select",
+                "options": [
+                  "Check-up",
+                  "Cleaning",
+                  "Something hurts",
+                  "Something else"
+                ]
+              },
+              {
+                "label": "Best day",
+                "name": "day",
+                "type": "date",
+                "optional": true
+              }
+            ],
+            "submit": "Ask for a time"
+          },
+          "id": "booking"
+        },
+        {
+          "type": "cards",
+          "id": "treatments",
+          "title": "What we do",
+          "items": [
+            {
+              "icon": "search",
+              "title": "Check-ups",
+              "text": "Thirty minutes, with pictures you can see."
+            },
+            {
+              "icon": "sparkles",
+              "title": "Cleaning",
+              "text": "With a hygienist who will not lecture."
+            },
+            {
+              "icon": "shield-check",
+              "title": "Repairs",
+              "text": "Fillings and crowns, explained first."
+            }
+          ]
+        },
+        {
+          "type": "people",
+          "id": "team",
+          "title": "Who you will meet",
+          "items": [
+            {
+              "name": "Dentist",
+              "role": "Check-ups and repairs",
+              "text": "Add a real name and photo here."
+            },
+            {
+              "name": "Hygienist",
+              "role": "Cleaning",
+              "text": "Add a real name and photo here."
+            },
+            {
+              "name": "Front desk",
+              "role": "Bookings",
+              "text": "Add a real name and photo here."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Before you come",
+          "items": [
+            {
+              "q": "I am nervous. Is that a problem?",
+              "a": "Not at all. Tell us when you book and we will plan extra time."
+            },
+            {
+              "q": "What if it is urgent?",
+              "a": "Call us instead of using the form. If you have trouble breathing or swallowing, go to an emergency department."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Treatments",
+            "to": "/#treatments"
+          },
+          {
+            "label": "Team",
+            "to": "/#team"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

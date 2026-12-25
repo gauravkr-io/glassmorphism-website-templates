@@ -1,0 +1,257 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Fold & Form",
+  "description": "A product design studio for small, useful objects.",
+  "logo": {
+    "icon": "puzzle"
+  },
+  "design": {
+    "style": "pearl"
+  },
+  "theme": "light",
+  "nav": {
+    "shape": "window",
+    "opacity": {
+      "top": 0.7,
+      "scrolled": 0.78
+    },
+    "items": [
+      {
+        "label": "Services",
+        "to": "/#services",
+        "icon": "pen-tool"
+      },
+      {
+        "label": "Work",
+        "to": "/#work",
+        "icon": "briefcase"
+      },
+      {
+        "label": "Process",
+        "to": "/#process",
+        "icon": "workflow"
+      }
+    ],
+    "action": {
+      "label": "Start a project",
+      "to": "/#contact"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Fold & Form, product design studio",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "window",
+          "title": "Objects that explain *themselves*",
+          "text": "We design small products from the first sketch to the box they ship in.",
+          "actions": [
+            {
+              "label": "Start a project",
+              "to": "#contact"
+            }
+          ],
+          "aside": {
+            "title": "Product design",
+            "text": "Two designers, one engineer and a lot of card models.",
+            "card": "See how we work",
+            "icon": "ruler"
+          },
+          "tags": [
+            "Sketch",
+            "Model",
+            "Make"
+          ],
+          "items": [
+            {
+              "icon": "pen-tool",
+              "title": "Concepts",
+              "to": "#services"
+            },
+            {
+              "icon": "layers",
+              "title": "Materials",
+              "to": "#services"
+            },
+            {
+              "icon": "hammer",
+              "title": "Prototypes",
+              "to": "#services"
+            },
+            {
+              "icon": "package",
+              "title": "Packaging",
+              "to": "#services"
+            },
+            {
+              "icon": "smartphone",
+              "title": "Apps",
+              "to": "#services"
+            },
+            {
+              "icon": "camera",
+              "title": "Launch",
+              "to": "#services"
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "services",
+          "title": "What we do in a year",
+          "items": [
+            {
+              "width": 3,
+              "icon": "pen-tool",
+              "title": "Concept weeks",
+              "text": "Five days, twenty directions, three worth building.",
+              "media": {
+                "art": "puzzle",
+                "alt": ""
+              }
+            },
+            {
+              "width": 3,
+              "icon": "hammer",
+              "title": "Working prototypes",
+              "text": "Rough enough to change, real enough to hold.",
+              "media": {
+                "art": "layers",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "layers",
+              "title": "Materials",
+              "text": "Samples you can bend, scratch and drop."
+            },
+            {
+              "width": 2,
+              "icon": "package",
+              "title": "Packaging",
+              "text": "A box people open the right way up."
+            },
+            {
+              "width": 2,
+              "icon": "camera",
+              "title": "Launch pictures",
+              "text": "Shot in our own workshop."
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "work",
+          "title": "Recent objects",
+          "items": [
+            {
+              "title": "A stool with one screw",
+              "text": "Flat to ship, solid to sit on.",
+              "groups": [
+                "Furniture"
+              ],
+              "tags": [
+                "Ash",
+                "Steel"
+              ],
+              "media": {
+                "art": "stool",
+                "alt": ""
+              }
+            },
+            {
+              "title": "A watch for swimmers",
+              "text": "One button, big numbers.",
+              "groups": [
+                "Devices"
+              ],
+              "tags": [
+                "Hardware",
+                "App"
+              ],
+              "media": {
+                "art": "watch",
+                "alt": ""
+              }
+            },
+            {
+              "title": "A chair that stacks quietly",
+              "text": "Felt where the legs meet.",
+              "groups": [
+                "Furniture"
+              ],
+              "tags": [
+                "Plywood"
+              ],
+              "media": {
+                "art": "chair",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "id": "process",
+          "title": "How a project runs",
+          "items": [
+            {
+              "title": "Listen",
+              "text": "We watch someone use what you have now."
+            },
+            {
+              "title": "Model",
+              "text": "Card, foam and tape until it feels right."
+            },
+            {
+              "title": "Make",
+              "text": "Drawings, suppliers and a first batch."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Bring us a *problem*",
+          "text": "Sketches on napkins are welcome.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Services",
+            "to": "/#services"
+          },
+          {
+            "label": "Work",
+            "to": "/#work"
+          },
+          {
+            "label": "Process",
+            "to": "/#process"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

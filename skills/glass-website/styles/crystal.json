@@ -1,0 +1,52 @@
+{
+  "name": "crystal",
+  "label": "Crystal",
+  "material": "crystal",
+  "backdrop": "softbox",
+  "nav": "pill",
+  "radius": 30,
+  "blurb": "Solid cast glass on a white table, throwing small rainbows.",
+  "bestFor": "Apps, design tools, component libraries",
+  "fonts": {
+    "display": "hanken-grotesk",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 620,
+    "tracking": "-0.04em",
+    "leading": 1.02
+  },
+  "glassAlpha": {
+    "light": 0.42,
+    "dark": 0.38
+  },
+  "blur": 10,
+  "light": {
+    "bg": "#e2e4ea",
+    "s1": "#f8f9fb",
+    "s2": "#cfe2fc",
+    "s3": "#dcd2f8",
+    "s4": "#ffd9bd",
+    "ink": "#171c33",
+    "soft": "#434a63",
+    "accent": "#a5330a",
+    "fill": "#c23d0c",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#4d567c"
+  },
+  "dark": {
+    "bg": "#0f1117",
+    "s1": "#1b1e28",
+    "s2": "#1d3b63",
+    "s3": "#3c2d6b",
+    "s4": "#613016",
+    "ink": "#f5f6fb",
+    "soft": "#c5c9d8",
+    "accent": "#ffb48a",
+    "fill": "#ff9a63",
+    "onFill": "#2b0e02",
+    "glass": "#2b2f3d",
+    "shade": "#000003"
+  }
+}
