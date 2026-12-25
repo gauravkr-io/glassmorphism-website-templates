@@ -53,6 +53,16 @@ Pick a layout, move the sliders, press **Save to my site**. New to this? The [be
 
 Select a picture to see that template and open its [live demo](https://gauravkr-io.github.io/glassmorphism-website-templates/), or run `glasscraft gallery` to browse them on your computer. The groups show what each demo was written for. Every layout works for every purpose.
 
+### Newest
+
+<table>
+<tr>
+<td width="33%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/dune"><img src="skills/glass-website/presets/dune/preview.webp" alt="Minimal Beige glassmorphism website template, Dune, in light and dark mode"></a><br><b>Dune</b> <code>--layout dune</code><br>One warm neutral. Stone and glass panes tilt around a small card.</td>
+<td width="33%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/vellum"><img src="skills/glass-website/presets/vellum/preview.webp" alt="Pastel Brand glassmorphism website template, Vellum, in light and dark mode"></a><br><b>Vellum</b> <code>--layout vellum</code><br>A lilac frame holding a white sheet, a cream ribbon and pastel cards.</td>
+<td width="33%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/slab"><img src="skills/glass-website/presets/slab/preview.webp" alt="Client Portal glassmorphism website template, Slab, in light and dark mode"></a><br><b>Slab</b> <code>--layout slab</code><br>The whole first screen, menu included, inside one thick slab of glass.</td>
+</tr>
+</table>
+
 ### Shops
 
 <table>
@@ -105,14 +115,6 @@ Select a picture to see that template and open its [live demo](https://gauravkr-
 <tr>
 <td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/cafe"><img src="skills/glass-website/presets/cafe/preview.webp" alt="Restaurant and Cafe glassmorphism website template, Café, in light and dark mode"></a><br><b>Café</b> <code>--layout cafe</code><br>Your words beside a written menu, with prices on dotted lines.</td>
 <td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/clinic"><img src="skills/glass-website/presets/clinic/preview.webp" alt="Clinic and Booking glassmorphism website template, Booking, in light and dark mode"></a><br><b>Booking</b> <code>--layout clinic</code><br>The form is the first thing on the page. Made for clinics, salons and trades.</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/dune"><img src="skills/glass-website/presets/dune/preview.webp" alt="Minimal Beige glassmorphism website template, Dune, in light and dark mode"></a><br><b>Dune</b> <code>--layout dune</code><br>One warm neutral. Stone and glass panes tilt around a small card.</td>
-<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/vellum"><img src="skills/glass-website/presets/vellum/preview.webp" alt="Pastel Brand glassmorphism website template, Vellum, in light and dark mode"></a><br><b>Vellum</b> <code>--layout vellum</code><br>A lilac frame holding a white sheet, a cream ribbon and pastel cards.</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/slab"><img src="skills/glass-website/presets/slab/preview.webp" alt="Client Portal glassmorphism website template, Slab, in light and dark mode"></a><br><b>Slab</b> <code>--layout slab</code><br>The whole first screen, menu included, inside one thick slab of glass.</td>
-<td width="50%"></td>
 </tr>
 </table>
 
