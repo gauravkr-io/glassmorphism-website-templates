@@ -8,7 +8,7 @@
 Light and dark mode, floating icons, and navigation you can fade from clear to solid.<br>
 Plain HTML, CSS and JavaScript. Works with Claude Code, Codex, Gemini CLI, Copilot and Cursor.
 
-[Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-three-layouts) · [Recipes](#recipes) · [Use it with AI](#use-it-with-an-ai-coding-agent) · [Beginner guide](GUIDE.md)
+[Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-three-layouts) · [Recipes](#recipes) · [Use it with AI](#use-it-with-an-ai-coding-agent) · [Beginner guide](GUIDE.md) · [MIT License](LICENSE)
 
 ![Layouts changing between light and dark](docs/layouts.gif)
 
@@ -281,6 +281,8 @@ It asks which agents you use. An agent without skills support can follow [AGENTS
 
 `npm test` builds every layout with every kind of content and checks each one.
 
-## Licences
+## License
 
-The code is MIT. Fonts use the SIL Open Font License and icons come from Lucide under the ISC licence. Their texts are in `skills/glass-website/assets/licenses`. All names and content in the demos are made up.
+Glasscraft is open source under the [MIT License](LICENSE). You can use, change and share it for free, including in paid and client work. Keep the copyright and license text with any copy of Glasscraft you pass on.
+
+The fonts use the SIL Open Font License and the icons come from Lucide under the ISC License. Their texts are in [the licenses folder](skills/glass-website/assets/licenses). All names and content in the demos are made up.
