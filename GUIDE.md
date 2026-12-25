@@ -221,6 +221,14 @@ To update the site later, change `site.json`, build again, and upload again.
 | A **café** | 3 | Café | The hero `items`, which are the menu |
 | An **event** | 3 | Poster | `countdown`, `timeline`, `pricing` |
 
+## Let an AI agent do it
+
+If you use a coding agent such as Claude Code, Codex, Gemini CLI, Copilot or Cursor, open the Glasscraft folder in it and describe the site you want:
+
+> Build a glass website for my bookshop. Use the runway layout and the colour #2f5bea. Ask me for the products and prices.
+
+It works on the same `site.json`, so you can still open the studio and change anything by hand. The [README](README.md#use-it-with-an-ai-coding-agent) shows how to add the skills to your other projects.
+
 ## Quick help
 
 | Problem | Answer |

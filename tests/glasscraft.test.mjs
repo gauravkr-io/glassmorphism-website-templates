@@ -202,7 +202,7 @@ test('the examples in the beginner guide work', () => {
 });
 
 test('the documents point at things that exist', () => {
-  for (const file of ['README.md', 'GUIDE.md']) {
+  for (const file of ['README.md', 'GUIDE.md', 'AGENTS.md']) {
     const text = readFileSync(join(REPO, file), 'utf8');
     for (const [, link] of [...text.matchAll(/\]\(([^)#\s]+)[^)]*\)/g), ...text.matchAll(/src="([^"]+)"/g)]) if (!/^https?:/.test(link)) assert.ok(existsSync(join(REPO, link)), `${file}: ${link}`);
     for (const [, name] of text.matchAll(/--layout (\w+)/g)) assert.ok(layoutNames().includes(name), `${file}: ${name}`);
@@ -210,4 +210,27 @@ test('the documents point at things that exist', () => {
   const readme = readFileSync(join(REPO, 'README.md'), 'utf8');
   assert.ok(readme.includes(`${iconNames.length} icons and ${motifNames.length} illustrations`));
   assert.ok(readme.includes(`${sectionTypes.length} section types`));
+});
+
+test('every coding agent gets the same skills', () => {
+  const skills = readdirSync(join(REPO, 'skills')).sort();
+  const linked = join(REPO, '.agents/skills');
+  assert.deepEqual(readdirSync(linked).sort(), skills);
+  const agents = readFileSync(join(REPO, 'AGENTS.md'), 'utf8');
+  for (const name of skills) {
+    const source = readFileSync(join(REPO, 'skills', name, 'SKILL.md'), 'utf8');
+    const [, front] = source.match(/^---\n([\s\S]*?)\n---\n/);
+    const fields = Object.fromEntries(front.split('\n').map((line) => line.split(/:\s(.*)/s).slice(0, 2)));
+    assert.deepEqual(Object.keys(fields).sort(), ['description', 'name'], `${name}: only fields every agent understands`);
+    assert.equal(fields.name, name);
+    assert.ok(fields.description.length <= 1024, `${name}: description is too long`);
+    assert.ok(agents.includes(`skills/${name}/SKILL.md`), `AGENTS.md: ${name}`);
+    // Windows may check links out as text files that hold the target path.
+    const link = join(linked, name);
+    if (existsSync(join(link, 'SKILL.md'))) assert.equal(readFileSync(join(link, 'SKILL.md'), 'utf8'), source);
+    else assert.equal(readFileSync(link, 'utf8'), `../../skills/${name}`);
+  }
+  const plugin = JSON.parse(readFileSync(join(REPO, '.claude-plugin/plugin.json'), 'utf8'));
+  const { version } = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
+  assert.equal(plugin.version, version);
 });

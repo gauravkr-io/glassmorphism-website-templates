@@ -23,7 +23,7 @@ Light and dark themes, floating icons, and navigation you can fade from clear to
 ## Start in one minute
 
 ```
-git clone <this repository> glasscraft
+git clone https://github.com/gauravkr-io/glassmorphism-website-templates.git glasscraft
 cd glasscraft
 node skills/glass-website/scripts/glasscraft.mjs start
 ```
@@ -197,13 +197,7 @@ Below about 45% scrolled opacity, a dark photo passing under the navigation can 
 
 ## Use it with an AI coding agent
 
-Glasscraft is also a set of skills. In Claude Code:
-
-```
-claude --plugin-dir /path/to/glasscraft
-```
-
-Then ask in plain words:
+Glasscraft is also a set of skills in the open `SKILL.md` format, so it works with most coding agents. The simplest way is the same for all of them: **open this folder in your agent and ask in plain words.**
 
 > Build a glass website for my pottery studio with a shop. Use the monolith layout, our green #2f6b4f, and a navigation bar that is clear until you scroll.
 
@@ -213,7 +207,49 @@ Then ask in plain words:
 | `glass-style` | Makes a new glass look or a palette from a brand colour |
 | `glass-review` | Tests and polishes a glass interface, including ones built elsewhere |
 
-To install it for good, from inside Claude Code run `/plugin marketplace add /path/to/glasscraft` and then `/plugin install glasscraft@glasscraft`.
+### Claude Code
+
+Try it for one session:
+
+```
+claude --plugin-dir /path/to/glasscraft
+```
+
+To install it for good, run these inside Claude Code:
+
+```
+/plugin marketplace add gauravkr-io/glassmorphism-website-templates
+/plugin install glasscraft@glasscraft
+```
+
+### Codex
+
+Inside this folder, Codex finds the skills by itself. To have them in every project:
+
+```
+codex plugin marketplace add gauravkr-io/glassmorphism-website-templates
+codex plugin add glasscraft@glasscraft
+```
+
+### Gemini CLI
+
+Inside this folder, Gemini finds the skills once you trust the folder. To have them in every project:
+
+```
+gemini skills install https://github.com/gauravkr-io/glassmorphism-website-templates.git --path skills
+```
+
+### GitHub Copilot, Cursor, OpenCode and others
+
+Inside this folder, they read the skills from `.agents/skills`. To add the skills to another project, run this in that project:
+
+```
+npx skills add gauravkr-io/glassmorphism-website-templates
+```
+
+It asks which agents you use. An agent without skills support can follow [AGENTS.md](AGENTS.md), which points to the same instructions.
+
+> **On Windows,** `.agents/skills` uses links that Git may save as plain text files. If your agent does not find the skills, use one of the install commands above, or ask it to read `AGENTS.md`.
 
 ## Commands
 
