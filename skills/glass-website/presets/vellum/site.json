@@ -1,0 +1,247 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Vellum",
+  "description": "Simple, well-made product design for small teams.",
+  "logo": {
+    "icon": "feather"
+  },
+  "design": {
+    "style": "vellum"
+  },
+  "theme": "light",
+  "nav": {
+    "shape": "window",
+    "opacity": {
+      "top": 1,
+      "scrolled": 0.8
+    },
+    "items": [
+      {
+        "label": "Services",
+        "to": "/#services",
+        "icon": "pen-tool"
+      },
+      {
+        "label": "Work",
+        "to": "/#work",
+        "icon": "briefcase"
+      },
+      {
+        "label": "Process",
+        "to": "/#process",
+        "icon": "workflow"
+      },
+      {
+        "label": "Contact",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ],
+    "action": {
+      "label": "Start now",
+      "to": "/#contact"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Vellum, simple product design",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "canvas",
+          "title": "Products with simple, *quiet* design",
+          "text": "We take a product from first sketch to finished surface, and remove whatever gets in the way.",
+          "actions": [
+            {
+              "label": "Start a project",
+              "to": "#contact"
+            }
+          ],
+          "aside": {
+            "title": "Product design",
+            "subtitle": "Calm on every screen",
+            "text": "Two designers and one engineer, working in the open.",
+            "card": "See our work",
+            "to": "#work"
+          },
+          "tags": [
+            "Sketch",
+            "Model",
+            "Launch"
+          ],
+          "links": [
+            {
+              "label": "Services",
+              "to": "#services"
+            },
+            {
+              "label": "Work",
+              "to": "#work"
+            },
+            {
+              "label": "Process",
+              "to": "#process"
+            },
+            {
+              "label": "Contact",
+              "to": "#contact"
+            }
+          ],
+          "items": [
+            {
+              "title": "Concepts",
+              "text": "Many, then one.",
+              "to": "#services"
+            },
+            {
+              "title": "Interfaces",
+              "text": "Clear at a glance.",
+              "to": "#services"
+            },
+            {
+              "title": "Systems",
+              "text": "Parts that match.",
+              "to": "#services"
+            },
+            {
+              "title": "Surfaces",
+              "text": "Colour and finish.",
+              "to": "#services"
+            },
+            {
+              "title": "Prototypes",
+              "text": "Try it early.",
+              "to": "#process"
+            },
+            {
+              "title": "Handover",
+              "text": "Files that open.",
+              "to": "#process"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "id": "services",
+          "title": "What we make",
+          "items": [
+            {
+              "icon": "pen-tool",
+              "title": "Interfaces",
+              "text": "Screens that explain themselves without a tour."
+            },
+            {
+              "icon": "puzzle",
+              "title": "Design systems",
+              "text": "A small set of parts your team can build with."
+            },
+            {
+              "icon": "package",
+              "title": "Physical products",
+              "text": "Shape, colour and finish, checked with samples."
+            }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "work",
+          "title": "Recent work",
+          "items": [
+            {
+              "title": "A watch with one button",
+              "text": "Everything else was removed.",
+              "groups": [
+                "Devices"
+              ],
+              "media": {
+                "art": "watch",
+                "alt": ""
+              }
+            },
+            {
+              "title": "A shop on a phone",
+              "text": "Four screens from start to paid.",
+              "groups": [
+                "Interfaces"
+              ],
+              "media": {
+                "art": "phone",
+                "alt": ""
+              }
+            },
+            {
+              "title": "A stool that ships flat",
+              "text": "One screw, no instructions.",
+              "groups": [
+                "Furniture"
+              ],
+              "media": {
+                "art": "stool",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "id": "process",
+          "title": "How it goes",
+          "items": [
+            {
+              "title": "Look",
+              "text": "A week with the people who use it."
+            },
+            {
+              "title": "Try",
+              "text": "Rough models, quick opinions."
+            },
+            {
+              "title": "Finish",
+              "text": "Slow, careful, documented."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Tell us what feels *heavy*",
+          "text": "We will tell you what we would take out first.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Services",
+            "to": "/#services"
+          },
+          {
+            "label": "Work",
+            "to": "/#work"
+          },
+          {
+            "label": "Process",
+            "to": "/#process"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

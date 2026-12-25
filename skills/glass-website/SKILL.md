@@ -43,6 +43,9 @@ A layout is a first screen, a scene, a kind of glass and a navigation shape that
 | `event` | Very large type over colour | Events |
 | `cafe` | Words beside a written menu | Food, price lists |
 | `clinic` | The form comes first | Bookings |
+| `vellum` | Lilac frame, white sheet, cream ribbon, pastel cards | Product design, consumer brands |
+| `slab` | Menu and page inside one thick slab of glass | Dashboards, portals |
+| `dune` | Stone and glass panes in one warm neutral | Premium services, when colour should stay quiet |
 
 Then read `references/creative-direction.md` and change at least two things (brand colour, backdrop, material, type, navigation shape) so the result does not look like the demo. If no style fits the brand, make one with the `glass-style` skill.
 

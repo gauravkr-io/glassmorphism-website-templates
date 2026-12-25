@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PRESETS = join(dirname(fileURLToPath(import.meta.url)), '../presets');
-const ORDER = ['portfolio', 'product', 'shop', 'event', 'retreat', 'atelier', 'stillness', 'reef', 'crystal', 'workspace', 'console', 'strata', 'monolith', 'runway', 'gadget', 'cafe', 'resume', 'gallery', 'agency', 'clinic'];
+const ORDER = ['portfolio', 'product', 'shop', 'event', 'retreat', 'atelier', 'stillness', 'reef', 'crystal', 'workspace', 'console', 'strata', 'monolith', 'runway', 'gadget', 'cafe', 'resume', 'gallery', 'agency', 'clinic', 'dune', 'vellum', 'slab'];
 const read = (name, file) => JSON.parse(readFileSync(join(PRESETS, name, file), 'utf8'));
 
 export const layoutNames = () => {

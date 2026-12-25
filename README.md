@@ -1,13 +1,13 @@
 <div align="center">
 
-![Glasscraft, twenty glass layouts in light and dark](docs/banner.jpg)
+![Glasscraft, twenty-three glass layouts in light and dark](docs/banner.jpg)
 
 # Glasscraft
 
-**Twenty glass website layouts for shops, portfolios and businesses.**<br>
+**Twenty-three glass website layouts for shops, portfolios and businesses.**<br>
 Light and dark themes, floating icons, and navigation you can fade from clear to solid.
 
-[Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-layouts) · [Recipes](#recipes) · [Beginner guide](GUIDE.md)
+[Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-three-layouts) · [Recipes](#recipes) · [Beginner guide](GUIDE.md)
 
 ![Layouts changing between light and dark](docs/layouts.gif)
 
@@ -15,7 +15,7 @@ Light and dark themes, floating icons, and navigation you can fade from clear to
 
 ## Why it is different
 
-- **Layout and content are separate.** Any of the 20 layouts can wear any content. Change your mind later and keep every word.
+- **Layout and content are separate.** Any of the 23 layouts can wear any content. Change your mind later and keep every word.
 - **The glass is yours to set.** Navigation opacity, glass opacity, blur, corners and brand colour, all live in the browser.
 - **It stays readable.** Text colours are tested against every scene at clear, normal and solid glass.
 - **Nothing to install.** It needs Node 20 or newer and has no other dependencies. The finished site is plain HTML, CSS and JavaScript.
@@ -44,7 +44,7 @@ Pick a layout, move the sliders, press **Save to my site**. New to this? The [be
 
 > **Shorter commands.** Run `npm link` once inside this folder. After that you can type `glasscraft start` instead of the full path. The rest of this page uses the short form.
 
-## The twenty layouts
+## The twenty-three layouts
 
 Browse them all in your browser with `glasscraft gallery`. The groups show what each demo was written for. Every layout works for every purpose.
 
@@ -101,6 +101,14 @@ Browse them all in your browser with `glasscraft gallery`. The groups show what 
 <td width="50%"><img src="skills/glass-website/presets/cafe/preview.webp" alt="The Café layout in light and dark"><br><b>Café</b> <code>--layout cafe</code><br>Your words beside a written menu, with prices on dotted lines.</td>
 <td width="50%"><img src="skills/glass-website/presets/clinic/preview.webp" alt="The Booking layout in light and dark"><br><b>Booking</b> <code>--layout clinic</code><br>The form is the first thing on the page. Made for clinics, salons and trades.</td>
 </tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/dune/preview.webp" alt="The Dune layout in light and dark"><br><b>Dune</b> <code>--layout dune</code><br>One warm neutral. Stone and glass panes tilt around a small card.</td>
+<td width="50%"><img src="skills/glass-website/presets/vellum/preview.webp" alt="The Vellum layout in light and dark"><br><b>Vellum</b> <code>--layout vellum</code><br>A lilac frame holding a white sheet, a cream ribbon and pastel cards.</td>
+</tr>
+<tr>
+<td width="50%"><img src="skills/glass-website/presets/slab/preview.webp" alt="The Slab layout in light and dark"><br><b>Slab</b> <code>--layout slab</code><br>The whole first screen, menu included, inside one thick slab of glass.</td>
+<td width="50%"></td>
+</tr>
 </table>
 
 All of them adapt to phones.
@@ -122,7 +130,9 @@ Each one makes a complete site you can edit.
 | A studio or agency site | `glasscraft new sites/studio --layout agency` |
 | A café or restaurant | `glasscraft new sites/cafe --layout cafe` |
 | A clinic, salon or trade with bookings | `glasscraft new sites/clinic --layout clinic` |
-| A software product | `glasscraft new sites/app --layout console` |
+| A software product | `glasscraft new sites/app --layout slab` |
+| A product design studio | `glasscraft new sites/design --layout vellum` |
+| Something calm, in one colour | `glasscraft new sites/calm --layout dune` |
 | An event | `glasscraft new sites/event --layout event` |
 
 **Mix any layout with any purpose** by adding `--for`:
@@ -168,10 +178,10 @@ Everything lives in one file, `site.json`:
 
 | Setting | Choices |
 | --- | --- |
-| Styles | sky, aurora, prism, ember, lagoon, noir, bloom, reed, pearl, dusk, abyss, crystal, slate, mauve, cream, stone |
+| Styles | sky, aurora, prism, ember, lagoon, noir, bloom, reed, pearl, dusk, abyss, crystal, slate, mauve, cream, stone, sand, vellum, graphite |
 | Materials | frosted, clear, liquid, iridescent, grain, smoked, reeded, stained, crystal, acrylic |
-| Backdrops | sky, aurora, prism, ember, lagoon, noir, bloom, columns, ribbon, lake, reef, softbox, daylight, objects, plinth, or your own photo |
-| Navigation | pill, bar, islands, dock, rail, window |
+| Backdrops | sky, aurora, prism, ember, lagoon, noir, bloom, columns, ribbon, lake, reef, softbox, daylight, objects, plinth, plume, beam, or your own photo |
+| Navigation | pill, bar, islands, dock, rail, window, inset |
 | Visitor controls | Any of theme, navigation opacity, glass opacity and motion |
 
 Below about 45% scrolled opacity, a dark photo passing under the navigation can make its labels hard to read. The checker warns you.
@@ -181,7 +191,7 @@ Below about 45% scrolled opacity, a dark photo passing under the navigation can 
 - 20 section types, including filters, gallery, pricing, schedule, countdown, questions and forms
 - A basket that hands over to email or your own checkout
 - Search with Ctrl K or Cmd K, and a phone menu
-- 183 icons and 41 illustrations that recolour with the theme
+- 185 icons and 43 illustrations that recolour with the theme
 - Six floating icon layouts, with your own logos if you like
 - Support for keyboards, screen readers, reduced motion and reduced transparency
 

@@ -12,8 +12,8 @@ import { fontFaces, FONTS, resolveStyle, themeCss } from './theme.mjs';
 const ENGINE = dirname(fileURLToPath(import.meta.url));
 export const SKILL = resolve(ENGINE, '..');
 export const MATERIALS = ['frosted', 'clear', 'liquid', 'iridescent', 'grain', 'smoked', 'reeded', 'stained', 'crystal', 'acrylic'];
-export const BACKDROPS = ['sky', 'aurora', 'prism', 'ember', 'lagoon', 'noir', 'bloom', 'columns', 'ribbon', 'lake', 'reef', 'softbox', 'daylight', 'objects', 'plinth'];
-export const NAV_SHAPES = ['pill', 'bar', 'islands', 'dock', 'rail', 'window'];
+export const BACKDROPS = ['sky', 'aurora', 'prism', 'ember', 'lagoon', 'noir', 'bloom', 'columns', 'ribbon', 'lake', 'reef', 'softbox', 'daylight', 'objects', 'plinth', 'plume', 'beam'];
+export const NAV_SHAPES = ['pill', 'bar', 'islands', 'dock', 'rail', 'window', 'inset'];
 export const CONTROLS = ['theme', 'navOpacity', 'glassOpacity', 'motion'];
 
 const TEXT = {
@@ -21,7 +21,7 @@ const TEXT = {
   appearance: 'Appearance', theme: 'Theme', light: 'Light', dark: 'Dark', auto: 'Auto', navOpacity: 'Navigation opacity', glassOpacity: 'Glass opacity', motion: 'Motion', reset: 'Reset to default',
   toLight: 'Switch to light theme', toDark: 'Switch to dark theme', filter: 'Filter', all: 'All', add: 'Add', added: 'added to your basket', cart: 'Basket', cartEmpty: 'Your basket is empty.', total: 'Total', checkout: 'Check out', order: 'Order', more: 'Add one more', fewer: 'Remove one',
   billing: 'Billing period', monthly: 'Monthly', yearly: 'Yearly', choose: 'Choose one', optional: 'optional', send: 'Send', required: 'Please fill this in.', invalid: 'Please check this value.', days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds',
-  notFound: 'That page is not here', notFoundText: 'The link may be old or mistyped.', home: 'Back to the home page'
+  previous: 'Prev', notFound: 'That page is not here', notFoundText: 'The link may be old or mistyped.', home: 'Back to the home page'
 };
 
 export const listStyles = () => readdirSync(join(SKILL, 'styles')).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(SKILL, 'styles', f), 'utf8')));

@@ -48,6 +48,9 @@ ${k.path(d, `fill="none" stroke="url(#${k.id}e)" stroke-width="4"`)}
 <ellipse cx="400" cy="${top[1]}" rx="${top[0]}" ry="${Math.max(4, top[0] * 0.13)}" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>`;
 }
 
+/** A strip of dark metal with a lit edge, following one curve. */
+const brass = (k, curve, band) => `<path d="${band}" fill="url(#${k.id}m)"/><path d="${curve}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5"/><path d="${curve}" fill="none" style="stroke:var(--s3)" stroke-width="5" transform="translate(6 40)"/><path d="${curve}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="16" transform="translate(10 58)"/>`;
+
 const MOTIFS = {
   layers: (k) => [430, 350].map((y) => plate(k, 400, y, 250, 105, k.glass)).join('') + plate(k, 400, 262, 250, 105, k.solid) + plate(k, 400, 205, 150, 62, k.glass),
   orbit: (k, r) => [230, 160, 90].map((rad, i) => k.dot(400, 280, rad, i ? k.glass : 'fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 9"')).join('') + k.dot(400, 280, 42) +
@@ -95,6 +98,16 @@ const MOTIFS = {
   cup: (k) => k.line('M350 150c-22-30 22-48 0-82M420 150c-22-30 22-48 0-82', 9, 0.6) + `<path d="M560 240h30a62 62 0 0 1 0 124h-44" fill="none" stroke="url(#${k.id}e)" stroke-width="24"/><ellipse cx="390" cy="476" rx="250" ry="30" fill="url(#${k.id}g)" stroke="#fff" stroke-width="3"/>` + k.path('M210 190H570C570 380 520 460 390 460S210 380 210 190Z') + `<ellipse cx="390" cy="192" rx="180" ry="32" fill="url(#${k.id}a)" stroke="#fff" stroke-width="4"/>`,
   loaf: (k) => k.path('M150 340C130 230 240 170 400 170S670 230 650 340C660 420 600 440 400 440S140 420 150 340Z', k.solid) + `<path d="M270 200C300 250 300 310 280 366M390 180C420 240 420 310 400 372M510 196C540 250 540 310 520 362" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".55"/>` + `<ellipse cx="400" cy="456" rx="290" ry="20" fill="url(#${k.id}g)"/>`,
   plant: (k) => k.path('M400 330C330 300 250 220 262 110C350 130 410 220 400 330Z', k.solid) + k.path('M400 330C420 230 500 160 590 170C590 260 500 330 400 330Z') + k.path('M400 330C390 240 370 150 420 60C470 140 450 250 400 330Z', k.solid) + k.path('M310 330H490L464 490a20 20 0 0 1-20 16H356a20 20 0 0 1-20-16Z'),
+  slab: (k, r) => {
+    const curve = 'M-20 300C140 250 250 330 400 330S650 250 820 330';
+    const specks = Array.from({ length: 170 }, () => { const w = 2 + r() * r() * 13; return `<ellipse cx="${n(r() * 800)}" cy="${n(r() * 560)}" rx="${n(w)}" ry="${n(w * (0.45 + r() * 0.4))}" transform="rotate(${n(r() * 60 - 30)} 400 280)" style="fill:${r() > 0.35 ? 'color-mix(in oklab,var(--ink) 48%,var(--s2))' : 'var(--s1)'}"/>`; }).join('');
+    return k.rect(0, 0, 800, 560, 0, 'style="fill:var(--s2)"') + `<g opacity=".7">${specks}</g>` + brass(k, curve, 'M-20 300C140 250 250 330 400 330S650 250 820 330L820 352C650 290 540 372 400 372S140 300 -20 322Z');
+  },
+  veil: (k, r) => {
+    const curve = 'M-20 610C160 560 210 330 420 270S690 150 830 60';
+    const dots = Array.from({ length: 150 }, () => { const t = r(); return `<circle cx="${n(120 + t * 640)}" cy="${n(520 - t * 400 + r() * 46)}" r="${n(1.5 + r() * 4)}"/>`; }).join('');
+    return k.rect(0, 0, 800, 560, 0, 'style="fill:color-mix(in oklab,var(--s1) 72%,var(--s4))"') + `<path d="M-20 610C160 560 210 330 420 270S690 150 830 60V600H-20Z" style="fill:var(--s1)"/>` + `<g style="fill:color-mix(in oklab,var(--ink) 55%,var(--s3))" opacity=".55">${dots}</g>` + brass(k, curve, 'M-20 610C160 560 210 330 420 270S690 150 830 60V96C690 200 640 262 440 320S230 600 60 640Z');
+  },
   lamp: (k) => `<path d="M400 0V120" style="stroke:var(--ink)" stroke-width="4"/>` + k.dot(400, 330, 210, `fill="url(#${k.id}h)"`) + vessel(k, [[30, 120], [60, 190], [150, 330], [128, 420]], { fill: 0.7 }) + k.dot(400, 350, 34, 'fill="#fff" opacity=".9"')
 };
 
@@ -113,5 +126,6 @@ export function art(motif, { seed = motif, bare = false, label = '' } = {}) {
 <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1">${stop(0, 'color-mix(in oklab,var(--fill) 72%,white)')}${stop(1, 'var(--fill)')}</linearGradient>
 <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1">${bare ? stop(0, 'color-mix(in oklab,var(--s3) 40%,white)', 0.92) + stop(1, 'var(--s3)', 0.5) : stop(0, '#fff', 0.66) + stop(1, '#fff', 0.14)}</linearGradient>
 <linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="1">${stop(0, '#fff', 0.95)}${stop(1, '#fff', 0.25)}</linearGradient>
+<linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="0">${stop(0, 'color-mix(in oklab,#2a1a10 82%,var(--s3))')}${stop(0.35, 'color-mix(in oklab,#2a1a10 45%,var(--s3))')}${stop(0.6, 'color-mix(in oklab,#2a1a10 88%,var(--s3))')}${stop(1, 'color-mix(in oklab,#2a1a10 30%,var(--s3))')}</linearGradient>
 <radialGradient id="${id}h">${stop(0, '#fff', 0.7)}${stop(1, '#fff', 0)}</radialGradient></defs>${ground}${MOTIFS[motif](kit(id), r)}</svg>`;
 }

@@ -53,6 +53,9 @@ Each layout uses one of these. All of them read the same fields, so changing `va
 | `mosaic` | A picture wall | Eight `items` with `media` |
 | `index` | A list at headline size | `items` with `tags` and `media` |
 | `booking` | A form | `form`, `items` as reasons |
+| `tilt` | Four stone or glass panes, one quiet colour | `items` with `slab` or `veil` art |
+| `canvas` | Side panel, white sheet, six pastel cards | `aside` (with `subtitle` and `to`), `items` with short `text`, `tags`, `links` |
+| `cockpit` | Tabs, six tiles, numbered steps, list | `items` with `icon` and `groups`, `steps`, `progress` |
 
 **Fields**
 
@@ -60,6 +63,8 @@ Each layout uses one of these. All of them read the same fields, so changing `va
 - `progress`: `{ "label": "Step 3 of 5", "value": 3, "max": 5 }`
 - `person`: `{ "name", "role", "ways": [{ "icon", "label", "to" }] }`
 - `aside`: `{ "title", "text", "card", "icon" }`
+- `steps`: a list of up to five short names, shown one at a time beside the ring
+- `links`: `[{ "label", "to" }]`, a small menu at the foot of the sheet
 - `controls`: `{ "title", "search", "select", "toggle", "toastLabel", "toast", "card": { "title", "text", "action" } }`
 - `form`: the same as in the `contact` section, with an optional `title`
 

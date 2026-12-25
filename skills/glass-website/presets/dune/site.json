@@ -1,0 +1,181 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Nova Terra",
+  "description": "A quiet place to plan complicated work.",
+  "logo": {
+    "icon": "mountain"
+  },
+  "design": {
+    "style": "sand"
+  },
+  "theme": "light",
+  "nav": {
+    "shape": "window",
+    "opacity": {
+      "top": 0.42,
+      "scrolled": 0.68
+    },
+    "items": [
+      {
+        "label": "Method",
+        "to": "/#method",
+        "icon": "compass"
+      },
+      {
+        "label": "Inside",
+        "to": "/#inside",
+        "icon": "layers"
+      },
+      {
+        "label": "Contact",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ],
+    "action": {
+      "label": "Book a call",
+      "to": "/#contact"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Nova Terra, planning for complicated work",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "tilt",
+          "title": "Nova Terra",
+          "text": "A calm place to plan complicated work.",
+          "actions": [
+            {
+              "label": "Book a call",
+              "to": "#contact"
+            }
+          ],
+          "items": [
+            {
+              "title": "Clear plans",
+              "media": {
+                "art": "veil",
+                "alt": "",
+                "seed": "a"
+              },
+              "to": "#inside"
+            },
+            {
+              "title": "Fine detail",
+              "media": {
+                "art": "veil",
+                "alt": "",
+                "seed": "c"
+              },
+              "to": "#inside"
+            },
+            {
+              "title": "Solid ground",
+              "media": {
+                "art": "slab",
+                "alt": "",
+                "seed": "b"
+              },
+              "to": "#method"
+            },
+            {
+              "title": "Long view",
+              "media": {
+                "art": "veil",
+                "alt": "",
+                "seed": "d"
+              },
+              "to": "#method"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "id": "method",
+          "title": "How it works",
+          "items": [
+            {
+              "title": "Gather",
+              "text": "Everything on one table."
+            },
+            {
+              "title": "Shape",
+              "text": "Three choices, side by side."
+            },
+            {
+              "title": "Settle",
+              "text": "One plan, written down."
+            }
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "inside",
+          "title": "What you get",
+          "items": [
+            {
+              "title": "A plan people can hold",
+              "text": "One page that shows what happens, when, and who decides.",
+              "points": [
+                "Drawn with your team",
+                "Kept up to date by you"
+              ],
+              "media": {
+                "art": "slab",
+                "alt": "Speckled stone crossed by a metal strip",
+                "seed": "plan"
+              }
+            },
+            {
+              "title": "Room to change it",
+              "text": "The parts that may move are marked from the start.",
+              "media": {
+                "art": "veil",
+                "alt": "A pale pane crossed by a metal strip",
+                "seed": "room"
+              }
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Bring the *messy* version",
+          "text": "We like it better than the tidy one.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Method",
+            "to": "/#method"
+          },
+          {
+            "label": "Inside",
+            "to": "/#inside"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

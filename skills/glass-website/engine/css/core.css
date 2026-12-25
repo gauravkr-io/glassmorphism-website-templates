@@ -75,9 +75,9 @@ textarea.input { min-height: 9rem; resize: vertical; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition-duration: .01ms !important; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
 
 @media (max-width: 62rem) { .grid { --cols: 2 !important; } .head--split { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) { .grid { --cols: 1 !important; } .hero .btn { flex: 1 1 auto; } }

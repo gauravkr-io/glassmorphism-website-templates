@@ -1,0 +1,276 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Tally",
+  "description": "One clear place for a small company’s people, invoices and reports.",
+  "logo": {
+    "icon": "layers"
+  },
+  "design": {
+    "style": "graphite"
+  },
+  "theme": "light",
+  "currency": "USD",
+  "nav": {
+    "shape": "inset",
+    "opacity": {
+      "top": 0.4,
+      "scrolled": 0.72
+    },
+    "items": [
+      {
+        "label": "Boards",
+        "to": "/#boards",
+        "icon": "layout-grid"
+      },
+      {
+        "label": "Setup",
+        "to": "/#setup",
+        "icon": "compass"
+      },
+      {
+        "label": "Pricing",
+        "to": "/#pricing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Questions",
+        "to": "/#questions",
+        "icon": "circle-help"
+      },
+      {
+        "label": "Contact",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Tally, one clear place for the office",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "cockpit",
+          "title": "Run the office from one pane",
+          "text": "People, invoices and reports, together.",
+          "actions": [
+            {
+              "label": "Try Tally",
+              "to": "#pricing"
+            }
+          ],
+          "progress": {
+            "value": 3
+          },
+          "steps": [
+            "Add your team",
+            "Bring in invoices",
+            "Pick your reports",
+            "Set reminders",
+            "Invite the accountant"
+          ],
+          "controls": {
+            "select": "Go to a section",
+            "toast": "You are up to date",
+            "toastLabel": "Check for news"
+          },
+          "items": [
+            {
+              "icon": "paperclip",
+              "title": "Files",
+              "text": "Kept beside the thing they belong to.",
+              "groups": [
+                "Teams"
+              ],
+              "to": "#boards"
+            },
+            {
+              "icon": "users",
+              "title": "Team",
+              "text": "Who is in, who is away.",
+              "groups": [
+                "Teams"
+              ],
+              "to": "#boards"
+            },
+            {
+              "icon": "receipt",
+              "title": "Invoices",
+              "text": "Sent, seen, paid.",
+              "groups": [
+                "Money"
+              ],
+              "to": "#boards"
+            },
+            {
+              "icon": "file-text",
+              "title": "Reports",
+              "text": "One page a month.",
+              "groups": [
+                "Money"
+              ],
+              "to": "#boards"
+            },
+            {
+              "icon": "calendar",
+              "title": "Leave",
+              "text": "Asked for and agreed in one place.",
+              "groups": [
+                "Teams"
+              ],
+              "to": "#boards"
+            },
+            {
+              "icon": "settings",
+              "title": "Preferences",
+              "text": "Set once.",
+              "groups": [
+                "Teams",
+                "Money"
+              ],
+              "to": "#setup"
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "boards",
+          "title": "Three boards cover most of it",
+          "items": [
+            {
+              "width": 4,
+              "icon": "receipt",
+              "title": "Money in, money out",
+              "text": "Invoices line up by the day they are due, so the late ones are at the front.",
+              "media": {
+                "art": "bars",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "users",
+              "title": "People",
+              "text": "Leave, birthdays and phone numbers."
+            },
+            {
+              "width": 6,
+              "icon": "file-text",
+              "title": "A report you can read standing up",
+              "text": "One page, three numbers and a sentence about each."
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "id": "setup",
+          "title": "Set up before lunch",
+          "items": [
+            {
+              "title": "Add your team",
+              "text": "Paste a list of names."
+            },
+            {
+              "title": "Bring in invoices",
+              "text": "From a spreadsheet or by email."
+            },
+            {
+              "title": "Pick your reports",
+              "text": "Start with one."
+            }
+          ]
+        },
+        {
+          "type": "pricing",
+          "id": "pricing",
+          "title": "Two plans",
+          "items": [
+            {
+              "name": "Small",
+              "text": "Up to five people.",
+              "monthly": 0,
+              "yearly": 0,
+              "unit": "for good",
+              "points": [
+                "All three boards",
+                "Email help"
+              ],
+              "action": {
+                "label": "Start free",
+                "to": "mailto:hello@example.com"
+              }
+            },
+            {
+              "name": "Whole office",
+              "text": "Everyone else.",
+              "monthly": 29,
+              "yearly": 24,
+              "unit": "a month",
+              "pick": true,
+              "points": [
+                "Any number of people",
+                "Accountant access",
+                "Reminders"
+              ],
+              "action": {
+                "label": "Try it for a month",
+                "to": "mailto:hello@example.com"
+              }
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Asked often",
+          "items": [
+            {
+              "q": "Can my accountant log in?",
+              "a": "Yes, with a view that only shows money."
+            },
+            {
+              "q": "Can I take my data out?",
+              "a": "Any time, as ordinary spreadsheets."
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Ask a *person*",
+          "text": "We answer on working days.",
+          "form": {
+            "mailto": "hello@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Boards",
+            "to": "/#boards"
+          },
+          {
+            "label": "Pricing",
+            "to": "/#pricing"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

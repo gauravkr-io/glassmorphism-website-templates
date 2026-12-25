@@ -114,9 +114,9 @@ const REPO = fileURLToPath(new URL('..', import.meta.url));
 const CLI = join(SKILL, 'scripts/glasscraft.mjs');
 const cli = (argv, input) => spawnSync(process.execPath, [CLI, ...argv], { cwd: work, input, encoding: 'utf8' });
 
-test('there are twenty layouts and each has its own composition', () => {
-  assert.equal(layoutNames().length, 20);
-  assert.equal(new Set(listLayouts().map((l) => l.hero)).size, 20);
+test('there are twenty-three layouts and each has its own composition', () => {
+  assert.equal(layoutNames().length, 23);
+  assert.equal(new Set(listLayouts().map((l) => l.hero)).size, 23);
   for (const l of listLayouts()) {
     assert.equal(layoutSite(l.name).pages[0].sections[0].variant, l.hero, l.name);
     assert.ok(existsSync(join(SKILL, 'presets', l.name, 'preview.webp')), `${l.name} has a preview`);

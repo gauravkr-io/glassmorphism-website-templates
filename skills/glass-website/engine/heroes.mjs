@@ -1,5 +1,5 @@
 /**
- * The twenty page compositions. Every one accepts the same content: title, text,
+ * The page compositions. Every one accepts the same content: title, text,
  * note, actions, media, items, stats and tags. What is missing is borrowed from
  * the rest of the page, so a layout can be changed without rewriting anything.
  */
@@ -30,6 +30,9 @@ function gather(s, ctx) {
     actions: s.actions ?? []
   };
 }
+
+/** Items from a nearby section, for facts and steps the hero was not given. */
+const about = (d) => d.nearby;
 
 const COMPOSITIONS = {
   split: (d, h) => `<div class="wrap">${h.copy()}<div class="hero__visual" data-reveal><div class="visual glass ${d.media.src ? 'visual--portrait' : ''}">${h.picture(d.media)}</div>${h.floats}</div></div>`,
@@ -66,6 +69,27 @@ ${d.stats.length ? `<dl class="hwave__stats glass">${d.stats.slice(0, 4).map((x)
   layers: (d, h) => `<div class="wrap"><div class="hlay glass"><i class="hlay__ghost"></i><div class="hlay__a glass"><div class="hero__text">${h.note}${h.title}${h.text}${h.buttons}</div></div>${d.items.slice(0, 2).map((i, n) => h.box(i, `hlay__${'bc'[n]} glass`, `<span class="hlay__copy"><b class="h3">${inline(i.title)}</b><span class="soft">${inline(i.text ?? '')}</span></span><span class="hlay__pic">${h.cutout(i.media)}</span>`)).join('')}</div></div>`,
 
   shards: (d, h) => `<div class="hshard"><div class="hshard__grid" aria-hidden="true"></div>${d.items.slice(0, 4).map((i, n) => h.box(i, `hshard__t hshard__t${n + 1} glass`, `${h.picture(i.media)}<span class="hshard__name">${inline(i.title)}${i.price ? `, ${esc(i.price)}` : ''}</span>`)).join('')}<div class="hshard__card glass"><div class="hero__text">${h.note}${h.title}${h.text}${h.buttons}</div></div></div>`,
+
+  tilt: (d, h) => COMPOSITIONS.shards(d, h),
+
+  canvas: (d, h) => `<div class="wrap"><div class="hcan glass"><div class="hcan__side"><p class="hcan__lede">${inline(d.aside?.title ?? plain(d.items[0]?.title ?? h.site.name))}</p><p class="hcan__sub">${inline(d.aside?.subtitle ?? h.site.name)}</p><p class="soft">${inline(d.aside?.text ?? h.site.description)}</p>
+<div class="hcan__stack">${'<i></i>'.repeat(4)}${h.box({ to: d.aside?.to ?? d.actions[0]?.to }, 'hcan__card', `<span class="hcan__cta"><b>${esc(d.aside?.card ?? d.actions[0]?.label ?? '')}</b><span class="hcan__key">${icon(d.aside?.icon ?? 'arrow-up-right')}</span></span><span class="hcan__tags">${d.tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join('')}</span>`)}</div></div>
+<div class="hcan__sheet"><svg class="hcan__ribbon" viewBox="0 0 700 760" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="can-r" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab,var(--s2) 55%,var(--s1))"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--s2) 90%,var(--fill))" stop-opacity=".96"/></linearGradient></defs><path d="M250 0C90 170 90 390 250 560C340 650 400 690 420 760H452C466 640 420 580 340 500C220 380 250 190 420 0Z" fill="url(#can-r)"/></svg>
+<div class="hero__text">${h.note}${h.title}${h.text}${h.buttons}</div>${d.links.length ? `<ul class="hcan__links">${d.links.map((i) => `<li><a ${linkAttrs(i.to)}>${esc(i.label)}</a></li>`).join('')}</ul>` : ''}</div>
+<ul class="hcan__tiles">${d.items.slice(0, 6).map((i) => `<li>${h.box(i, '', `<b>${inline(i.title)}</b><span>${inline(i.text ?? i.price ?? '')}</span>`)}</li>`).join('')}<li class="hcan__blank" aria-hidden="true"></li><li class="hcan__disc" aria-hidden="true"><i></i></li></ul></div></div>`,
+
+  cockpit: (d, h) => {
+    const groups = [...new Set(d.items.slice(0, 6).flatMap((i) => i.groups ?? []))].slice(0, 2);
+    const steps = d.steps ?? about(d).slice(0, 5).map((i) => i.title ?? i.q);
+    const at = Math.min(d.progress?.value ?? 1, steps.length);
+    return `<div class="wrap"><div class="hcock"><div class="hcock__side"><div class="hcock__quick">${d.items.filter((i) => i.to).slice(0, 3).map((i) => `<a ${linkAttrs(i.to)} aria-label="${esc(plain(i.title))}">${h.mark(i.icon)}</a>`).join('')}</div></div>
+<div class="hcock__body"><div class="hcock__head">${h.title}</div>
+<div class="hcock__main" data-filter-group>${groups.length > 1 ? `<div class="hcock__tabs" role="group" aria-label="${esc(h.t.filter)}"><button type="button" data-filter="*" aria-pressed="true">${esc(h.t.all)}</button>${groups.map((g) => `<button type="button" data-filter="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join('')}</div>` : ''}${h.note}${h.text}
+<ul class="hcock__tiles">${d.items.slice(0, 6).map((i) => `<li data-tags="${esc((i.groups ?? []).join('|'))}">${h.box(i, '', `<span class="puff">${h.mark(i.icon)}</span><b>${inline(i.title)}</b>`)}</li>`).join('')}</ul>
+<div class="hcock__foot"><div class="hcock__bar">${h.nav.search ? `<button type="button" data-open="search" aria-label="${esc(h.t.search)}">${icon('search')}</button>` : ''}<button type="button" data-theme-toggle aria-label="${esc(h.t.toDark)}">${icon('sun', 'i-sun')}${icon('moon', 'i-moon')}</button><button type="button" data-toast="${esc(d.controls?.toast ?? plain(d.title))}" aria-label="${esc(d.controls?.toastLabel ?? 'Show a message')}">${icon('bell')}</button></div>${h.buttons}</div></div>
+<div class="hcock__more">${steps.length ? `<div data-steps="${esc(JSON.stringify(steps))}"><div class="hcock__pages"><button type="button" data-turn="-1" aria-label="${esc(h.t.previous)}">${icon('chevron-left')}<span>${esc(h.t.previous)}</span></button>${steps.map((_, i) => `<button type="button" data-step-to="${i + 1}" aria-current="${i + 1 === at ? 'step' : 'false'}">${i + 1}</button>`).join('')}</div><div class="hcock__ring">${h.ring({ value: at, max: steps.length })}<b aria-live="polite">${esc(plain(steps[at - 1]))}</b></div></div>` : ''}
+<div class="hcock__list">${d.items.slice(0, 4).map((i) => `<details><summary><span class="dot">${h.mark(i.icon)}</span>${inline(i.title)}${icon('chevron-down')}</summary><p>${inline(i.text ?? '')}</p></details>`).join('')}${h.nav.items.length ? `<label class="hcock__go"><select data-go aria-label="${esc(h.t.choose)}"><option value="">${esc(d.controls?.select ?? h.t.choose)}</option>${h.nav.items.map((i) => `<option value="${h.href(i.to)}">${esc(i.label)}</option>`).join('')}</select>${icon('chevron-down')}</label>` : ''}</div></div></div></div></div>`;
+  },
 
   lookbook: (d, h) => `<div class="wrap"><div class="hshelf__head"><div class="hero__text">${h.note}${h.title}</div><div class="hero__text">${h.text}${h.buttons}</div></div><ul class="hlook">${d.items.slice(0, 5).map((i) => `<li class="glass">${h.box(i, '', `${h.picture(i.media)}<span class="hlook__cap"><b>${inline(i.title)}</b><span>${esc(i.price ?? i.tags?.[0] ?? '')}</span></span>`)}</li>`).join('')}</ul></div>`,
 
@@ -115,8 +139,9 @@ export function renderHero(s, ctx, parts) {
   const variant = s.variant ?? 'split';
   if (!COMPOSITIONS[variant]) throw new Error(`Unknown hero variant "${variant}". Choose from: ${heroVariants.join(', ')}`);
   const d = { ...gather(s, ctx), given: s };
-  const about = (ctx.page?.sections ?? []).find((x) => x !== s && ['bento', 'cards', 'steps', 'showcase', 'faq'].includes(x.type))?.items ?? [];
-  d.points = s.points ?? (s.items && !s.items[0]?.product ? s.items : about.map((i) => ({ title: i.title ?? i.q, text: i.text ?? i.a })));
+  d.nearby = (ctx.page?.sections ?? []).find((x) => x !== s && ['steps', 'bento', 'cards', 'showcase', 'faq'].includes(x.type))?.items ?? [];
+  d.links = s.links ?? (ctx.site.footer?.groups?.[0]?.links ?? ctx.nav.items).slice(0, 5);
+  d.points = s.points ?? (s.items && !s.items[0]?.product ? s.items : about(d).map((i) => ({ title: i.title ?? i.q, text: i.text ?? i.a })));
 
   const note = s.note ? `<p class="hero__note">${s.note.icon ? icon(s.note.icon) : ''}${inline(s.note.text ?? s.note)}</p>` : '';
   const title = `<h1>${inline(s.title)}</h1>`;
@@ -132,7 +157,7 @@ export function renderHero(s, ctx, parts) {
     /** Links go to a page. Products go in the basket. Anything else is plain. */
     box: (i, cls, inner) => (i.to ? `<a class="${cls}" ${linkAttrs(i.to)}>${inner}</a>` : i.id ? `<button class="${cls}" type="button" data-add="${esc(i.id)}" aria-label="${esc(`${ctx.text.add} ${plain(i.title)}`)}">${inner}</button>` : `<div class="${cls}">${inner}</div>`),
     meter: (p) => `<span class="meter" role="img" aria-label="${esc(`${p.value} / ${p.max}`)}">${Array.from({ length: p.max }, (_, n) => `<i class="${n < p.value ? 'on' : ''}"></i>`).join('')}</span>`,
-    ring: (p) => { const gap = 0.025; const part = 1 / p.max; return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(`${p.value} / ${p.max}`)}">${Array.from({ length: p.max }, (_, n) => `<circle cx="60" cy="60" r="46" pathLength="1" class="${n < p.value ? `on on${n % 3}` : ''}" stroke-dasharray="${(part - gap).toFixed(3)} 1" stroke-dashoffset="${(-(n * part)).toFixed(3)}"/>`).join('')}<text x="60" y="70" text-anchor="middle">${esc(p.show ?? p.value)}</text></svg>`; }
+    ring: (p) => { const gap = 0.025; const part = 1 / p.max; return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(`${p.value} / ${p.max}`)}">${Array.from({ length: p.max }, (_, n) => `<circle cx="60" cy="60" r="46" pathLength="1" class="${n < p.value ? `on on${n % 4}` : ''}" stroke-dasharray="${(part - gap).toFixed(3)} 1" stroke-dashoffset="${(-(n * part)).toFixed(3)}"/>`).join('')}<text x="60" y="70" text-anchor="middle">${esc(p.show ?? p.value)}</text></svg>`; }
   };
   h.controls = (plate) => controls(d, h, plate);
   h.form = variant === 'booking' ? parts.form({ id: 'booking', form: s.form ?? ctx.page?.sections.find((x) => x.type === 'contact' && x.form)?.form ?? {} }, ctx) : '';

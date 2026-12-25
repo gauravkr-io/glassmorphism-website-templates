@@ -94,7 +94,7 @@
 
 /* Drawn scenes. The markup comes from scenes.mjs. */
 .scene__svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: none; }
-[data-backdrop="ribbon"] [data-scene="ribbon"], [data-backdrop="lake"] [data-scene="lake"], [data-backdrop="reef"] [data-scene="reef"], [data-backdrop="objects"] [data-scene="objects"], [data-backdrop="plinth"] [data-scene="plinth"] { display: block; }
+[data-backdrop="ribbon"] [data-scene="ribbon"], [data-backdrop="lake"] [data-scene="lake"], [data-backdrop="reef"] [data-scene="reef"], [data-backdrop="objects"] [data-scene="objects"], [data-backdrop="plinth"] [data-scene="plinth"], [data-backdrop="plume"] [data-scene="plume"] { display: block; }
 
 /* Softbox: a white table with coloured light spilling in */
 [data-backdrop="softbox"] .scene { background: linear-gradient(160deg, var(--s1), var(--bg) 60%); }
@@ -111,6 +111,13 @@
 [data-backdrop="daylight"] .scene i:nth-child(3) { left: -8%; bottom: -24%; width: 42rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(var(--s2), transparent 66%); }
 [data-backdrop="daylight"] .scene i:nth-child(4) { right: -6%; top: 40%; width: 34rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(var(--s3), transparent 66%); }
 [data-backdrop="daylight"] .scene i:nth-child(5) { left: 22%; top: -26%; width: 30rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(var(--s4), transparent 66%); }
+
+/* Beam: a grey wall, one hard shaft of light and the shadow of a frame */
+[data-backdrop="beam"] .scene { background: linear-gradient(180deg, var(--bg), color-mix(in oklab, var(--bg) 82%, var(--s1))); }
+[data-backdrop="beam"] .scene i:nth-child(1) { left: 34%; top: -60%; width: 40%; height: 230%; rotate: 52deg; background: linear-gradient(90deg, color-mix(in oklab, var(--s1) 70%, var(--bg)), var(--s1) 40%, color-mix(in oklab, var(--s1) 86%, var(--bg))); filter: blur(12px); }
+[data-backdrop="beam"] .scene i:nth-child(2) { left: 6%; top: 8%; width: 3rem; height: 96%; background: rgb(var(--shade) / .22); filter: blur(14px); }
+[data-backdrop="beam"] .scene i:nth-child(3) { left: 6%; right: 30%; bottom: 3%; height: 2.6rem; background: rgb(var(--shade) / .18); filter: blur(14px); }
+
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .scene__svg { animation: breathe 40s ease-in-out infinite alternate; }
 }

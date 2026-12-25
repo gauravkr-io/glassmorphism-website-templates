@@ -1,0 +1,52 @@
+{
+  "name": "graphite",
+  "label": "Graphite",
+  "material": "acrylic",
+  "backdrop": "beam",
+  "nav": "inset",
+  "radius": 30,
+  "blurb": "A thick clear slab on a grey wall, crossed by one hard beam of daylight.",
+  "bestFor": "Dashboards, business software, client portals",
+  "fonts": {
+    "display": "schibsted-grotesk",
+    "body": "schibsted-grotesk"
+  },
+  "type": {
+    "weight": 680,
+    "tracking": "-0.03em",
+    "leading": 1.08
+  },
+  "glassAlpha": {
+    "light": 0.3,
+    "dark": 0.42
+  },
+  "blur": 14,
+  "light": {
+    "bg": "#a3a7b0",
+    "s1": "#eceef3",
+    "s2": "#c0b2f2",
+    "s3": "#a9dfbd",
+    "s4": "#f3ac9e",
+    "ink": "#0f1117",
+    "soft": "#262a34",
+    "accent": "#5c1409",
+    "fill": "#f08e7e",
+    "onFill": "#260904",
+    "glass": "#f3f4f8",
+    "shade": "#3a3e4a"
+  },
+  "dark": {
+    "bg": "#17191e",
+    "s1": "#30343d",
+    "s2": "#43357a",
+    "s3": "#1f5039",
+    "s4": "#6d342b",
+    "ink": "#f5f6f9",
+    "soft": "#ccd0d9",
+    "accent": "#ffb9ab",
+    "fill": "#f79a8a",
+    "onFill": "#2b0a05",
+    "glass": "#3a3f4a",
+    "shade": "#020204"
+  }
+}

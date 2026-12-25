@@ -217,7 +217,7 @@ To update the site later, change `site.json`, build again, and upload again.
 | A **shop** | 1 | Shelf, Runway, Gadget, Monolith | `products`, `checkout`, `currency` |
 | A **portfolio** | 2 | Studio, Gallery, Index | The `collection` or `gallery` section |
 | A **CV** | 2 | Résumé | `person`, then the `timeline` section |
-| A **business** | 3 | Atelier, Console, Strata, Booking | `cards`, `pricing`, `contact` |
+| A **business** | 3 | Slab, Vellum, Dune, Booking | `cards`, `pricing`, `contact` |
 | A **café** | 3 | Café | The hero `items`, which are the menu |
 | An **event** | 3 | Poster | `countdown`, `timeline`, `pricing` |
 

@@ -1,0 +1,52 @@
+{
+  "name": "sand",
+  "label": "Sand",
+  "material": "frosted",
+  "backdrop": "plinth",
+  "nav": "window",
+  "radius": 22,
+  "blurb": "One warm neutral throughout: sandstone, clear glass and a thin line of brass.",
+  "bestFor": "Premium services, interiors, jewellery",
+  "fonts": {
+    "display": "familjen-grotesk",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 600,
+    "tracking": "-0.035em",
+    "leading": 1.02
+  },
+  "glassAlpha": {
+    "light": 0.34,
+    "dark": 0.4
+  },
+  "blur": 16,
+  "light": {
+    "bg": "#d6cdc1",
+    "s1": "#f4eee6",
+    "s2": "#d3c7b9",
+    "s3": "#ecd2ba",
+    "s4": "#cbc6c0",
+    "ink": "#211812",
+    "soft": "#473c33",
+    "accent": "#653a1c",
+    "fill": "#fbe0c6",
+    "onFill": "#2a1a10",
+    "glass": "#fbf7f1",
+    "shade": "#6b5a4a"
+  },
+  "dark": {
+    "bg": "#17130f",
+    "s1": "#26201a",
+    "s2": "#40362c",
+    "s3": "#5c432e",
+    "s4": "#3a3631",
+    "ink": "#f9f2e9",
+    "soft": "#d3c6b7",
+    "accent": "#f3c9a2",
+    "fill": "#fbd9b9",
+    "onFill": "#2a1a10",
+    "glass": "#3a322a",
+    "shade": "#040302"
+  }
+}

@@ -68,6 +68,9 @@
   if (nav) {
     var mark = document.createElement('div');
     mark.style.cssText = 'position:absolute;top:0;height:24px;width:1px';
+    /* The inset navigation lives inside the hero, so it lets go when the hero has passed. */
+    var slab = root.dataset.nav === 'inset' && $('.hero--cockpit');
+    if (slab) new ResizeObserver(function () { mark.style.height = matchMedia('(min-width: 78rem)').matches ? slab.offsetHeight - 40 + 'px' : '24px'; }).observe(slab);
     document.body.prepend(mark);
     new IntersectionObserver(function (x) { nav.classList.toggle('is-stuck', !x[0].isIntersecting); }).observe(mark);
   }
@@ -179,6 +182,16 @@
     }
     row.addEventListener('scroll', function () { var n = Math.round(row.scrollLeft / row.clientWidth); if (row.scrollLeft + row.clientWidth > row.scrollWidth - 4) n = pages - 1; if (n !== here) { here = n; mark(); } }, { passive: true });
     new ResizeObserver(draw).observe(row); draw();
+  });
+  $$('[data-steps]').forEach(function (box) {
+    var names = JSON.parse(box.dataset.steps), at = $$('[data-step-to]', box).findIndex(function (b) { return b.getAttribute('aria-current') === 'step'; }) + 1;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      at = b.dataset.turn ? (at + names.length - 2) % names.length + 1 : +b.dataset.stepTo;
+      $$('[data-step-to]', box).forEach(function (x, i) { x.setAttribute('aria-current', i + 1 === at ? 'step' : 'false'); });
+      $$('.ring circle', box).forEach(function (c, i) { c.setAttribute('class', i < at ? 'on on' + i % 4 : ''); });
+      $('.ring text', box).textContent = at; $('b[aria-live]', box).textContent = names[at - 1];
+    });
   });
   document.addEventListener('change', function (e) { if (e.target.matches('[data-go]') && e.target.value) location.href = e.target.value; });
   document.addEventListener('click', function (e) { var t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast); });
