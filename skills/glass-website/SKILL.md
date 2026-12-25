@@ -7,7 +7,7 @@ description: Build a complete, multi-page glass website from a short brief, with
 
 You design the site and write its content in one `site.json`. The builder turns that into static HTML, CSS and JavaScript with no dependencies. Your effort belongs in the idea, the words and the composition, because the glass, the themes, the navigation and the accessibility work are already handled.
 
-Paths below are relative to this skill's folder. Run commands with `node scripts/glasscraft.mjs`, written here as `glasscraft`. Node 20 or newer is needed.
+Files such as `references/config.md` and `scripts/glasscraft.mjs` are in this skill's folder. Sites belong in the person's own project, never in the skill's folder. So stay in their project and call the builder by its full path, `node <this skill's folder>/scripts/glasscraft.mjs`, written here as `glasscraft`. Node 20 or newer is needed.
 
 ## Workflow
 
@@ -57,7 +57,7 @@ glasscraft new sites/my-site --layout reef --for shop --brand "#0a84ff" --name "
 
 `--for` picks content for a shop, portfolio or business. Leave it out to get the layout's own demo. All demo content is made up, so replace every word. To change layout later and keep the words, run `glasscraft layout sites/my-site strata`.
 
-For a person working alone, suggest `glasscraft start`, which asks seven questions, and `GUIDE.md` in the repository. `glasscraft gallery` shows every layout in the browser.
+For a person working alone, suggest `glasscraft start`, which asks seven questions, and the [beginner guide](https://github.com/gauravkr-io/glassmorphism-website-templates/blob/main/GUIDE.md). `glasscraft gallery` shows every layout in the browser.
 
 ### 4. Write `site.json`
 
@@ -82,7 +82,7 @@ This opens the site with a panel for layout, style, material, backdrop, navigati
 
 ```
 glasscraft check sites/my-site
-node scripts/shots.mjs sites/my-site/dist sites/my-site/shots --full
+node <this skill's folder>/scripts/shots.mjs sites/my-site/dist sites/my-site/shots --full
 ```
 
 `check` must finish with no errors. `shots` needs Playwright. Look at the pictures in both themes at both sizes and fix what looks wrong. Then use the `glass-review` skill for anything important.

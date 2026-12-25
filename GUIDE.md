@@ -12,7 +12,7 @@ We will build a shop for a made-up bookshop called Bluebell Books. Follow along 
 
 | | Step | You will have |
 | --- | --- | --- |
-| 1 | [Get ready](#1-get-ready) | Node and this folder |
+| 1 | [Get ready](#1-get-ready) | Node and Glasscraft on your computer |
 | 2 | [Answer seven questions](#2-answer-seven-questions) | A working site |
 | 3 | [Shape the look](#3-shape-the-look) | Your layout, colour and glass |
 | 4 | [Write your words](#4-write-your-words) | Your own content |
@@ -36,7 +36,9 @@ node --version
 
 You should see a number that starts with `v20` or higher.
 
-**Go to the Glasscraft folder.** Type `cd`, a space, drag the folder into the terminal, and press Enter.
+**Download Glasscraft.** Get the [ZIP file](https://github.com/gauravkr-io/glassmorphism-website-templates/archive/refs/heads/main.zip) and unzip it somewhere you will find again, such as Documents. If you use Git, clone the repository instead.
+
+**Go to that folder.** In the terminal, type `cd`, a space, drag the folder into the terminal, and press Enter.
 
 **Make the commands short.** This is optional and you only do it once:
 
@@ -223,7 +225,7 @@ To update the site later, change `site.json`, build again, and upload again.
 
 ## Let an AI agent do it
 
-If you use a coding agent such as Claude Code, Codex, Gemini CLI, Copilot or Cursor, open the Glasscraft folder in it and describe the site you want:
+If you use a coding agent such as Claude Code, Codex, Gemini CLI, Copilot or Cursor, open the folder you downloaded in it and describe the site you want:
 
 > Build a glass website for my bookshop. Use the runway layout and the colour #2f5bea. Ask me for the products and prices.
 

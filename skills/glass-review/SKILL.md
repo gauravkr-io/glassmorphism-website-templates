@@ -9,11 +9,11 @@ Find what would make a real visitor struggle, fix it, and prove the fix. Look at
 
 ## 1. Gather evidence
 
-For a glasscraft site:
+For a glasscraft site, run these from the person's project. Replace `<skills>` with the folder that holds this skill and `glass-website`:
 
 ```
-node ../glass-website/scripts/glasscraft.mjs check <site>
-node ../glass-website/scripts/shots.mjs <site>/dist <site>/shots --full
+node <skills>/glass-website/scripts/glasscraft.mjs check <site>
+node <skills>/glass-website/scripts/shots.mjs <site>/dist <site>/shots --full
 ```
 
 For any other site, take screenshots of each page in both themes at 1440 and 390 pixels wide, at the top and part way down. Glass changes with what is behind it, so one screenshot at the top proves little.

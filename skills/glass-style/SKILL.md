@@ -5,7 +5,7 @@ description: Create a new glass style or brand palette for a glasscraft website,
 
 # Glass style
 
-A style is one JSON file. This skill makes one that is distinct, works in both themes and passes contrast checks. The toolkit is in `../glass-website`. Run it with `node ../glass-website/scripts/glasscraft.mjs`, written here as `glasscraft`.
+A style is one JSON file. This skill makes one that is distinct, works in both themes and passes contrast checks. The toolkit is the `glass-website` skill, in the folder beside this one, so `../glass-website` below is relative to this skill's folder. Stay in the person's project and run the builder by its full path, `node <that folder>/scripts/glasscraft.mjs`, written here as `glasscraft`.
 
 ## Steps
 

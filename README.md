@@ -2,12 +2,13 @@
 
 ![Glasscraft, twenty-three glass layouts in light and dark](docs/banner.jpg)
 
-# Glasscraft
+# Glasscraft: Glassmorphism Website Templates
 
-**Twenty-three glass website layouts for shops, portfolios and businesses.**<br>
-Light and dark themes, floating icons, and navigation you can fade from clear to solid.
+**Twenty-three free glass layouts for ecommerce, portfolio and business websites.**<br>
+Light and dark mode, floating icons, and navigation you can fade from clear to solid.<br>
+Plain HTML, CSS and JavaScript. Works with Claude Code, Codex, Gemini CLI, Copilot and Cursor.
 
-[Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-three-layouts) · [Recipes](#recipes) · [Beginner guide](GUIDE.md)
+[Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-three-layouts) · [Recipes](#recipes) · [Use it with AI](#use-it-with-an-ai-coding-agent) · [Beginner guide](GUIDE.md)
 
 ![Layouts changing between light and dark](docs/layouts.gif)
 
@@ -23,10 +24,12 @@ Light and dark themes, floating icons, and navigation you can fade from clear to
 ## Start in one minute
 
 ```
-git clone https://github.com/gauravkr-io/glassmorphism-website-templates.git glasscraft
-cd glasscraft
+git clone https://github.com/gauravkr-io/glassmorphism-website-templates.git
+cd glassmorphism-website-templates
 node skills/glass-website/scripts/glasscraft.mjs start
 ```
+
+No Git? [Download the ZIP](https://github.com/gauravkr-io/glassmorphism-website-templates/archive/refs/heads/main.zip), unzip it, and run the last command inside that folder.
 
 Answer seven questions. You get a finished site to edit.
 
@@ -212,7 +215,7 @@ Glasscraft is also a set of skills in the open `SKILL.md` format, so it works wi
 Try it for one session:
 
 ```
-claude --plugin-dir /path/to/glasscraft
+claude --plugin-dir /path/to/glassmorphism-website-templates
 ```
 
 To install it for good, run these inside Claude Code:
