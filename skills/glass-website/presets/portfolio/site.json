@@ -1,0 +1,475 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Alex Morgan",
+  "description": "Backend engineer who builds checkout, payment and order systems for online shops.",
+  "design": {
+    "style": "sky"
+  },
+  "theme": "auto",
+  "nav": {
+    "shape": "pill",
+    "opacity": {
+      "top": 0.35,
+      "scrolled": 0.66
+    },
+    "items": [
+      {
+        "label": "Work",
+        "to": "/work",
+        "icon": "briefcase"
+      },
+      {
+        "label": "Writing",
+        "to": "/writing",
+        "icon": "book-open"
+      },
+      {
+        "label": "About",
+        "to": "/about",
+        "icon": "user"
+      },
+      {
+        "label": "Contact",
+        "to": "/#contact",
+        "icon": "mail"
+      }
+    ],
+    "action": {
+      "label": "Hire me",
+      "to": "/#contact"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Alex Morgan, backend engineer",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "split",
+          "note": {
+            "icon": "briefcase",
+            "text": "Taking on projects from March"
+          },
+          "title": "I build checkouts that *stay up* on sale day",
+          "text": "Backend engineer for online shops. I work on carts, payments and order flow, and on the systems underneath that nobody should have to think about.",
+          "actions": [
+            {
+              "label": "See the work",
+              "to": "/work"
+            },
+            {
+              "label": "Get in touch",
+              "to": "#contact",
+              "icon": "mail"
+            }
+          ],
+          "media": {
+            "art": "window",
+            "alt": "A sales dashboard drawn in glass"
+          },
+          "floats": {
+            "layout": "edges",
+            "items": [
+              {
+                "icon": "shopping-cart",
+                "label": "Checkout"
+              },
+              {
+                "icon": "credit-card",
+                "label": "Payments"
+              },
+              {
+                "icon": "database",
+                "label": "Data"
+              },
+              {
+                "icon": "server",
+                "label": "Servers"
+              },
+              {
+                "icon": "workflow",
+                "label": "Queues"
+              },
+              {
+                "icon": "brain",
+                "label": "AI tools"
+              }
+            ]
+          }
+        },
+        {
+          "type": "bento",
+          "id": "services",
+          "title": "What I can take off your hands",
+          "items": [
+            {
+              "width": 4,
+              "icon": "shopping-cart",
+              "title": "Checkout and cart",
+              "text": "New builds, redesigns and the awkward cases, such as one basket shipping to three addresses.",
+              "media": {
+                "art": "flow",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "credit-card",
+              "title": "Payments",
+              "text": "Cards, wallets, pay later and fraud checks, wired in so a slow provider never blocks an order."
+            },
+            {
+              "width": 2,
+              "icon": "network",
+              "title": "Integrations",
+              "text": "Stock, tax, search and order systems that agree with each other."
+            },
+            {
+              "width": 2,
+              "icon": "gauge",
+              "title": "Performance",
+              "text": "Find the slow query, fix it, and leave a graph that proves it."
+            },
+            {
+              "width": 2,
+              "icon": "users",
+              "title": "Mentoring",
+              "text": "Code review and pairing for teams that are growing quickly."
+            }
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "selected",
+          "title": "Two recent projects",
+          "items": [
+            {
+              "title": "A basket that splits itself",
+              "text": "Customers can now send items from one order to different addresses, each with its own delivery method.",
+              "points": [
+                "Rebuilt around shipments instead of line items",
+                "Tax and delivery worked out per address",
+                "Old orders kept working throughout"
+              ],
+              "action": {
+                "label": "Read the case study",
+                "to": "/work#basket"
+              },
+              "media": {
+                "art": "layers",
+                "alt": "Stacked glass layers"
+              }
+            },
+            {
+              "title": "One API for the shop app",
+              "text": "A thin service between the phone app and five older systems, so the app makes one call instead of nine.",
+              "points": [
+                "Partial answers when one system is down",
+                "Every call traced from tap to database"
+              ],
+              "action": {
+                "label": "Read the case study",
+                "to": "/work#app"
+              },
+              "media": {
+                "art": "phone",
+                "alt": "A shop app on a phone"
+              }
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "contact",
+          "title": "Tell me what is *breaking*",
+          "text": "A few lines is plenty. I reply within two working days.",
+          "form": {
+            "mailto": "hello@example.com"
+          },
+          "ways": [
+            {
+              "icon": "mail",
+              "label": "hello@example.com",
+              "to": "mailto:hello@example.com"
+            },
+            {
+              "icon": "map-pin",
+              "label": "Working remotely, UTC+0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "work",
+      "title": "Work",
+      "description": "Case studies in checkout, payments, integrations and performance.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Work",
+          "text": "What the problem was, what I changed and what I would do differently."
+        },
+        {
+          "type": "collection",
+          "id": "projects",
+          "columns": 2,
+          "items": [
+            {
+              "title": "A basket that splits itself",
+              "text": "Multiple delivery addresses in a single checkout.",
+              "groups": [
+                "Checkout"
+              ],
+              "tags": [
+                "Node.js",
+                "PostgreSQL"
+              ],
+              "media": {
+                "art": "layers",
+                "alt": ""
+              },
+              "to": "#basket",
+              "more": "Case study"
+            },
+            {
+              "title": "One API for the shop app",
+              "text": "A service layer over five older systems.",
+              "groups": [
+                "Integrations"
+              ],
+              "tags": [
+                "GraphQL",
+                "Redis"
+              ],
+              "media": {
+                "art": "phone",
+                "alt": ""
+              },
+              "to": "#app",
+              "more": "Case study"
+            },
+            {
+              "title": "Pay later, without the wait",
+              "text": "Three providers behind one interface.",
+              "groups": [
+                "Payments",
+                "Checkout"
+              ],
+              "tags": [
+                "Webhooks",
+                "Queues"
+              ],
+              "media": {
+                "art": "puzzle",
+                "alt": ""
+              }
+            },
+            {
+              "title": "Search pages in half the time",
+              "text": "Caching that knows when stock has changed.",
+              "groups": [
+                "Performance"
+              ],
+              "tags": [
+                "CDN",
+                "Tracing"
+              ],
+              "media": {
+                "art": "bars",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "basket",
+          "title": "A basket that splits itself",
+          "items": [
+            {
+              "title": "Shipments first",
+              "text": "The old cart assumed one address. Changing that meant treating a shipment, not an item, as the thing you price, tax and deliver.",
+              "points": [
+                "Moved pricing to the shipment",
+                "Ran both carts side by side before switching"
+              ],
+              "media": {
+                "art": "flow",
+                "alt": "A flow from basket to three deliveries"
+              }
+            }
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "app",
+          "title": "One API for the shop app",
+          "items": [
+            {
+              "title": "Fewer calls, better failures",
+              "text": "If the loyalty system is down, the page still loads and the points appear later. Most of the work was deciding what can be missing.",
+              "points": [
+                "Timeouts set per system",
+                "Stale data shown with its age"
+              ],
+              "media": {
+                "art": "servers",
+                "alt": "Three glass servers"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "writing",
+      "title": "Writing",
+      "description": "Notes on building shops, from idempotency to cache design.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Writing",
+          "text": "Notes from the job, written so I can find them again."
+        },
+        {
+          "type": "collection",
+          "id": "posts",
+          "columns": 3,
+          "items": [
+            {
+              "title": "Why your checkout charges twice",
+              "text": "Retries are normal. Double payments are a design choice.",
+              "groups": [
+                "Payments"
+              ],
+              "media": {
+                "art": "chat",
+                "alt": ""
+              },
+              "to": "/charging-twice",
+              "more": "Read"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "charging-twice",
+      "title": "Why your checkout charges twice",
+      "description": "How idempotency keys stop a retry from becoming a second payment.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Why your checkout charges twice"
+        },
+        {
+          "type": "prose",
+          "src": "content/charging-twice.md"
+        }
+      ]
+    },
+    {
+      "path": "about",
+      "title": "About",
+      "description": "Background, experience and the tools Alex uses.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "I like the part after the *Buy* button",
+          "text": "Replace this with two or three honest sentences about how you got here and what you want to do next."
+        },
+        {
+          "type": "timeline",
+          "id": "experience",
+          "title": "Experience",
+          "items": [
+            {
+              "when": "2022 to now",
+              "title": "Senior engineer",
+              "meta": "Example Commerce",
+              "text": "Lead for checkout and payments.",
+              "tags": [
+                "Node.js",
+                "AWS"
+              ]
+            },
+            {
+              "when": "2019 to 2022",
+              "title": "Software engineer",
+              "meta": "Sample Retail",
+              "text": "Order systems and warehouse integrations.",
+              "tags": [
+                "Java",
+                "Kafka"
+              ]
+            },
+            {
+              "when": "2019",
+              "title": "BSc Computer Science",
+              "meta": "Example University"
+            }
+          ]
+        },
+        {
+          "type": "strip",
+          "title": "Tools I reach for",
+          "items": [
+            {
+              "icon": "code",
+              "label": "TypeScript"
+            },
+            {
+              "icon": "server",
+              "label": "Node.js"
+            },
+            {
+              "icon": "database",
+              "label": "PostgreSQL"
+            },
+            {
+              "icon": "layers",
+              "label": "Redis"
+            },
+            {
+              "icon": "cloud",
+              "label": "AWS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": "Backend engineer for online shops.",
+    "groups": [
+      {
+        "title": "Pages",
+        "links": [
+          {
+            "label": "Work",
+            "to": "/work"
+          },
+          {
+            "label": "Writing",
+            "to": "/writing"
+          },
+          {
+            "label": "About",
+            "to": "/about"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

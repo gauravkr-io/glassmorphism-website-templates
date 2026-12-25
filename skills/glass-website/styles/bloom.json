@@ -1,0 +1,52 @@
+{
+  "name": "bloom",
+  "label": "Bloom",
+  "material": "stained",
+  "backdrop": "bloom",
+  "nav": "islands",
+  "radius": 44,
+  "blurb": "Tinted panes, each a different colour, set among large folded petals.",
+  "bestFor": "Shops, beauty, food, craft",
+  "fonts": {
+    "display": "young-serif",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 400,
+    "tracking": "-0.03em",
+    "leading": 1
+  },
+  "glassAlpha": {
+    "light": 0.44,
+    "dark": 0.45
+  },
+  "blur": 14,
+  "light": {
+    "bg": "#eef0d8",
+    "s1": "#f8f9e8",
+    "s2": "#ffb8b0",
+    "s3": "#f7cf5e",
+    "s4": "#b9d59a",
+    "ink": "#1f2412",
+    "soft": "#434a2c",
+    "accent": "#8b1f33",
+    "fill": "#9c2239",
+    "onFill": "#ffffff",
+    "glass": "#fffdf2",
+    "shade": "#5c5a24"
+  },
+  "dark": {
+    "bg": "#14170c",
+    "s1": "#1f2413",
+    "s2": "#6b2430",
+    "s3": "#5a4310",
+    "s4": "#33491f",
+    "ink": "#fbfae8",
+    "soft": "#d3d6b9",
+    "accent": "#ffb1ab",
+    "fill": "#ffb1ab",
+    "onFill": "#3a0c16",
+    "glass": "#333828",
+    "shade": "#040500"
+  }
+}

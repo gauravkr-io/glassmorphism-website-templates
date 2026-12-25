@@ -1,0 +1,52 @@
+{
+  "name": "sky",
+  "label": "Sky",
+  "material": "frosted",
+  "backdrop": "sky",
+  "nav": "pill",
+  "radius": 26,
+  "blurb": "Frosted panes over a daytime sky with hills. By night the same view with a moon.",
+  "bestFor": "Portfolios, consultants, education",
+  "fonts": {
+    "display": "inter",
+    "body": "inter"
+  },
+  "type": {
+    "weight": 760,
+    "tracking": "-0.045em",
+    "leading": 1.02
+  },
+  "glassAlpha": {
+    "light": 0.56,
+    "dark": 0.5
+  },
+  "blur": 18,
+  "light": {
+    "bg": "#dfe8fd",
+    "s1": "#f3f6ff",
+    "s2": "#bfd3fc",
+    "s3": "#9dbcfa",
+    "s4": "#cfc9fd",
+    "ink": "#0a0c2c",
+    "soft": "#333a68",
+    "accent": "#4322cf",
+    "fill": "#4f2fe0",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#3f46a8"
+  },
+  "dark": {
+    "bg": "#0b0f2b",
+    "s1": "#141a45",
+    "s2": "#1b2560",
+    "s3": "#2b3a8a",
+    "s4": "#372c78",
+    "ink": "#f3f4ff",
+    "soft": "#c3c9ef",
+    "accent": "#bdb1ff",
+    "fill": "#b3a6ff",
+    "onFill": "#12103a",
+    "glass": "#292f56",
+    "shade": "#02030f"
+  }
+}

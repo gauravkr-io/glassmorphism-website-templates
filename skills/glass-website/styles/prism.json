@@ -1,0 +1,53 @@
+{
+  "name": "prism",
+  "label": "Prism",
+  "material": "iridescent",
+  "backdrop": "prism",
+  "nav": "islands",
+  "radius": 8,
+  "blurb": "Water-clear plates with a spectral edge, cut by hard beams of split light.",
+  "bestFor": "Studios, fashion, launches, photography",
+  "fonts": {
+    "display": "archivo",
+    "body": "archivo"
+  },
+  "type": {
+    "weight": 640,
+    "tracking": "-0.035em",
+    "leading": 0.96,
+    "stretch": "118%"
+  },
+  "glassAlpha": {
+    "light": 0.46,
+    "dark": 0.36
+  },
+  "blur": 10,
+  "light": {
+    "bg": "#eceef0",
+    "s1": "#fafbfb",
+    "s2": "#ffd3c7",
+    "s3": "#cfe9ff",
+    "s4": "#dcd2ff",
+    "ink": "#101114",
+    "soft": "#43464e",
+    "accent": "#b3002d",
+    "fill": "#101114",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#4c5160"
+  },
+  "dark": {
+    "bg": "#0c0d0f",
+    "s1": "#17191c",
+    "s2": "#5a2430",
+    "s3": "#173f63",
+    "s4": "#3a2a72",
+    "ink": "#fbfbfa",
+    "soft": "#c9ccd2",
+    "accent": "#ffb3a3",
+    "fill": "#fbfbfa",
+    "onFill": "#101114",
+    "glass": "#2c2e30",
+    "shade": "#000000"
+  }
+}

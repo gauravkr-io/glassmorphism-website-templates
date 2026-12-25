@@ -1,0 +1,347 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Tidemark",
+  "description": "Tidemark watches your scheduled jobs and tells you when one goes quiet.",
+  "logo": {
+    "icon": "activity"
+  },
+  "design": {
+    "style": "aurora"
+  },
+  "theme": "dark",
+  "currency": "USD",
+  "nav": {
+    "shape": "pill",
+    "opacity": {
+      "top": 0.12,
+      "scrolled": 0.55
+    },
+    "items": [
+      {
+        "label": "Features",
+        "to": "/#features",
+        "icon": "layers"
+      },
+      {
+        "label": "Pricing",
+        "to": "/pricing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Changelog",
+        "to": "/changelog",
+        "icon": "git-branch"
+      }
+    ],
+    "action": {
+      "label": "Start free",
+      "to": "/pricing"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Tidemark: know when a job goes quiet",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "center",
+          "title": "The backup *didn’t run* last night. Would you know?",
+          "text": "Tidemark listens for a ping from every scheduled job. When one is late, the right person hears about it before the customer does.",
+          "actions": [
+            {
+              "label": "Start free",
+              "to": "/pricing"
+            },
+            {
+              "label": "See how it works",
+              "to": "#how",
+              "icon": "chevron-down"
+            }
+          ],
+          "media": {
+            "art": "bars",
+            "alt": "A chart of job run times"
+          },
+          "floats": {
+            "layout": "constellation",
+            "items": [
+              {
+                "icon": "database",
+                "label": "Backups"
+              },
+              {
+                "icon": "mail",
+                "label": "Digests"
+              },
+              {
+                "icon": "workflow",
+                "label": "Syncs"
+              },
+              {
+                "icon": "file-text",
+                "label": "Invoices"
+              },
+              {
+                "icon": "shield-check",
+                "label": "Renewals"
+              },
+              {
+                "icon": "package",
+                "label": "Stock feeds"
+              }
+            ]
+          }
+        },
+        {
+          "type": "steps",
+          "id": "how",
+          "title": "Set up in the time it takes to make tea",
+          "items": [
+            {
+              "title": "Add one line",
+              "text": "Put a ping at the end of the job. `curl` is enough."
+            },
+            {
+              "title": "Say when to expect it",
+              "text": "Paste the cron line. Tidemark reads it and adds sensible slack."
+            },
+            {
+              "title": "Choose who hears",
+              "text": "Email, phone or chat, with quiet hours and a second person if nobody answers."
+            }
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "features",
+          "title": "Built for the jobs nobody watches",
+          "items": [
+            {
+              "width": 4,
+              "icon": "timer",
+              "title": "Late is different from failed",
+              "text": "A job that takes twice as long as usual gets flagged while it is still running.",
+              "media": {
+                "art": "signal",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "bell",
+              "title": "One alert, not forty",
+              "text": "Jobs that share a cause are grouped into a single message."
+            },
+            {
+              "width": 2,
+              "icon": "users",
+              "title": "Clear ownership",
+              "text": "Every job has a name next to it, so nobody assumes someone else has it."
+            },
+            {
+              "width": 4,
+              "icon": "terminal",
+              "title": "Works from the terminal",
+              "text": "List, pause and replay from the command line, or keep the whole setup in your repository.",
+              "media": {
+                "art": "window",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "questions",
+          "title": "Good questions",
+          "items": [
+            {
+              "q": "What happens if Tidemark is down?",
+              "a": "Pings are queued at the edge and counted when service returns. Your jobs never wait for us."
+            },
+            {
+              "q": "Do you see what is in my jobs?",
+              "a": "No. A ping carries a name and a time. You can add a short note if you want one."
+            },
+            {
+              "q": "Can I run it myself?",
+              "a": "Yes. The Team plan includes a container you can host."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Find the *silent* one today",
+          "text": "Ten jobs are free for as long as you like.",
+          "actions": [
+            {
+              "label": "Start free",
+              "to": "/pricing"
+            }
+          ],
+          "art": "orbit"
+        }
+      ]
+    },
+    {
+      "path": "pricing",
+      "title": "Pricing",
+      "description": "Free for ten jobs. Paid plans by the month or the year.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Pay for jobs, not seats",
+          "text": "Invite the whole team on every plan."
+        },
+        {
+          "type": "pricing",
+          "id": "plans",
+          "items": [
+            {
+              "name": "Solo",
+              "text": "For side projects.",
+              "monthly": 0,
+              "yearly": 0,
+              "unit": "for good",
+              "points": [
+                "10 jobs",
+                "Email alerts",
+                "7 days of history"
+              ],
+              "action": {
+                "label": "Start free",
+                "to": "mailto:hello@example.com"
+              }
+            },
+            {
+              "name": "Studio",
+              "text": "For small teams.",
+              "monthly": 19,
+              "yearly": 15,
+              "unit": "a month",
+              "pick": true,
+              "points": [
+                "100 jobs",
+                "Phone and chat alerts",
+                "90 days of history",
+                "Quiet hours"
+              ],
+              "action": {
+                "label": "Try Studio",
+                "to": "mailto:hello@example.com"
+              }
+            },
+            {
+              "name": "Team",
+              "text": "For companies with rules.",
+              "monthly": 79,
+              "yearly": 64,
+              "unit": "a month",
+              "points": [
+                "Unlimited jobs",
+                "Single sign-on",
+                "Self-hosted option",
+                "One year of history"
+              ],
+              "action": {
+                "label": "Try Team",
+                "to": "mailto:hello@example.com"
+              }
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "billing",
+          "title": "Billing",
+          "items": [
+            {
+              "q": "Can I change plan later?",
+              "a": "Any time. The difference is worked out by the day."
+            },
+            {
+              "q": "What if I go over my job limit?",
+              "a": "Nothing stops. We email you and give you two weeks to choose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "changelog",
+      "title": "Changelog",
+      "description": "What changed in Tidemark and when.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Changelog"
+        },
+        {
+          "type": "timeline",
+          "id": "releases",
+          "items": [
+            {
+              "when": "2.4",
+              "title": "Quiet hours by person",
+              "text": "Set them per person instead of per team.",
+              "tags": [
+                "New"
+              ]
+            },
+            {
+              "when": "2.3",
+              "title": "Faster history",
+              "text": "A year of runs now opens straight away.",
+              "tags": [
+                "Better"
+              ]
+            },
+            {
+              "when": "2.2",
+              "title": "Cron lines with names",
+              "text": "`@daily` and friends are understood.",
+              "tags": [
+                "Fixed"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "Features",
+            "to": "/#features"
+          },
+          {
+            "label": "Pricing",
+            "to": "/pricing"
+          },
+          {
+            "label": "Changelog",
+            "to": "/changelog"
+          }
+        ]
+      },
+      {
+        "title": "Help",
+        "links": [
+          {
+            "label": "Questions",
+            "to": "/#questions"
+          },
+          {
+            "label": "Email us",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "glasscraft",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Skills and a zero-dependency builder for glass websites",
+  "type": "module",
+  "license": "MIT",
+  "author": "Gaurav Kumar (https://gauravkr.dev)",
+  "engines": { "node": ">=20" },
+  "bin": { "glasscraft": "skills/glass-website/scripts/glasscraft.mjs" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "glasscraft": "node skills/glass-website/scripts/glasscraft.mjs"
+  }
+}

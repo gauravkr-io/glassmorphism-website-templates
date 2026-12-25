@@ -1,0 +1,52 @@
+{
+  "name": "aurora",
+  "label": "Aurora",
+  "material": "clear",
+  "backdrop": "aurora",
+  "nav": "pill",
+  "radius": 20,
+  "blurb": "Thin clear glass with bright rims under moving curtains of green light.",
+  "bestFor": "Software products, developer tools, AI",
+  "fonts": {
+    "display": "schibsted-grotesk",
+    "body": "schibsted-grotesk"
+  },
+  "type": {
+    "weight": 700,
+    "tracking": "-0.04em",
+    "leading": 1.02
+  },
+  "glassAlpha": {
+    "light": 0.4,
+    "dark": 0.34
+  },
+  "blur": 12,
+  "light": {
+    "bg": "#e6f3ee",
+    "s1": "#f4fbf8",
+    "s2": "#a9e3cb",
+    "s3": "#8fd3d6",
+    "s4": "#bcd6f2",
+    "ink": "#04211d",
+    "soft": "#1f4a45",
+    "accent": "#00594b",
+    "fill": "#006a58",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#0b5a50"
+  },
+  "dark": {
+    "bg": "#04100f",
+    "s1": "#07201e",
+    "s2": "#0a4a3c",
+    "s3": "#0c4a5a",
+    "s4": "#233a6b",
+    "ink": "#effdf8",
+    "soft": "#b5d6cd",
+    "accent": "#6ff0c0",
+    "fill": "#6ff0c0",
+    "onFill": "#04211d",
+    "glass": "#1d3432",
+    "shade": "#000605"
+  }
+}

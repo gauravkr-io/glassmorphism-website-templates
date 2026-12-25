@@ -1,0 +1,52 @@
+{
+  "name": "ember",
+  "label": "Ember",
+  "material": "grain",
+  "backdrop": "ember",
+  "nav": "bar",
+  "radius": 4,
+  "blurb": "Sandblasted glass with visible grain in front of a low sun and dunes.",
+  "bestFor": "Hospitality, retreats, restaurants, slow brands",
+  "fonts": {
+    "display": "newsreader",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 420,
+    "tracking": "-0.035em",
+    "leading": 0.98
+  },
+  "glassAlpha": {
+    "light": 0.46,
+    "dark": 0.5
+  },
+  "blur": 22,
+  "light": {
+    "bg": "#f5dcc8",
+    "s1": "#fbeadb",
+    "s2": "#f5bd93",
+    "s3": "#f19f7c",
+    "s4": "#e8a9ab",
+    "ink": "#2a0f10",
+    "soft": "#56282a",
+    "accent": "#7a1420",
+    "fill": "#8a1a24",
+    "onFill": "#fff6ee",
+    "glass": "#fff4e8",
+    "shade": "#7a2c1e"
+  },
+  "dark": {
+    "bg": "#1a0c10",
+    "s1": "#2a1217",
+    "s2": "#5a2018",
+    "s3": "#7a2c1c",
+    "s4": "#4a1a34",
+    "ink": "#fff1e4",
+    "soft": "#ecccb9",
+    "accent": "#ffbd8c",
+    "fill": "#ffb37c",
+    "onFill": "#2a0f10",
+    "glass": "#3d272c",
+    "shade": "#080204"
+  }
+}

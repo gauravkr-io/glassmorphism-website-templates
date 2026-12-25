@@ -1,0 +1,89 @@
+/*
+ * Scenes behind the glass. Each has hard shapes as well as soft light, because
+ * glass only reads as glass when there is an edge to blur. Only scene tokens are
+ * used, and the checker tests text against those tokens.
+ */
+.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+.scene i { position: absolute; display: block; }
+.scene__img { width: 100%; height: 100%; object-fit: cover; }
+.scene__veil { inset: 0; background: var(--bg); opacity: var(--veil, .55); }
+
+/* Sky */
+[data-backdrop="sky"] .scene { background: linear-gradient(200deg, var(--s3), var(--s2) 34%, var(--bg) 62%, var(--s4)); }
+[data-backdrop="sky"] .scene i:nth-child(1) { right: 9%; top: 12%; width: min(30vw, 24rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--s1), color-mix(in oklab, var(--s1) 55%, var(--s3)) 70%); box-shadow: 0 0 7rem 1rem color-mix(in oklab, var(--s1) 55%, transparent); }
+[data-theme="dark"][data-backdrop="sky"] .scene { background: linear-gradient(200deg, var(--s2), var(--s1) 34%, var(--bg) 66%, var(--s1)); }
+[data-theme="dark"][data-backdrop="sky"] .scene i:nth-child(1) { background: radial-gradient(circle at 38% 34%, var(--s3), var(--s4) 75%); box-shadow: 0 0 8rem 2rem color-mix(in oklab, var(--s3) 60%, transparent), inset 0 2px 0 var(--rim); }
+[data-backdrop="sky"] .scene i:nth-child(2) { left: -10%; right: -10%; top: 18%; height: 56%; background: radial-gradient(22% 16% at 16% 40%, var(--s1), transparent 72%), radial-gradient(17% 20% at 27% 36%, var(--s1), transparent 72%), radial-gradient(26% 11% at 22% 50%, var(--s1), transparent 72%), radial-gradient(20% 12% at 74% 70%, var(--s1), transparent 72%), radial-gradient(14% 18% at 82% 64%, var(--s1), transparent 72%); opacity: .8; animation: drift 46s ease-in-out infinite alternate; }
+[data-theme="dark"][data-theme="dark"][data-backdrop="sky"] .scene { background: linear-gradient(200deg, var(--s2), var(--s1) 34%, var(--bg) 66%, var(--s1)); }
+[data-theme="dark"][data-backdrop="sky"] .scene i:nth-child(1) { background: radial-gradient(circle at 38% 34%, var(--s3), var(--s4) 75%); box-shadow: 0 0 8rem 2rem color-mix(in oklab, var(--s3) 60%, transparent), inset 0 2px 0 var(--rim); }
+[data-backdrop="sky"] .scene i:nth-child(2) { opacity: .4; }
+[data-backdrop="sky"] .scene i:nth-child(3) { left: -20%; width: 90%; bottom: -34vh; height: 58vh; border-radius: 50%; background: linear-gradient(var(--s4), var(--s2)); }
+[data-backdrop="sky"] .scene i:nth-child(4) { right: -26%; width: 100%; bottom: -36vh; height: 56vh; border-radius: 50%; background: linear-gradient(100deg, var(--s2), var(--s3)); box-shadow: inset 0 2px 0 var(--s1); }
+[data-backdrop="sky"] .scene i:nth-child(5) { inset: 0; background: linear-gradient(var(--sheen) 1px, transparent 1px) 0 0 / 76px 76px, linear-gradient(90deg, var(--sheen) 1px, transparent 1px) 0 0 / 76px 76px; -webkit-mask: linear-gradient(#000, transparent 70%); mask: linear-gradient(#000, transparent 70%); opacity: .6; }
+
+/* Aurora */
+[data-backdrop="aurora"] .scene { background: linear-gradient(var(--bg), var(--s1)); }
+[data-backdrop="aurora"] .scene i:nth-child(-n+3) { top: -30%; height: 130%; width: 34%; transform-origin: 50% 100%; filter: blur(26px); animation: sway 24s ease-in-out infinite alternate; }
+[data-backdrop="aurora"] .scene i:nth-child(1) { left: 6%; background: linear-gradient(90deg, transparent, var(--s2) 30%, var(--s2) 46%, transparent 52%, var(--s2) 66%, transparent); rotate: 14deg; }
+[data-backdrop="aurora"] .scene i:nth-child(2) { left: 38%; background: linear-gradient(90deg, transparent, var(--s3) 25%, transparent 48%, var(--s3) 58%, var(--s3) 74%, transparent); rotate: 20deg; animation-duration: 31s; }
+[data-backdrop="aurora"] .scene i:nth-child(3) { left: 68%; background: linear-gradient(90deg, transparent, var(--s4) 40%, var(--s4) 55%, transparent 60%, var(--s2) 80%, transparent); rotate: 26deg; animation-duration: 38s; }
+[data-backdrop="aurora"] .scene i:nth-child(4) { inset: auto 0 0; height: 30vh; background: linear-gradient(var(--s3), var(--s2)); clip-path: polygon(0 62%, 9% 40%, 17% 55%, 29% 18%, 38% 46%, 48% 30%, 60% 60%, 72% 24%, 82% 50%, 92% 34%, 100% 52%, 100% 100%, 0 100%); opacity: .8; }
+[data-backdrop="aurora"] .scene i:nth-child(5) { inset: auto 0 0; height: 20vh; background: var(--s1); clip-path: polygon(0 40%, 14% 62%, 26% 36%, 41% 66%, 55% 40%, 68% 70%, 80% 44%, 100% 66%, 100% 100%, 0 100%); }
+
+/* Prism */
+[data-backdrop="prism"] .scene { background: radial-gradient(70% 60% at 20% 10%, var(--s1), var(--bg)); }
+[data-backdrop="prism"] .scene i:nth-child(-n+3) { left: 58%; top: -40%; height: 200%; transform-origin: 0 38%; }
+[data-backdrop="prism"] .scene i:nth-child(1) { width: 17vw; background: linear-gradient(90deg, var(--s2), color-mix(in oklab, var(--s2) 60%, var(--bg))); rotate: 34deg; animation: beam 34s ease-in-out infinite alternate; }
+[data-backdrop="prism"] .scene i:nth-child(2) { width: 13vw; background: linear-gradient(90deg, var(--s4), color-mix(in oklab, var(--s4) 60%, var(--bg))); rotate: 48deg; animation: beam 42s ease-in-out infinite alternate-reverse; }
+[data-backdrop="prism"] .scene i:nth-child(3) { width: 10vw; background: linear-gradient(90deg, var(--s3), color-mix(in oklab, var(--s3) 60%, var(--bg))); rotate: 60deg; animation: beam 38s ease-in-out infinite alternate; }
+[data-backdrop="prism"] .scene i:nth-child(4) { left: 47%; top: 22%; width: min(30vw, 25rem); aspect-ratio: 1.12; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(120deg, var(--s1), color-mix(in oklab, var(--s3) 55%, var(--s1)) 52%, var(--s1)); opacity: .85; }
+[data-backdrop="prism"] .scene i:nth-child(5) { left: -10%; top: 44%; width: 66%; height: 2px; background: linear-gradient(90deg, transparent, var(--s1) 30%, var(--s1)); rotate: -8deg; }
+
+/* Ember */
+[data-backdrop="ember"] .scene { background: linear-gradient(var(--s1), var(--bg) 30%, var(--s2) 74%, var(--s3)); }
+[data-backdrop="ember"] .scene i:nth-child(1) { right: 12%; bottom: 20vh; width: min(44vw, 36rem); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(var(--s4), var(--s3) 60%, var(--s2)); }
+[data-backdrop="ember"] .scene i:nth-child(2) { left: -14%; width: 92%; bottom: -26vh; height: 60vh; border-radius: 48% 52% 0 0 / 60% 44% 0 0; background: linear-gradient(120deg, var(--s2), var(--s4)); }
+[data-backdrop="ember"] .scene i:nth-child(3) { right: -18%; width: 96%; bottom: -30vh; height: 56vh; border-radius: 56% 44% 0 0 / 50% 62% 0 0; background: linear-gradient(250deg, var(--s3), var(--s2)); }
+[data-backdrop="ember"] .scene i:nth-child(4) { left: 4%; width: 74%; bottom: -34vh; height: 52vh; border-radius: 50%; background: linear-gradient(var(--s4), var(--s3)); opacity: .8; }
+
+/* Lagoon */
+[data-backdrop="lagoon"] .scene { background: linear-gradient(170deg, var(--s1), var(--bg) 34%, var(--s2) 78%, var(--s3)); }
+[data-backdrop="lagoon"] .scene i:nth-child(-n+4) { border-radius: 50%; aspect-ratio: 1; background: radial-gradient(circle at 32% 28%, var(--hi, var(--s1)) 0 6%, color-mix(in oklab, var(--b) 45%, var(--hi, var(--s1))) 14%, var(--b) 62%, color-mix(in oklab, var(--b) 60%, var(--s1)) 100%); animation: bob 19s ease-in-out infinite alternate; }
+[data-backdrop="lagoon"] .scene i:nth-child(1) { --b: var(--s3); right: 4%; top: 12%; width: min(34vw, 28rem); }
+[data-backdrop="lagoon"] .scene i:nth-child(2) { --b: var(--s4); left: 4%; top: 56%; width: min(24vw, 17rem); animation-duration: 25s; }
+[data-backdrop="lagoon"] .scene i:nth-child(3) { --b: var(--s2); left: 36%; top: 6%; width: 8rem; animation-duration: 15s; }
+[data-backdrop="lagoon"] .scene i:nth-child(4) { --b: var(--s3); left: 58%; top: 70%; width: 12rem; animation-duration: 22s; }
+[data-backdrop="lagoon"] .scene i:nth-child(5) { left: -10%; width: 120%; bottom: -44vh; height: 60vh; border-radius: 46% 54% 0 0 / 30% 38% 0 0; background: linear-gradient(90deg, var(--s2), var(--s3)); opacity: .75; }
+
+[data-theme="dark"][data-backdrop="lagoon"] .scene i { --hi: color-mix(in oklab, var(--b, var(--s3)) 88%, white); }
+
+/* Noir */
+[data-backdrop="noir"] .scene { background: radial-gradient(52rem 40rem at 74% 8%, var(--s3), var(--bg) 72%); }
+[data-backdrop="noir"] .scene i:nth-child(1) { inset: 0; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 120px 120px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 120px 120px; }
+[data-backdrop="noir"] .scene i:nth-child(2) { right: -8%; top: 14%; width: min(56vw, 46rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line-strong); background: linear-gradient(140deg, var(--s2), transparent 60%); }
+[data-backdrop="noir"] .scene i:nth-child(3) { right: 12%; top: 34%; width: min(26vw, 20rem); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(140deg, var(--s4), var(--s2)); }
+[data-backdrop="noir"] .scene i:nth-child(4) { left: 0; bottom: 0; width: 46%; height: 34%; background: linear-gradient(90deg, var(--s2), transparent); clip-path: polygon(0 30%, 100% 100%, 0 100%); }
+
+/* Bloom */
+[data-backdrop="bloom"] .scene { background: radial-gradient(90% 80% at 20% 0, var(--s1), var(--bg)); }
+[data-backdrop="bloom"] .scene i { width: min(46vw, 38rem); aspect-ratio: 1; border-radius: 4% 72% 8% 72%; animation: petal 40s ease-in-out infinite alternate; }
+[data-backdrop="bloom"] .scene i:nth-child(1) { right: 2%; top: -8%; background: linear-gradient(150deg, var(--s2), color-mix(in oklab, var(--s2) 60%, var(--s1))); rotate: 12deg; }
+[data-backdrop="bloom"] .scene i:nth-child(2) { right: 22%; top: 34%; background: linear-gradient(150deg, var(--s3), color-mix(in oklab, var(--s3) 60%, var(--s1))); rotate: 98deg; animation-duration: 52s; }
+[data-backdrop="bloom"] .scene i:nth-child(3) { right: -14%; top: 48%; background: linear-gradient(150deg, var(--s4), color-mix(in oklab, var(--s4) 60%, var(--s1))); rotate: -38deg; animation-duration: 46s; }
+[data-backdrop="bloom"] .scene i:nth-child(4) { left: -18%; top: 52%; background: linear-gradient(150deg, var(--s4), var(--s1)); rotate: 60deg; }
+[data-backdrop="bloom"] .scene i:nth-child(5) { left: -6%; top: -30%; width: 22rem; background: linear-gradient(150deg, var(--s3), var(--s1)); rotate: 20deg; opacity: .8; }
+
+/* Columns */
+[data-backdrop="columns"] .scene i { top: 0; bottom: 0; animation: slide 36s ease-in-out infinite alternate; }
+[data-backdrop="columns"] .scene i:nth-child(1) { left: 54%; width: 13%; top: 16%; background: var(--s2); }
+[data-backdrop="columns"] .scene i:nth-child(2) { left: 67%; width: 20%; bottom: 24%; background: var(--s3); animation-direction: alternate-reverse; }
+[data-backdrop="columns"] .scene i:nth-child(3) { left: 87%; width: 13%; top: 36%; background: var(--s4); }
+[data-backdrop="columns"] .scene i:nth-child(4) { left: 0; width: 7%; top: 56%; background: var(--s3); }
+[data-backdrop="columns"] .scene i:nth-child(5) { left: 7%; width: 17%; top: 78%; background: var(--s4); animation-direction: alternate-reverse; }
+
+@keyframes drift { from { transform: translateX(-3%); } to { transform: translateX(4%); } }
+@keyframes sway { from { transform: skewX(-5deg) translateX(-4%); } to { transform: skewX(6deg) translateX(5%); } }
+@keyframes beam { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+@keyframes bob { from { transform: translateY(2.5vh); } to { transform: translateY(-3vh); } }
+@keyframes petal { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
+@keyframes slide { from { transform: translateY(3vh); } to { transform: translateY(-3vh); } }

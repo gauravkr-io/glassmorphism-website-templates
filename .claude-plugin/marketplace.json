@@ -1,0 +1,8 @@
+{
+  "name": "glasscraft",
+  "owner": { "name": "Gaurav Kumar" },
+  "description": "Skills for designing and building glass websites.",
+  "plugins": [
+    { "name": "glasscraft", "source": "./", "description": "Design and build complete glass websites with light and dark themes, floating icons and adjustable glass navigation." }
+  ]
+}

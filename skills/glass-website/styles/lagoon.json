@@ -1,0 +1,52 @@
+{
+  "name": "lagoon",
+  "label": "Lagoon",
+  "material": "liquid",
+  "backdrop": "lagoon",
+  "nav": "dock",
+  "radius": 34,
+  "blurb": "Thick wet glass that bends what is behind it, floating over bubbles and swell.",
+  "bestFor": "Apps, wellness, kids, consumer products",
+  "fonts": {
+    "display": "bricolage-grotesque",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 740,
+    "tracking": "-0.04em",
+    "leading": 0.98
+  },
+  "glassAlpha": {
+    "light": 0.34,
+    "dark": 0.3
+  },
+  "blur": 8,
+  "light": {
+    "bg": "#d3f1f5",
+    "s1": "#effbfc",
+    "s2": "#9fe0ea",
+    "s3": "#7fcbe8",
+    "s4": "#ffd9a8",
+    "ink": "#04222e",
+    "soft": "#1c4655",
+    "accent": "#00506b",
+    "fill": "#005f7d",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#06506a"
+  },
+  "dark": {
+    "bg": "#031a24",
+    "s1": "#062a38",
+    "s2": "#0a4658",
+    "s3": "#0b4f78",
+    "s4": "#5c3a22",
+    "ink": "#ecfbff",
+    "soft": "#b9dae4",
+    "accent": "#7fe3f7",
+    "fill": "#7fe3f7",
+    "onFill": "#04222e",
+    "glass": "#1c3d4a",
+    "shade": "#00080c"
+  }
+}

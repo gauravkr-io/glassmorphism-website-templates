@@ -1,0 +1,385 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Petal & Pane",
+  "description": "Hand-blown glass for tables, windowsills and dark corners.",
+  "logo": {
+    "icon": "flower-2"
+  },
+  "design": {
+    "style": "bloom"
+  },
+  "theme": "light",
+  "currency": "EUR",
+  "checkout": "mailto:orders@example.com",
+  "nav": {
+    "shape": "islands",
+    "opacity": {
+      "top": 0.45,
+      "scrolled": 0.7
+    },
+    "items": [
+      {
+        "label": "Shop",
+        "to": "/shop",
+        "icon": "shopping-bag"
+      },
+      {
+        "label": "The studio",
+        "to": "/studio",
+        "icon": "flame"
+      },
+      {
+        "label": "Care",
+        "to": "/#care",
+        "icon": "droplets"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "sorrel-vase",
+      "name": "Sorrel vase",
+      "text": "Narrow neck, wide hips. Holds three stems well.",
+      "price": 68,
+      "group": "Vases",
+      "media": {
+        "art": "vase",
+        "alt": "Sorrel vase in tinted glass",
+        "seed": "sorrel-vase"
+      }
+    },
+    {
+      "id": "low-bowl",
+      "name": "Low bowl",
+      "text": "For fruit, keys or nothing at all.",
+      "price": 54,
+      "group": "Table",
+      "media": {
+        "art": "bowl",
+        "alt": "Low bowl in tinted glass",
+        "seed": "low-bowl"
+      }
+    },
+    {
+      "id": "evening-lamp",
+      "name": "Evening lamp",
+      "text": "A warm pendant with a hand-cut lip.",
+      "price": 142,
+      "group": "Lamps",
+      "media": {
+        "art": "lamp",
+        "alt": "Evening lamp in tinted glass",
+        "seed": "evening-lamp"
+      }
+    },
+    {
+      "id": "pair-tumblers",
+      "name": "Pair of tumblers",
+      "text": "Heavy base, thin rim.",
+      "price": 38,
+      "group": "Table",
+      "media": {
+        "art": "tumbler",
+        "alt": "Pair of tumblers in tinted glass",
+        "seed": "pair-tumblers"
+      }
+    },
+    {
+      "id": "long-carafe",
+      "name": "Long carafe",
+      "text": "One litre, pours without a drip.",
+      "price": 62,
+      "group": "Table",
+      "media": {
+        "art": "carafe",
+        "alt": "Long carafe in tinted glass",
+        "seed": "long-carafe"
+      }
+    },
+    {
+      "id": "window-bottle",
+      "name": "Window bottle",
+      "text": "Made to stand in the sun.",
+      "price": 44,
+      "group": "Vases",
+      "media": {
+        "art": "bottle",
+        "alt": "Window bottle in tinted glass",
+        "seed": "window-bottle"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "index",
+      "title": "Petal & Pane, hand-blown glass",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "split",
+          "title": "Glass that waits for the *light*",
+          "text": "Small batches, blown and cut by hand. No two pieces hold colour in quite the same way.",
+          "actions": [
+            {
+              "label": "Shop the batch",
+              "to": "/shop"
+            },
+            {
+              "label": "See how it is made",
+              "to": "/studio"
+            }
+          ],
+          "media": {
+            "art": "vase",
+            "alt": "A tinted glass vase"
+          },
+          "floats": {
+            "layout": "orbit",
+            "items": [
+              {
+                "icon": "flame",
+                "name": "Fire"
+              },
+              {
+                "icon": "droplets",
+                "name": "Water"
+              },
+              {
+                "icon": "sun",
+                "name": "Light"
+              },
+              {
+                "icon": "flower-2",
+                "name": "Flowers"
+              },
+              {
+                "icon": "gem",
+                "name": "Colour"
+              }
+            ]
+          }
+        },
+        {
+          "type": "products",
+          "title": "From this week’s kiln",
+          "items": [
+            "evening-lamp",
+            "low-bowl",
+            "long-carafe"
+          ]
+        },
+        {
+          "type": "bento",
+          "id": "care",
+          "title": "It is tougher than it looks",
+          "items": [
+            {
+              "width": 3,
+              "icon": "droplets",
+              "title": "Wash it by hand",
+              "text": "Warm water, soft cloth. A dishwasher dulls the cut edges over time."
+            },
+            {
+              "width": 3,
+              "icon": "package",
+              "title": "Broken in the post?",
+              "text": "Send a photo within two weeks and we make you another."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Something made for *your* window",
+          "text": "We take a few commissions each season.",
+          "actions": [
+            {
+              "label": "Ask about a commission",
+              "to": "/studio#commission"
+            }
+          ],
+          "art": "lamp"
+        }
+      ]
+    },
+    {
+      "path": "shop",
+      "title": "Shop",
+      "description": "Vases, lamps and tableware from the current batch.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "The current batch",
+          "text": "When a piece is gone we make the next one slightly differently."
+        },
+        {
+          "type": "products",
+          "id": "all"
+        }
+      ]
+    },
+    {
+      "path": "studio",
+      "title": "The studio",
+      "description": "How each piece is made, and how to commission one.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Two people, one furnace",
+          "text": "Sample text for a small workshop. Say who you are and where the work happens."
+        },
+        {
+          "type": "steps",
+          "id": "process",
+          "items": [
+            {
+              "title": "Gather",
+              "text": "Molten glass comes out of the furnace at the end of a pipe."
+            },
+            {
+              "title": "Blow",
+              "text": "Breath, gravity and wet newspaper do the shaping."
+            },
+            {
+              "title": "Cool",
+              "text": "A night in the annealer, slow enough not to crack."
+            },
+            {
+              "title": "Cut",
+              "text": "Rims are ground and polished by hand."
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "id": "gallery",
+          "title": "On the shelf",
+          "items": [
+            {
+              "caption": "Window bottles",
+              "media": {
+                "art": "bottle",
+                "alt": "Window bottles",
+                "seed": "Window bottles"
+              }
+            },
+            {
+              "caption": "A low bowl",
+              "media": {
+                "art": "bowl",
+                "alt": "A low bowl",
+                "seed": "A low bowl"
+              }
+            },
+            {
+              "caption": "Carafes, cooling",
+              "media": {
+                "art": "carafe",
+                "alt": "Carafes, cooling",
+                "seed": "Carafes, cooling"
+              }
+            },
+            {
+              "caption": "Tumblers",
+              "media": {
+                "art": "tumbler",
+                "alt": "Tumblers",
+                "seed": "Tumblers"
+              }
+            },
+            {
+              "caption": "The evening lamp",
+              "media": {
+                "art": "lamp",
+                "alt": "The evening lamp",
+                "seed": "The evening lamp"
+              }
+            },
+            {
+              "caption": "Sorrel vases",
+              "media": {
+                "art": "vase",
+                "alt": "Sorrel vases",
+                "seed": "Sorrel vases"
+              }
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "commission",
+          "title": "Commission a piece",
+          "text": "Tell us the colour, the size and the window.",
+          "form": {
+            "mailto": "orders@example.com",
+            "fields": [
+              {
+                "label": "Name",
+                "name": "name",
+                "autocomplete": "name"
+              },
+              {
+                "label": "Email",
+                "name": "email",
+                "type": "email",
+                "autocomplete": "email"
+              },
+              {
+                "label": "Kind of piece",
+                "name": "kind",
+                "type": "select",
+                "options": [
+                  "Vase",
+                  "Lamp",
+                  "Tableware",
+                  "Something else"
+                ]
+              },
+              {
+                "label": "Needed by",
+                "name": "date",
+                "type": "date",
+                "optional": true
+              },
+              {
+                "label": "What do you have in mind?",
+                "name": "idea",
+                "type": "textarea"
+              }
+            ],
+            "submit": "Send the idea"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Shop",
+        "links": [
+          {
+            "label": "Everything",
+            "to": "/shop"
+          },
+          {
+            "label": "Care",
+            "to": "/#care"
+          }
+        ]
+      },
+      {
+        "title": "Studio",
+        "links": [
+          {
+            "label": "How it is made",
+            "to": "/studio"
+          },
+          {
+            "label": "Commissions",
+            "to": "/studio#commission"
+          }
+        ]
+      }
+    ]
+  }
+}

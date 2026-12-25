@@ -1,0 +1,53 @@
+{
+  "name": "reed",
+  "label": "Reed",
+  "material": "reeded",
+  "backdrop": "columns",
+  "nav": "bar",
+  "radius": 0,
+  "blurb": "Fluted glass with vertical ribs in front of tall blocks of flat colour.",
+  "bestFor": "Events, conferences, music, exhibitions",
+  "fonts": {
+    "display": "unbounded",
+    "body": "hanken-grotesk"
+  },
+  "type": {
+    "weight": 560,
+    "tracking": "-0.05em",
+    "leading": 1.04,
+    "scale": 0.8
+  },
+  "glassAlpha": {
+    "light": 0.5,
+    "dark": 0.5
+  },
+  "blur": 16,
+  "light": {
+    "bg": "#f1efe9",
+    "s1": "#fbfaf7",
+    "s2": "#ff9f7a",
+    "s3": "#a9b8ff",
+    "s4": "#f6cfe4",
+    "ink": "#17123a",
+    "soft": "#3d3862",
+    "accent": "#3412b8",
+    "fill": "#2a10a0",
+    "onFill": "#ffffff",
+    "glass": "#ffffff",
+    "shade": "#4a3f8a"
+  },
+  "dark": {
+    "bg": "#0f0c22",
+    "s1": "#1a1538",
+    "s2": "#7a2a18",
+    "s3": "#2c2f8f",
+    "s4": "#5c1f52",
+    "ink": "#fbf8ff",
+    "soft": "#d2cbec",
+    "accent": "#ffb79c",
+    "fill": "#ffa687",
+    "onFill": "#2a0d05",
+    "glass": "#2f2a4a",
+    "shade": "#04020f"
+  }
+}

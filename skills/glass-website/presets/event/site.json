@@ -1,0 +1,327 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Flute",
+  "description": "Two days on interface sound and motion, for people who make things move.",
+  "design": {
+    "style": "reed"
+  },
+  "theme": "light",
+  "currency": "EUR",
+  "nav": {
+    "shape": "bar",
+    "opacity": {
+      "top": 0.2,
+      "scrolled": 0.72
+    },
+    "items": [
+      {
+        "label": "Programme",
+        "to": "/programme",
+        "icon": "calendar"
+      },
+      {
+        "label": "Speakers",
+        "to": "/#speakers",
+        "icon": "mic"
+      },
+      {
+        "label": "Venue",
+        "to": "/#venue",
+        "icon": "map-pin"
+      }
+    ],
+    "action": {
+      "label": "Get a ticket",
+      "to": "/#tickets"
+    }
+  },
+  "pages": [
+    {
+      "path": "index",
+      "title": "Flute, a conference on sound and motion",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "poster",
+          "note": {
+            "icon": "calendar",
+            "text": "10 and 11 June 2027, Lisbon"
+          },
+          "title": "Things that *hum*, slide and click",
+          "text": "Two days on sound and motion in interfaces. One track, long breaks, no panels.",
+          "actions": [
+            {
+              "label": "Get a ticket",
+              "to": "#tickets"
+            },
+            {
+              "label": "Read the programme",
+              "to": "/programme"
+            }
+          ],
+          "floats": {
+            "layout": "arc",
+            "items": [
+              {
+                "icon": "music",
+                "name": "Music"
+              },
+              {
+                "icon": "waves",
+                "name": "Waves"
+              },
+              {
+                "icon": "mic",
+                "name": "Talks"
+              },
+              {
+                "icon": "play",
+                "name": "Motion"
+              },
+              {
+                "icon": "headphones",
+                "name": "Listening"
+              }
+            ]
+          }
+        },
+        {
+          "type": "countdown",
+          "until": "2027-06-10T09:00:00+01:00"
+        },
+        {
+          "type": "bento",
+          "id": "about",
+          "title": "What two days look like",
+          "items": [
+            {
+              "width": 4,
+              "icon": "headphones",
+              "title": "Listen first",
+              "text": "Each morning starts in the dark with ten minutes of sound and no slides.",
+              "media": {
+                "art": "signal",
+                "alt": ""
+              }
+            },
+            {
+              "width": 2,
+              "icon": "hammer",
+              "title": "Then build",
+              "text": "Afternoon workshops in groups of twelve. Bring a laptop."
+            },
+            {
+              "width": 2,
+              "icon": "utensils",
+              "title": "Eat together",
+              "text": "Lunch is one long table. It is included."
+            },
+            {
+              "width": 4,
+              "icon": "music",
+              "title": "Stay late",
+              "text": "A concert on the first night, played on instruments made from old switches.",
+              "media": {
+                "art": "stage",
+                "alt": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "people",
+          "id": "speakers",
+          "title": "First speakers",
+          "items": [
+            {
+              "icon": "waves",
+              "name": "Speaker one",
+              "role": "On designing a doorbell nobody hates"
+            },
+            {
+              "icon": "play",
+              "name": "Speaker two",
+              "role": "On easing curves and patience"
+            },
+            {
+              "icon": "mic",
+              "name": "Speaker three",
+              "role": "On screen readers as instruments"
+            }
+          ]
+        },
+        {
+          "type": "pricing",
+          "id": "tickets",
+          "title": "Tickets",
+          "items": [
+            {
+              "name": "Both days",
+              "text": "Everything, with lunch.",
+              "monthly": 420,
+              "pick": true,
+              "points": [
+                "All talks",
+                "One workshop",
+                "The concert"
+              ],
+              "action": {
+                "label": "Buy both days",
+                "to": "mailto:tickets@example.com"
+              }
+            },
+            {
+              "name": "One day",
+              "text": "Choose either.",
+              "monthly": 240,
+              "points": [
+                "Talks on that day",
+                "Lunch"
+              ],
+              "action": {
+                "label": "Buy one day",
+                "to": "mailto:tickets@example.com"
+              }
+            },
+            {
+              "name": "Student",
+              "text": "Bring a valid card.",
+              "monthly": 90,
+              "points": [
+                "Both days",
+                "Seats at the front"
+              ],
+              "action": {
+                "label": "Buy student",
+                "to": "mailto:tickets@example.com"
+              }
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "venue",
+          "title": "Getting there",
+          "items": [
+            {
+              "q": "Where is it?",
+              "a": "Sample venue, a former print works ten minutes from the river."
+            },
+            {
+              "q": "Is it step free?",
+              "a": "Yes, throughout. There is a quiet room on the ground floor."
+            },
+            {
+              "q": "Are talks captioned?",
+              "a": "Live, on every screen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "programme",
+      "title": "Programme",
+      "description": "The running order for both days.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Programme",
+          "text": "Times may shift by a few minutes. Breaks will not."
+        },
+        {
+          "type": "timeline",
+          "id": "day-one",
+          "title": "Thursday",
+          "items": [
+            {
+              "when": "09:00",
+              "title": "Ten minutes in the dark",
+              "tags": [
+                "Everyone"
+              ]
+            },
+            {
+              "when": "09:30",
+              "title": "A doorbell nobody hates",
+              "meta": "Speaker one",
+              "tags": [
+                "Talk"
+              ]
+            },
+            {
+              "when": "11:00",
+              "title": "Patience as a curve",
+              "meta": "Speaker two",
+              "tags": [
+                "Talk"
+              ]
+            },
+            {
+              "when": "14:00",
+              "title": "Make a sound with your thumb",
+              "tags": [
+                "Workshop"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "id": "day-two",
+          "title": "Friday",
+          "items": [
+            {
+              "when": "09:00",
+              "title": "Another ten minutes",
+              "tags": [
+                "Everyone"
+              ]
+            },
+            {
+              "when": "09:30",
+              "title": "Screen readers as instruments",
+              "meta": "Speaker three",
+              "tags": [
+                "Talk"
+              ]
+            },
+            {
+              "when": "14:00",
+              "title": "Motion you can turn off",
+              "tags": [
+                "Workshop"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Event",
+        "links": [
+          {
+            "label": "Programme",
+            "to": "/programme"
+          },
+          {
+            "label": "Tickets",
+            "to": "/#tickets"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Email",
+            "to": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

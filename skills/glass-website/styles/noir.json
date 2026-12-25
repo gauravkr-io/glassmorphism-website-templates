@@ -1,0 +1,52 @@
+{
+  "name": "noir",
+  "label": "Noir",
+  "material": "smoked",
+  "backdrop": "noir",
+  "nav": "rail",
+  "radius": 2,
+  "blurb": "Smoked plates on a drafting grid, one spotlight and a single signal colour.",
+  "bestFor": "Architecture, film, engineering, luxury",
+  "fonts": {
+    "display": "familjen-grotesk",
+    "body": "familjen-grotesk"
+  },
+  "type": {
+    "weight": 560,
+    "tracking": "-0.045em",
+    "leading": 0.98
+  },
+  "glassAlpha": {
+    "light": 0.38,
+    "dark": 0.46
+  },
+  "blur": 16,
+  "light": {
+    "bg": "#dcdedd",
+    "s1": "#eff0ef",
+    "s2": "#c3c8c6",
+    "s3": "#b3bab8",
+    "s4": "#d9d47a",
+    "ink": "#0d0f0f",
+    "soft": "#343a39",
+    "accent": "#3f4100",
+    "fill": "#0d0f0f",
+    "onFill": "#eef25a",
+    "glass": "#e9ecea",
+    "shade": "#2a2f2e"
+  },
+  "dark": {
+    "bg": "#0a0b0b",
+    "s1": "#141616",
+    "s2": "#262a29",
+    "s3": "#343a38",
+    "s4": "#4a4b10",
+    "ink": "#f2f4f1",
+    "soft": "#bcc3bf",
+    "accent": "#e6ec4c",
+    "fill": "#e6ec4c",
+    "onFill": "#0d0f0f",
+    "glass": "#121414",
+    "shade": "#000000"
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "_note": "Sample content for a made-up business. Replace every name, figure and claim before publishing.",
+  "name": "Lowsun",
+  "description": "Six glass-roofed cabins at the edge of the dunes, open from March to November.",
+  "design": {
+    "style": "ember"
+  },
+  "theme": "auto",
+  "currency": "EUR",
+  "nav": {
+    "shape": "bar",
+    "opacity": {
+      "top": 0,
+      "scrolled": 0.6
+    },
+    "items": [
+      {
+        "label": "Cabins",
+        "to": "/cabins",
+        "icon": "home"
+      },
+      {
+        "label": "The day",
+        "to": "/#day",
+        "icon": "sunrise"
+      },
+      {
+        "label": "Getting here",
+        "to": "/#getting-here",
+        "icon": "map"
+      }
+    ],
+    "action": {
+      "label": "Ask about dates",
+      "to": "/cabins#book"
+    },
+    "search": false
+  },
+  "controls": [
+    "theme",
+    "navOpacity"
+  ],
+  "pages": [
+    {
+      "path": "index",
+      "title": "Lowsun, cabins in the dunes",
+      "sections": [
+        {
+          "type": "hero",
+          "variant": "poster",
+          "title": "Stay until the sand goes *cold*",
+          "text": "Six cabins with glass roofs, a long table and a bath outdoors. No televisions.",
+          "actions": [
+            {
+              "label": "See the cabins",
+              "to": "/cabins"
+            },
+            {
+              "label": "Ask about dates",
+              "to": "/cabins#book",
+              "icon": "calendar"
+            }
+          ]
+        },
+        {
+          "type": "showcase",
+          "id": "place",
+          "title": "What you will find",
+          "items": [
+            {
+              "title": "A roof made of sky",
+              "text": "Each bed sits under sand-blasted glass. It softens the sun at noon and clears at night.",
+              "media": {
+                "art": "dome",
+                "alt": "A glass-roofed cabin in the dunes"
+              }
+            },
+            {
+              "title": "One table for everyone",
+              "text": "Dinner is cooked over wood and served when it is ready.",
+              "points": [
+                "Vegetables from the next farm",
+                "Tell us what you cannot eat when you book"
+              ],
+              "media": {
+                "art": "table",
+                "alt": "A table laid for dinner"
+              }
+            },
+            {
+              "title": "Hot water, cold air",
+              "text": "The bath is filled at dusk. Towels are by the door.",
+              "media": {
+                "art": "bath",
+                "alt": "A steaming outdoor bath"
+              }
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "id": "day",
+          "title": "The day, roughly",
+          "items": [
+            {
+              "when": "Sunrise",
+              "title": "Coffee on the step",
+              "text": "Left outside your door in a flask."
+            },
+            {
+              "when": "Late morning",
+              "title": "Walk to the water",
+              "text": "Forty minutes by the marked path."
+            },
+            {
+              "when": "Dusk",
+              "title": "Bath, then dinner",
+              "text": "In that order."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "getting-here",
+          "title": "Getting here",
+          "items": [
+            {
+              "q": "Is there a train?",
+              "a": "To the next town. We collect you from the station twice a day."
+            },
+            {
+              "q": "Can I bring a dog?",
+              "a": "In two of the six cabins. Please ask first."
+            },
+            {
+              "q": "Is there signal?",
+              "a": "Some, on the tallest dune."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "cabins",
+      "title": "Cabins",
+      "description": "Three kinds of cabin, for one, two or four people.",
+      "sections": [
+        {
+          "type": "pagehead",
+          "title": "Cabins",
+          "text": "Prices are per night and include breakfast and dinner."
+        },
+        {
+          "type": "cards",
+          "id": "rooms",
+          "items": [
+            {
+              "title": "The small one",
+              "text": "One bed, one chair, one window. From €120.",
+              "tags": [
+                "Sleeps 1"
+              ],
+              "media": {
+                "art": "dome",
+                "alt": "",
+                "seed": "small"
+              }
+            },
+            {
+              "title": "The pair",
+              "text": "Two rooms and a stove. From €190.",
+              "tags": [
+                "Sleeps 2",
+                "Dogs welcome"
+              ],
+              "media": {
+                "art": "landscape",
+                "alt": "",
+                "seed": "pair"
+              }
+            },
+            {
+              "title": "The long house",
+              "text": "For friends or a family. From €310.",
+              "tags": [
+                "Sleeps 4"
+              ],
+              "media": {
+                "art": "landscape",
+                "alt": "",
+                "seed": "long"
+              }
+            }
+          ]
+        },
+        {
+          "type": "contact",
+          "id": "book",
+          "title": "Ask about dates",
+          "text": "We answer by hand, usually the same evening.",
+          "form": {
+            "mailto": "stay@example.com",
+            "fields": [
+              {
+                "label": "Name",
+                "name": "name",
+                "autocomplete": "name"
+              },
+              {
+                "label": "Email",
+                "name": "email",
+                "type": "email",
+                "autocomplete": "email"
+              },
+              {
+                "label": "Arriving",
+                "name": "arrive",
+                "type": "date"
+              },
+              {
+                "label": "Leaving",
+                "name": "leave",
+                "type": "date"
+              },
+              {
+                "label": "Anything we should know?",
+                "name": "note",
+                "type": "textarea",
+                "optional": true
+              }
+            ],
+            "submit": "Send the question"
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "groups": [
+      {
+        "title": "Stay",
+        "links": [
+          {
+            "label": "Cabins",
+            "to": "/cabins"
+          },
+          {
+            "label": "Ask about dates",
+            "to": "/cabins#book"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "stay@example.com",
+            "to": "mailto:stay@example.com"
+          }
+        ]
+      }
+    ]
+  }
+}

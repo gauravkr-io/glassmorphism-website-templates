@@ -1,0 +1,8 @@
+{
+  "name": "glasscraft",
+  "description": "Design and build complete glass websites with light and dark themes, floating icons and adjustable glass navigation.",
+  "version": "0.1.0",
+  "author": { "name": "Gaurav Kumar", "url": "https://gauravkr.dev" },
+  "license": "MIT",
+  "keywords": ["website", "glassmorphism", "design", "static-site", "theme"]
+}
