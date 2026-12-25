@@ -1,6 +1,6 @@
 /** Reads site.json and writes a complete static site. No dependencies. */
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, href, icon, inline, linkAttrs, plain } from './html.mjs';
@@ -175,11 +175,20 @@ export function build(root, { out = join(root, 'dist'), studio = false, layout, 
 
   const target = resolve(out);
   if (target === resolve(root) || resolve(root).startsWith(target + sep)) throw new Error('The output folder cannot contain the site source');
-  // Building clears the folder, so only an earlier build may be replaced.
+  // Only an earlier build may be replaced, never a folder of someone else's files.
   if (existsSync(target) && !existsSync(join(target, 'assets/gc')) && readdirSync(target).length) throw new Error(`${target} has files that Glasscraft did not make. Choose a new or empty output folder`);
-  rmSync(target, { recursive: true, force: true });
+  // Every file is listed before it is written, so the next build removes those and keeps anything the owner added.
+  const list = join(target, 'assets/gc/files.txt');
+  if (existsSync(list)) for (const file of readFileSync(list, 'utf8').split('\n').filter(Boolean)) if (resolve(target, file).startsWith(target + sep)) rmSync(join(target, file), { force: true });
   mkdirSync(join(target, 'assets/gc/fonts'), { recursive: true });
-  if (existsSync(join(root, 'assets'))) cpSync(join(root, 'assets'), join(target, 'assets'), { recursive: true });
+  writeFileSync(list, '');
+  const record = (file) => appendFileSync(list, `${file}\n`);
+  const put = (file, content) => { record(file); writeFileSync(join(target, file), content); };
+  const pictures = join(root, 'assets');
+  if (existsSync(pictures)) {
+    readdirSync(pictures, { recursive: true }).filter((f) => !lstatSync(join(pictures, f)).isDirectory()).forEach((f) => record(join('assets', f)));
+    cpSync(pictures, join(target, 'assets'), { recursive: true });
+  }
 
   const read = (f) => readFileSync(join(ENGINE, f), 'utf8');
   const all = studio ? listStyles() : [];
@@ -192,25 +201,25 @@ export function build(root, { out = join(root, 'dist'), studio = false, layout, 
     existsSync(join(root, 'custom.css')) ? readFileSync(join(root, 'custom.css'), 'utf8') : ''
   ].join('\n');
   const js = read('site.js');
-  for (const file of fonts.flatMap((f) => FONTS[f].files)) cpSync(join(SKILL, 'assets/fonts', `${file}.woff2`), join(target, 'assets/gc/fonts', `${file}.woff2`));
-  writeFileSync(join(target, 'assets/gc/site.css'), css);
-  writeFileSync(join(target, 'assets/gc/site.js'), js);
+  for (const file of fonts.flatMap((f) => FONTS[f].files)) put(`assets/gc/fonts/${file}.woff2`, readFileSync(join(SKILL, 'assets/fonts', `${file}.woff2`)));
+  put('assets/gc/site.css', css);
+  put('assets/gc/site.js', js);
   if (studio) {
     const presets = Object.fromEntries([['mine', { label: 'Yours', material: style.material, backdrop: style.backdrop, nav: nav.shape }], ...all.map((s) => [s.name, { label: s.label, material: s.material, backdrop: s.backdrop, nav: s.nav }])]);
     const hero = site.pages[0].sections[0].variant;
     const about = { layouts: listLayouts().map((l) => [l.name, l.label, l.hero]), current: layout ?? listLayouts().find((l) => l.hero === hero)?.name ?? '', design: site.design, italic: ['mine', ...all.map((s) => s.name)].filter((n) => (n === 'mine' ? style : all.find((s) => s.name === n)).fonts.display === 'newsreader') };
-    writeFileSync(join(target, 'assets/gc/studio.js'), `(function(){'use strict';\n${read('color.mjs').replace(/^export /gm, '')}\nconst PRESETS=${JSON.stringify(presets)};const CHOICES=${JSON.stringify({ MATERIALS, BACKDROPS, NAV_SHAPES })};const NAV=${JSON.stringify(nav.opacity)};const ABOUT=${JSON.stringify(about)};\n${read('studio.js')}})();`);
+    put('assets/gc/studio.js', `(function(){'use strict';\n${read('color.mjs').replace(/^export /gm, '')}\nconst PRESETS=${JSON.stringify(presets)};const CHOICES=${JSON.stringify({ MATERIALS, BACKDROPS, NAV_SHAPES })};const NAV=${JSON.stringify(nav.opacity)};const ABOUT=${JSON.stringify(about)};\n${read('studio.js')}})();`);
   }
-  if (!site.favicon) writeFileSync(join(target, 'assets/gc/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="${style.light.fill}"/><text x="16" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="18" fill="${style.light.onFill}">${esc([...site.name][0].toUpperCase())}</text></svg>`);
+  if (!site.favicon) put('assets/gc/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="${style.light.fill}"/><text x="16" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="18" fill="${style.light.onFill}">${esc([...site.name][0].toUpperCase())}</text></svg>`);
 
   const assets = { hash: createHash('sha256').update(css + js).digest('hex').slice(0, 8), index: searchIndex(site), studio, noindex };
-  for (const page of site.pages) writeFileSync(join(target, `${page.path}.html`), document_(ctx, page, assets));
-  writeFileSync(join(target, '404.html'), document_(ctx, { path: '404', title: ctx.text.notFound, sections: [{ type: 'hero', variant: 'center', title: ctx.text.notFound, text: ctx.text.notFoundText, actions: [{ label: ctx.text.home, to: '/' }] }] }, assets).replace('<head>', `<head>\n<meta name="robots" content="noindex"><base href="${site.url ? esc(new URL(site.url).pathname.replace(/\/?$/, '/')) : '/'}">`));
+  for (const page of site.pages) put(`${page.path}.html`, document_(ctx, page, assets));
+  put('404.html', document_(ctx, { path: '404', title: ctx.text.notFound, sections: [{ type: 'hero', variant: 'center', title: ctx.text.notFound, text: ctx.text.notFoundText, actions: [{ label: ctx.text.home, to: '/' }] }] }, assets).replace('<head>', `<head>\n<meta name="robots" content="noindex"><base href="${site.url ? esc(new URL(site.url).pathname.replace(/\/?$/, '/')) : '/'}">`));
   if (site.url) {
     const origin = site.url.replace(/\/$/, '');
-    writeFileSync(join(target, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${site.pages.map((p) => `<url><loc>${esc(`${origin}/${p.path === 'index' ? '' : p.path}`)}</loc></url>`).join('')}</urlset>\n`);
-    writeFileSync(join(target, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+    put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${site.pages.map((p) => `<url><loc>${esc(`${origin}/${p.path === 'index' ? '' : p.path}`)}</loc></url>`).join('')}</urlset>\n`);
+    put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
   }
-  writeFileSync(join(target, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/gc/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n');
+  put('_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/gc/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n');
   return { out: target, pages: site.pages.length, ...loaded };
 }

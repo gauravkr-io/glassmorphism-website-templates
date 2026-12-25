@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
@@ -110,6 +110,37 @@ test('a build only clears folders that Glasscraft made', () => {
   assert.throws(() => build(dir, { out: taken }), /did not make/);
   assert.throws(() => galleryGuide(taken), /did not make/);
   assert.deepEqual(readdirSync(taken), ['notes.txt']);
+});
+
+test('a rebuild keeps files the owner added and removes its own old ones', () => {
+  const dir = siteFrom('runway');
+  mkdirSync(join(dir, 'assets/photos'), { recursive: true });
+  writeFileSync(join(dir, 'assets/photos/old.txt'), 'old');
+  const { out, site } = build(dir);
+  const added = ['CNAME', 'google123.html', 'assets/mine.txt', 'assets/gc/mine.txt'];
+  added.forEach((file) => writeFileSync(join(out, file), 'mine'));
+  const outside = join(dir, 'outside.txt');
+  writeFileSync(outside, 'keep');
+  writeFileSync(join(out, 'assets/gc/files.txt'), `${readFileSync(join(out, 'assets/gc/files.txt'), 'utf8')}../outside.txt\n`);
+  const removed = `${site.pages.at(-1).path}.html`;
+  assert.ok(existsSync(join(out, removed)));
+
+  rmSync(join(dir, 'assets/photos/old.txt'));
+  const file = join(dir, 'site.json');
+  const changed = JSON.parse(readFileSync(file, 'utf8'));
+  changed.pages.pop();
+  const broken = structuredClone(changed);
+  broken.pages[0].sections.push({ type: 'nope' });
+  writeFileSync(file, JSON.stringify(broken));
+  assert.throws(() => build(dir));
+  writeFileSync(file, JSON.stringify(changed));
+  const result = build(dir);
+
+  added.forEach((name) => assert.equal(readFileSync(join(out, name), 'utf8'), 'mine', name));
+  assert.ok(existsSync(outside), 'the list cannot reach outside the folder');
+  assert.ok(!existsSync(join(out, removed)));
+  assert.ok(!existsSync(join(out, 'assets/photos/old.txt')));
+  assert.ok(!checkSite(result).errors.some((e) => e.startsWith('google123')));
 });
 
 test('art is repeatable and has unique ids', () => {

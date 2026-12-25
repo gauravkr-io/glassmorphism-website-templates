@@ -1,5 +1,5 @@
 /** Static checks on the config, the colours and the built pages. */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { styleContrast } from './contrast.mjs';
 
@@ -18,7 +18,7 @@ const attrs = (html, name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]*)"
 export function checkSite({ out, site, style, nav }) {
   const errors = checkStyle(style);
   const warnings = [];
-  const pages = readdirSync(out).filter((f) => f.endsWith('.html'));
+  const pages = [...new Set([...site.pages.map((p) => `${p.path}.html`), '404.html'])];
   const html = Object.fromEntries(pages.map((f) => [f, readFileSync(join(out, f), 'utf8')]));
   const ids = Object.fromEntries(pages.map((f) => [f, attrs(html[f], 'id')]));
 
