@@ -5,6 +5,7 @@
   "description": "23 glassmorphism website templates and AI agent skills, with a zero-dependency builder",
   "homepage": "https://github.com/gauravkr-io/glassmorphism-website-templates#readme",
   "repository": { "type": "git", "url": "git+https://github.com/gauravkr-io/glassmorphism-website-templates.git" },
+  "keywords": ["glassmorphism", "website-templates", "portfolio-template", "ecommerce-template", "landing-page", "dark-mode", "static-site-generator", "agent-skills"],
   "type": "module",
   "license": "MIT",
   "author": "Gaurav Kumar (https://gauravkr.dev)",

@@ -72,6 +72,8 @@ Only `style` is needed. Everything else overrides it.
 { "path": "index", "title": "...", "description": "...", "sections": [] }
 ```
 
+A page can also have `image`, a share picture used in place of the site's own, and `schema`, a schema.org object that search engines read.
+
 The first page must be `index`. Paths use lowercase letters, digits and hyphens.
 
 ## Copy marks

@@ -123,6 +123,7 @@ function document_(ctx, page, assets) {
   const url = site.url ? `${site.url.replace(/\/$/, '')}/${page.path === 'index' ? '' : page.path}` : '';
   const { header, dialogs } = chrome(ctx, page);
   const key = `gc:${site.name}:`;
+  const shareImage = page.image ?? site.image;
   const early = `(function(r){r.classList.add('js');var l={};try{l=JSON.parse(localStorage.getItem(${JSON.stringify(`${key}look`)}))||{}}catch(e){}var m=l.theme||${JSON.stringify(site.theme)};r.dataset.theme=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;if(l.motion===false)r.dataset.motion='off'})(document.documentElement)`;
   const products = Object.fromEntries(site.products.map((p) => [p.id, { name: p.name, price: p.price }]));
   const keep = ['toLight', 'toDark', 'noResults', 'added', 'cartEmpty', 'order', 'more', 'fewer', 'required', 'invalid'];
@@ -140,7 +141,7 @@ function document_(ctx, page, assets) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-${url ? `<link rel="canonical" href="${esc(url)}"><meta property="og:url" content="${esc(url)}">` : ''}${site.image && site.url ? `<meta property="og:image" content="${esc(new URL(site.image, `${site.url.replace(/\/$/, '')}/`).href)}"><meta name="twitter:card" content="summary_large_image">` : ''}
+${url ? `<link rel="canonical" href="${esc(url)}"><meta property="og:url" content="${esc(url)}">` : ''}${shareImage && site.url ? `<meta property="og:image" content="${esc(new URL(shareImage, `${site.url.replace(/\/$/, '')}/`).href)}"><meta name="twitter:card" content="summary_large_image">` : ''}${assets.noindex ? '<meta name="robots" content="noindex">' : ''}${page.schema ? `<script type="application/ld+json">${JSON.stringify(page.schema).replace(/</g, '\\u003c')}</script>` : ''}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="${style.light.bg}">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="${style.dark.bg}">
 <link rel="icon" href="${esc(site.favicon ?? 'assets/gc/favicon.svg')}">
@@ -166,7 +167,7 @@ ${assets.studio ? '<script src="assets/gc/studio.js" defer></script>' : ''}
 `;
 }
 
-export function build(root, { out = join(root, 'dist'), studio = false, layout } = {}) {
+export function build(root, { out = join(root, 'dist'), studio = false, layout, noindex = false } = {}) {
   const loaded = loadSite(root, layout);
   const { site, style, nav } = loaded;
   const money = (value) => new Intl.NumberFormat(site.lang, { style: 'currency', currency: site.currency, minimumFractionDigits: Number.isInteger(value) ? 0 : 2 }).format(value);
@@ -200,9 +201,9 @@ export function build(root, { out = join(root, 'dist'), studio = false, layout }
   }
   if (!site.favicon) writeFileSync(join(target, 'assets/gc/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="${style.light.fill}"/><text x="16" y="22.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="18" fill="${style.light.onFill}">${esc([...site.name][0].toUpperCase())}</text></svg>`);
 
-  const assets = { hash: createHash('sha256').update(css + js).digest('hex').slice(0, 8), index: searchIndex(site), studio };
+  const assets = { hash: createHash('sha256').update(css + js).digest('hex').slice(0, 8), index: searchIndex(site), studio, noindex };
   for (const page of site.pages) writeFileSync(join(target, `${page.path}.html`), document_(ctx, page, assets));
-  writeFileSync(join(target, '404.html'), document_(ctx, { path: '404', title: ctx.text.notFound, sections: [{ type: 'hero', variant: 'center', title: ctx.text.notFound, text: ctx.text.notFoundText, actions: [{ label: ctx.text.home, to: '/' }] }] }, assets).replace('<head>', '<head>\n<meta name="robots" content="noindex"><base href="/">'));
+  writeFileSync(join(target, '404.html'), document_(ctx, { path: '404', title: ctx.text.notFound, sections: [{ type: 'hero', variant: 'center', title: ctx.text.notFound, text: ctx.text.notFoundText, actions: [{ label: ctx.text.home, to: '/' }] }] }, assets).replace('<head>', `<head>\n<meta name="robots" content="noindex"><base href="${site.url ? esc(new URL(site.url).pathname.replace(/\/?$/, '/')) : '/'}">`));
   if (site.url) {
     const origin = site.url.replace(/\/$/, '');
     writeFileSync(join(target, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${site.pages.map((p) => `<url><loc>${esc(`${origin}/${p.path === 'index' ? '' : p.path}`)}</loc></url>`).join('')}</urlset>\n`);

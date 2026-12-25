@@ -9,6 +9,7 @@ import { contrast, hexToOklch, hexToRgb, oklch, paletteFrom } from '../skills/gl
 import { art, motifNames } from '../skills/glass-website/engine/art.mjs';
 import { href, iconNames, inline, markdown } from '../skills/glass-website/engine/html.mjs';
 import { applyLayout, contentFor, layoutNames, layoutSite, listLayouts, purposes } from '../skills/glass-website/engine/layouts.mjs';
+import { galleryGuide, LISTING } from '../skills/glass-website/engine/gallery.mjs';
 import { heroVariants } from '../skills/glass-website/engine/heroes.mjs';
 import { sectionTypes } from '../skills/glass-website/engine/sections.mjs';
 import { spawnSync } from 'node:child_process';
@@ -233,4 +234,29 @@ test('every coding agent gets the same skills', () => {
   const plugin = JSON.parse(readFileSync(join(REPO, '.claude-plugin/plugin.json'), 'utf8'));
   const { version } = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
   assert.equal(plugin.version, version);
+});
+
+test('the public gallery is ready for search engines', () => {
+  assert.deepEqual(Object.keys(LISTING).sort(), layoutNames().sort());
+  const out = join(work, 'public');
+  const url = 'https://example.test/templates';
+  const result = galleryGuide(out, { url: `${url}/`, repo: 'https://github.com/example/templates', social: join(REPO, 'docs/social.jpg') });
+  assert.deepEqual(checkSite(result).errors, []);
+  const map = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const name of layoutNames()) {
+    const html = readFileSync(join(out, `${name}.html`), 'utf8');
+    titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
+    descriptions.add(html.match(/name="description" content="(.*?)"/)[1]);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}/${name}">`));
+    assert.ok(html.includes(`<meta property="og:image" content="${url}/assets/${name}.webp">`));
+    assert.ok(!html.includes('noindex'));
+    assert.equal(JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1]).url, `${url}/${name}`);
+    assert.ok(map.includes(`<loc>${url}/${name}</loc>`));
+    assert.ok(readFileSync(join(out, `files/${name}/index.html`), 'utf8').includes('content="noindex"'), `${name}: made-up demos stay out of search`);
+  }
+  assert.equal(titles.size, layoutNames().length);
+  assert.equal(descriptions.size, layoutNames().length);
+  assert.ok(readFileSync(join(out, '404.html'), 'utf8').includes('<base href="/templates/">'));
 });

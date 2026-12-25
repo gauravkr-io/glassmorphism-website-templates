@@ -8,6 +8,8 @@
 Light and dark mode, floating icons, and navigation you can fade from clear to solid.<br>
 Plain HTML, CSS and JavaScript. Works with Claude Code, Codex, Gemini CLI, Copilot and Cursor.
 
+**[See the live demos](https://gauravkr-io.github.io/glassmorphism-website-templates/)**
+
 [Start in one minute](#start-in-one-minute) · [See the layouts](#the-twenty-three-layouts) · [Recipes](#recipes) · [Use it with AI](#use-it-with-an-ai-coding-agent) · [Beginner guide](GUIDE.md) · [MIT License](LICENSE)
 
 ![Layouts changing between light and dark](docs/layouts.gif)
@@ -49,18 +51,18 @@ Pick a layout, move the sliders, press **Save to my site**. New to this? The [be
 
 ## The twenty-three layouts
 
-Browse them all in your browser with `glasscraft gallery`. The groups show what each demo was written for. Every layout works for every purpose.
+Select a picture to see that template and open its [live demo](https://gauravkr-io.github.io/glassmorphism-website-templates/), or run `glasscraft gallery` to browse them on your computer. The groups show what each demo was written for. Every layout works for every purpose.
 
 ### Shops
 
 <table>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/shop/preview.webp" alt="The Shelf layout in light and dark"><br><b>Shelf</b> <code>--layout shop</code><br>Products stand on a glass shelf, ready to add to the basket.</td>
-<td width="50%"><img src="skills/glass-website/presets/monolith/preview.webp" alt="The Monolith layout in light and dark"><br><b>Monolith</b> <code>--layout monolith</code><br>Tilted panes of product circle a calm centre card. Hover to straighten them.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/shop"><img src="skills/glass-website/presets/shop/preview.webp" alt="Ecommerce Shop glassmorphism website template, Shelf, in light and dark mode"></a><br><b>Shelf</b> <code>--layout shop</code><br>Products stand on a glass shelf, ready to add to the basket.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/monolith"><img src="skills/glass-website/presets/monolith/preview.webp" alt="Jewellery and Interiors Shop glassmorphism website template, Monolith, in light and dark mode"></a><br><b>Monolith</b> <code>--layout monolith</code><br>Tilted panes of product circle a calm centre card. Hover to straighten them.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/runway/preview.webp" alt="The Runway layout in light and dark"><br><b>Runway</b> <code>--layout runway</code><br>Tall panes open as you move across them, like a rail of clothes.</td>
-<td width="50%"><img src="skills/glass-website/presets/gadget/preview.webp" alt="The Gadget layout in light and dark"><br><b>Gadget</b> <code>--layout gadget</code><br>One product in the light, facts pointing at it, and a bar to buy it.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/runway"><img src="skills/glass-website/presets/runway/preview.webp" alt="Fashion Shop glassmorphism website template, Runway, in light and dark mode"></a><br><b>Runway</b> <code>--layout runway</code><br>Tall panes open as you move across them, like a rail of clothes.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/gadget"><img src="skills/glass-website/presets/gadget/preview.webp" alt="Single Product glassmorphism website template, Gadget, in light and dark mode"></a><br><b>Gadget</b> <code>--layout gadget</code><br>One product in the light, facts pointing at it, and a bar to buy it.</td>
 </tr>
 </table>
 
@@ -68,12 +70,12 @@ Browse them all in your browser with `glasscraft gallery`. The groups show what 
 
 <table>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/portfolio/preview.webp" alt="The Studio layout in light and dark"><br><b>Studio</b> <code>--layout portfolio</code><br>Words on the left, a picture ringed with floating icons on the right.</td>
-<td width="50%"><img src="skills/glass-website/presets/resume/preview.webp" alt="The Résumé layout in light and dark"><br><b>Résumé</b> <code>--layout resume</code><br>An identity card on the left and your story on the right. Made for a one-page CV.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/portfolio"><img src="skills/glass-website/presets/portfolio/preview.webp" alt="Developer Portfolio glassmorphism website template, Studio, in light and dark mode"></a><br><b>Studio</b> <code>--layout portfolio</code><br>Words on the left, a picture ringed with floating icons on the right.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/resume"><img src="skills/glass-website/presets/resume/preview.webp" alt="Resume and CV glassmorphism website template, Résumé, in light and dark mode"></a><br><b>Résumé</b> <code>--layout resume</code><br>An identity card on the left and your story on the right. Made for a one-page CV.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/gallery/preview.webp" alt="The Gallery layout in light and dark"><br><b>Gallery</b> <code>--layout gallery</code><br>A wall of pictures with one glass card in the middle.</td>
-<td width="50%"><img src="skills/glass-website/presets/agency/preview.webp" alt="The Index layout in light and dark"><br><b>Index</b> <code>--layout agency</code><br>Projects listed at headline size. A preview appears as you point at each one.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/gallery"><img src="skills/glass-website/presets/gallery/preview.webp" alt="Photography Portfolio glassmorphism website template, Gallery, in light and dark mode"></a><br><b>Gallery</b> <code>--layout gallery</code><br>A wall of pictures with one glass card in the middle.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/agency"><img src="skills/glass-website/presets/agency/preview.webp" alt="Agency glassmorphism website template, Index, in light and dark mode"></a><br><b>Index</b> <code>--layout agency</code><br>Projects listed at headline size. A preview appears as you point at each one.</td>
 </tr>
 </table>
 
@@ -81,35 +83,35 @@ Browse them all in your browser with `glasscraft gallery`. The groups show what 
 
 <table>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/product/preview.webp" alt="The Launch layout in light and dark"><br><b>Launch</b> <code>--layout product</code><br>A centred statement with a constellation of linked icons.</td>
-<td width="50%"><img src="skills/glass-website/presets/event/preview.webp" alt="The Poster layout in light and dark"><br><b>Poster</b> <code>--layout event</code><br>Very large type across blocks of colour. Made for a date.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/product"><img src="skills/glass-website/presets/product/preview.webp" alt="Product Launch glassmorphism website template, Launch, in light and dark mode"></a><br><b>Launch</b> <code>--layout product</code><br>A centred statement with a constellation of linked icons.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/event"><img src="skills/glass-website/presets/event/preview.webp" alt="Event and Conference glassmorphism website template, Poster, in light and dark mode"></a><br><b>Poster</b> <code>--layout event</code><br>Very large type across blocks of colour. Made for a date.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/retreat/preview.webp" alt="The Horizon layout in light and dark"><br><b>Horizon</b> <code>--layout retreat</code><br>One statement over a wide view, with three facts on a ledge.</td>
-<td width="50%"><img src="skills/glass-website/presets/atelier/preview.webp" alt="The Atelier layout in light and dark"><br><b>Atelier</b> <code>--layout atelier</code><br>A framed window of overlapping sheets, with a tile board on the right.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/retreat"><img src="skills/glass-website/presets/retreat/preview.webp" alt="Hotel and Retreat glassmorphism website template, Horizon, in light and dark mode"></a><br><b>Horizon</b> <code>--layout retreat</code><br>One statement over a wide view, with three facts on a ledge.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/atelier"><img src="skills/glass-website/presets/atelier/preview.webp" alt="Design Studio glassmorphism website template, Atelier, in light and dark mode"></a><br><b>Atelier</b> <code>--layout atelier</code><br>A framed window of overlapping sheets, with a tile board on the right.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/stillness/preview.webp" alt="The Stillness layout in light and dark"><br><b>Stillness</b> <code>--layout stillness</code><br>A wide scene on top, then a course of picture cards with numbered pages.</td>
-<td width="50%"><img src="skills/glass-website/presets/reef/preview.webp" alt="The Reef layout in light and dark"><br><b>Reef</b> <code>--layout reef</code><br>A pane with a flowing edge cuts across large artwork, with a facts bar below.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/stillness"><img src="skills/glass-website/presets/stillness/preview.webp" alt="Wellness and Course glassmorphism website template, Stillness, in light and dark mode"></a><br><b>Stillness</b> <code>--layout stillness</code><br>A wide scene on top, then a course of picture cards with numbered pages.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/reef"><img src="skills/glass-website/presets/reef/preview.webp" alt="Travel glassmorphism website template, Reef, in light and dark mode"></a><br><b>Reef</b> <code>--layout reef</code><br>A pane with a flowing edge cuts across large artwork, with a facts bar below.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/crystal/preview.webp" alt="The Crystal layout in light and dark"><br><b>Crystal</b> <code>--layout crystal</code><br>Working cast-glass controls spread out like pieces on a table.</td>
-<td width="50%"><img src="skills/glass-website/presets/workspace/preview.webp" alt="The Workspace layout in light and dark"><br><b>Workspace</b> <code>--layout workspace</code><br>Your words on the left, a plate of working controls on the right.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/crystal"><img src="skills/glass-website/presets/crystal/preview.webp" alt="App Landing Page glassmorphism website template, Crystal, in light and dark mode"></a><br><b>Crystal</b> <code>--layout crystal</code><br>Working cast-glass controls spread out like pieces on a table.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/workspace"><img src="skills/glass-website/presets/workspace/preview.webp" alt="Team Software glassmorphism website template, Workspace, in light and dark mode"></a><br><b>Workspace</b> <code>--layout workspace</code><br>Your words on the left, a plate of working controls on the right.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/console/preview.webp" alt="The Console layout in light and dark"><br><b>Console</b> <code>--layout console</code><br>The home page is a control room with a side menu, tiles and a progress ring.</td>
-<td width="50%"><img src="skills/glass-website/presets/strata/preview.webp" alt="The Strata layout in light and dark"><br><b>Strata</b> <code>--layout strata</code><br>Sheets of acrylic slide over each other inside a frame, among polished beads.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/console"><img src="skills/glass-website/presets/console/preview.webp" alt="SaaS Dashboard glassmorphism website template, Console, in light and dark mode"></a><br><b>Console</b> <code>--layout console</code><br>The home page is a control room with a side menu, tiles and a progress ring.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/strata"><img src="skills/glass-website/presets/strata/preview.webp" alt="AI Startup glassmorphism website template, Strata, in light and dark mode"></a><br><b>Strata</b> <code>--layout strata</code><br>Sheets of acrylic slide over each other inside a frame, among polished beads.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/cafe/preview.webp" alt="The Café layout in light and dark"><br><b>Café</b> <code>--layout cafe</code><br>Your words beside a written menu, with prices on dotted lines.</td>
-<td width="50%"><img src="skills/glass-website/presets/clinic/preview.webp" alt="The Booking layout in light and dark"><br><b>Booking</b> <code>--layout clinic</code><br>The form is the first thing on the page. Made for clinics, salons and trades.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/cafe"><img src="skills/glass-website/presets/cafe/preview.webp" alt="Restaurant and Cafe glassmorphism website template, Café, in light and dark mode"></a><br><b>Café</b> <code>--layout cafe</code><br>Your words beside a written menu, with prices on dotted lines.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/clinic"><img src="skills/glass-website/presets/clinic/preview.webp" alt="Clinic and Booking glassmorphism website template, Booking, in light and dark mode"></a><br><b>Booking</b> <code>--layout clinic</code><br>The form is the first thing on the page. Made for clinics, salons and trades.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/dune/preview.webp" alt="The Dune layout in light and dark"><br><b>Dune</b> <code>--layout dune</code><br>One warm neutral. Stone and glass panes tilt around a small card.</td>
-<td width="50%"><img src="skills/glass-website/presets/vellum/preview.webp" alt="The Vellum layout in light and dark"><br><b>Vellum</b> <code>--layout vellum</code><br>A lilac frame holding a white sheet, a cream ribbon and pastel cards.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/dune"><img src="skills/glass-website/presets/dune/preview.webp" alt="Minimal Beige glassmorphism website template, Dune, in light and dark mode"></a><br><b>Dune</b> <code>--layout dune</code><br>One warm neutral. Stone and glass panes tilt around a small card.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/vellum"><img src="skills/glass-website/presets/vellum/preview.webp" alt="Pastel Brand glassmorphism website template, Vellum, in light and dark mode"></a><br><b>Vellum</b> <code>--layout vellum</code><br>A lilac frame holding a white sheet, a cream ribbon and pastel cards.</td>
 </tr>
 <tr>
-<td width="50%"><img src="skills/glass-website/presets/slab/preview.webp" alt="The Slab layout in light and dark"><br><b>Slab</b> <code>--layout slab</code><br>The whole first screen, menu included, inside one thick slab of glass.</td>
+<td width="50%"><a href="https://gauravkr-io.github.io/glassmorphism-website-templates/slab"><img src="skills/glass-website/presets/slab/preview.webp" alt="Client Portal glassmorphism website template, Slab, in light and dark mode"></a><br><b>Slab</b> <code>--layout slab</code><br>The whole first screen, menu included, inside one thick slab of glass.</td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -277,9 +279,11 @@ It asks which agents you use. An agent without skills support can follow [AGENTS
 - [Creative direction](skills/glass-website/references/creative-direction.md)
 - [Design system for custom CSS](skills/glass-website/references/design-system.md)
 
-## Tests
+## Tests and publishing
 
 `npm test` builds every layout with every kind of content and checks each one.
+
+Each push to `main` runs the tests and publishes the demo site with GitHub Pages. In a fork, choose **GitHub Actions** as the source under Settings, Pages.
 
 ## License
 

@@ -201,7 +201,7 @@ const COMMANDS = {
   gallery() {
     const out = flags.out ? resolve(flags.out) : join(tmpdir(), 'glasscraft-gallery');
     console.log('Building every layout. This takes a few seconds.');
-    galleryGuide(out);
+    galleryGuide(out, { url: flags.url, repo: flags.repo, social: flags.social });
     if (!flags.out) serveFolder(out);
   },
   check() { if (!report(checkSite(build(root())))) process.exitCode = 1; },
