@@ -70,8 +70,8 @@ function createSite(dir, { layout, purpose, style, brand, name, email, theme, na
   let site = applyLayout(layoutSite(from), layout);
   if (style) { site.design = { style }; delete site.nav.shape; }
   if (brand) site.design = { ...site.design, brand };
-  if (email) site = JSON.parse(JSON.stringify(site).replace(/[a-z]+@example\.com/g, email));
-  if (name) { site.pages[0].title = site.pages[0].title.replace(site.name, name); if (site.pages[0].sections[0].person) site.pages[0].sections[0].person.name = name; site.name = name; }
+  if (email) site = JSON.parse(JSON.stringify(site).replace(/[a-z]+@example\.com/g, () => email));
+  if (name) { site.pages[0].title = site.pages[0].title.replace(site.name, () => name); if (site.pages[0].sections[0].person) site.pages[0].sections[0].person.name = name; site.name = name; }
   if (theme) site.theme = theme;
   if (navOpacity != null) site.nav.opacity = { top: navOpacity, scrolled: Math.max(navOpacity, 0.6) };
   mkdirSync(dir, { recursive: true });

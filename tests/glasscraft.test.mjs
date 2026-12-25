@@ -100,6 +100,18 @@ test('the build never writes over its own source', () => {
   assert.ok(existsSync(join(dir, 'site.json')));
 });
 
+test('a build only clears folders that Glasscraft made', () => {
+  const dir = siteFrom('retreat');
+  const out = mkdtempSync(join(work, 'out-'));
+  build(dir, { out });
+  build(dir, { out });
+  const taken = mkdtempSync(join(work, 'taken-'));
+  writeFileSync(join(taken, 'notes.txt'), 'keep');
+  assert.throws(() => build(dir, { out: taken }), /did not make/);
+  assert.throws(() => galleryGuide(taken), /did not make/);
+  assert.deepEqual(readdirSync(taken), ['notes.txt']);
+});
+
 test('art is repeatable and has unique ids', () => {
   const strip = (s) => s.replace(/a\d+(?=[a-z]?["')])/g, '');
   for (const name of motifNames) assert.equal(strip(art(name)), strip(art(name)));
@@ -162,6 +174,14 @@ test('every section type builds', () => {
   for (const name of layoutNames()) for (const p of layoutSite(name).pages) for (const s of p.sections) used.add(s.type);
   assert.deepEqual(sectionTypes.filter((t) => !used.has(t)), []);
   assert.deepEqual(checkSite(build(siteFrom('retreat', (s) => { s.pages[0].sections.push(...extra); }))).errors, []);
+});
+
+test('names and emails with dollar signs are kept as typed', () => {
+  assert.equal(cli(['new', 'sites/dollar', '--layout', 'resume', '--name', 'Cash $& Co']).status, 0);
+  const site = JSON.parse(readFileSync(join(work, 'sites/dollar/site.json'), 'utf8'));
+  assert.ok(site.pages[0].title.startsWith('Cash $& Co'), site.pages[0].title);
+  assert.equal(cli(['start'], 'Dollar Mail\n1\n1\nnone\nauto\n30\na$&b@shop.test\n').status, 0);
+  assert.ok(readFileSync(join(work, 'sites/dollar-mail/site.json'), 'utf8').includes('a$&b@shop.test'));
 });
 
 test('the setup questions make a working site', () => {

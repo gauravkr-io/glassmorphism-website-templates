@@ -1,7 +1,7 @@
 /** Reads site.json and writes a complete static site. No dependencies. */
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, href, icon, inline, linkAttrs, plain } from './html.mjs';
 import { applyLayout, listLayouts } from './layouts.mjs';
@@ -174,7 +174,9 @@ export function build(root, { out = join(root, 'dist'), studio = false, layout, 
   const ctx = { ...loaded, root, money };
 
   const target = resolve(out);
-  if (target === resolve(root) || resolve(root).startsWith(`${target}/`)) throw new Error('The output folder cannot contain the site source');
+  if (target === resolve(root) || resolve(root).startsWith(target + sep)) throw new Error('The output folder cannot contain the site source');
+  // Building clears the folder, so only an earlier build may be replaced.
+  if (existsSync(target) && !existsSync(join(target, 'assets/gc')) && readdirSync(target).length) throw new Error(`${target} has files that Glasscraft did not make. Choose a new or empty output folder`);
   rmSync(target, { recursive: true, force: true });
   mkdirSync(join(target, 'assets/gc/fonts'), { recursive: true });
   if (existsSync(join(root, 'assets'))) cpSync(join(root, 'assets'), join(target, 'assets'), { recursive: true });
